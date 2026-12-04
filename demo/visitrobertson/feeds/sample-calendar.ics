@@ -1,0 +1,31 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Get Online SA//SAMPLE community calendar//EN
+BEGIN:VEVENT
+UID:sample-saturday-market@example.com
+DTSTART;TZID=Africa/Johannesburg:20261205T090000
+DTEND;TZID=Africa/Johannesburg:20261205T130000
+RRULE:FREQ=MONTHLY;BYDAY=1SA;COUNT=14
+SUMMARY:Sample event: Monthly Saturday Market
+LOCATION:Sample square\, Robertson
+GEO:-33.8029;19.8842
+DESCRIPTION:SAMPLE imported event. Fresh produce\, bakes and crafts.
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-carols@example.com
+DTSTART:20261213T160000Z
+DTEND:20261213T180000Z
+SUMMARY:Sample event: Carols in the Park
+LOCATION:Sample park\, Robertson
+GEO:-33.8043;19.8869
+DESCRIPTION:SAMPLE imported event. Bring a blanket and a picnic.
+END:VEVENT
+BEGIN:VEVENT
+UID:sample-open-day@example.com
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:Sample event: Community Open Day
+LOCATION:Sample grounds\, Robertson
+DESCRIPTION:SAMPLE imported event. A fun day for the whole family.
+END:VEVENT
+END:VCALENDAR

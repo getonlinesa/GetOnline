@@ -1,0 +1,224 @@
+// Shared behaviour: My Day storage, counter, add buttons, filters, calendar and forms.
+(() => {
+  const SITE = window.SITE;
+  const CATALOG = window.CATALOG;
+  const ROOT = document.body.dataset.root;
+  const KEY = `myday:${SITE.id}`;
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Johannesburg' });
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+  // ---------- storage (works without localStorage too, for this page view) ----------
+  let memory = { date: '', stops: [] };
+  function load() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY));
+      if (saved && Array.isArray(saved.stops)) memory = { date: saved.date || '', stops: saved.stops.filter((s) => s && typeof s.id === 'string') };
+      else memory = { date: '', stops: [] };
+    } catch { /* storage blocked or damaged: keep the in-memory copy */ }
+    return memory;
+  }
+  function save(plan) {
+    memory = plan;
+    try { localStorage.setItem(KEY, JSON.stringify(plan)); } catch { /* storage blocked */ }
+    refresh();
+  }
+  // A saved copy of each stop keeps it readable after an event drops out of the catalogue.
+  const details = (stop) => CATALOG[stop.id] || stop.snap || null;
+  const newStop = (id, time) => {
+    const c = CATALOG[id];
+    return { id, time: time ?? c.time ?? '', snap: c };
+  };
+
+  function toast(message) {
+    const el = $('.toast');
+    el.textContent = message;
+    el.classList.add('show');
+    clearTimeout(toast.timer);
+    toast.timer = setTimeout(() => el.classList.remove('show'), 3500);
+  }
+
+  function refresh() {
+    const ids = new Set(memory.stops.map((s) => s.id));
+    $$('[data-count]').forEach((el) => { el.textContent = ids.size; });
+    $$('[data-add]').forEach((btn) => {
+      const added = ids.has(btn.dataset.add);
+      btn.setAttribute('aria-pressed', added);
+      btn.textContent = added ? '✓ In my day' : 'Add to my day';
+    });
+    document.dispatchEvent(new CustomEvent('myday:change'));
+  }
+
+  window.MyDay = { load, save, details, newStop, toast, esc, today, $, $$ };
+
+  document.addEventListener('click', (e) => {
+    const add = e.target.closest('[data-add]');
+    if (add) {
+      const id = add.dataset.add;
+      const plan = load();
+      const at = plan.stops.findIndex((s) => s.id === id);
+      if (at >= 0) {
+        plan.stops.splice(at, 1);
+        toast('Removed from My Day');
+      } else if (CATALOG[id]) {
+        plan.stops.push(newStop(id));
+        if (!plan.date && CATALOG[id].date) plan.date = CATALOG[id].date < today ? today : CATALOG[id].date;
+        toast(plan.stops.length > 10 ? 'Added. Note: a Google Maps route takes at most 10 stops.' : `Added to My Day (${plan.stops.length})`);
+      }
+      save(plan);
+    }
+    const note = e.target.closest('[data-toast]');
+    if (note) toast(note.dataset.toast);
+    const photo = e.target.closest('[data-photo]');
+    if (photo) {
+      const box = $('.lightbox');
+      $('img', box).src = photo.dataset.photo;
+      $('img', box).alt = $('img', photo).alt;
+      box.showModal();
+    }
+    const plan = e.target.closest('[data-plan]');
+    if (plan) $('#plan-select').value = plan.dataset.plan;
+  });
+
+  // Keep several open tabs in step.
+  window.addEventListener('storage', (e) => { if (e.key === KEY) { load(); refresh(); } });
+  window.addEventListener('pageshow', (e) => { if (e.persisted) { load(); refresh(); } });
+
+  // ---------- menu ----------
+  const menuButton = $('.menu-btn');
+  menuButton.addEventListener('click', () => {
+    const open = menuButton.getAttribute('aria-expanded') !== 'true';
+    menuButton.setAttribute('aria-expanded', open);
+  });
+
+  // ---------- hide past events (the page may be older than today) ----------
+  $$('[data-end]').forEach((el) => { if (el.dataset.end < today) el.remove(); });
+  $$('.month').forEach((m) => { if (!$('.event', m)) m.remove(); });
+  $$('[data-limit]').forEach((list) => {
+    $$('.event', list).slice(Number(list.dataset.limit)).forEach((el) => el.remove());
+    if (!$('.event', list)) list.nextElementSibling.hidden = false;
+  });
+  $$('.featured-event').slice(1).forEach((el) => el.remove());
+
+  // ---------- directory search and filters ----------
+  const search = $('#search');
+  if (search) {
+    const params = new URLSearchParams(location.search);
+    let category = $(`[data-filter="${CSS.escape(params.get('cat') || 'All')}"]`) ? params.get('cat') || 'All' : 'All';
+    search.value = params.get('q') || '';
+    const apply = () => {
+      const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
+      let shown = 0;
+      $$('#listings .card').forEach((card) => {
+        const ok = (category === 'All' || card.dataset.cat === category) && words.every((w) => card.dataset.search.includes(w));
+        card.hidden = !ok;
+        if (ok) shown++;
+      });
+      $$('[data-filter]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.filter === category));
+      $('#no-results').hidden = shown > 0;
+      $('.result-count').textContent = `${shown} ${shown === 1 ? 'listing' : 'listings'}`;
+      const next = new URLSearchParams();
+      if (category !== 'All') next.set('cat', category);
+      if (search.value) next.set('q', search.value);
+      history.replaceState(null, '', next.size ? `?${next}` : location.pathname);
+    };
+    $$('[data-filter]').forEach((b) => b.addEventListener('click', () => { category = b.dataset.filter; apply(); }));
+    search.addEventListener('input', apply);
+    apply();
+  }
+
+  // ---------- events calendar ----------
+  const calendar = $('#calendar');
+  if (calendar) {
+    const events = Object.values(CATALOG).filter((c) => c.type === 'Event' && c.endDate >= today);
+    let source = 'all';
+    let day = '';
+    let month = today.slice(0, 7);
+    const matches = (c) => source === 'all' || (source === 'imported') === Boolean(c.source);
+    const on = (date) => events.filter((c) => matches(c) && c.date <= date && c.endDate >= date);
+    const shiftMonth = (value, by) => {
+      const d = new Date(`${value}-01T00:00:00Z`);
+      d.setUTCMonth(d.getUTCMonth() + by);
+      return d.toISOString().slice(0, 7);
+    };
+    const last = events.reduce((m, c) => (c.endDate.slice(0, 7) > m ? c.endDate.slice(0, 7) : m), month);
+
+    function draw() {
+      const first = new Date(`${month}-01T00:00:00Z`);
+      const title = first.toLocaleDateString('en-ZA', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+      const lead = (first.getUTCDay() + 6) % 7;
+      const length = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + 1, 0)).getUTCDate();
+      let cells = '<span></span>'.repeat(lead);
+      for (let n = 1; n <= length; n++) {
+        const date = `${month}-${String(n).padStart(2, '0')}`;
+        const found = on(date);
+        const cls = `${date === today ? ' is-today' : ''}${date === day ? ' is-picked' : ''}`;
+        cells += found.length
+          ? `<button type="button" class="has-event${cls}" data-day="${date}" aria-pressed="${date === day}" aria-label="${n} ${title}: ${found.length} event(s)">${n}<i></i></button>`
+          : `<span class="${cls.trim()}">${n}</span>`;
+      }
+      calendar.innerHTML = `<div class="cal-head"><button type="button" data-move="-1" aria-label="Previous month"${month <= today.slice(0, 7) ? ' disabled' : ''}>‹</button><strong>${title}</strong><button type="button" data-move="1" aria-label="Next month"${month >= last ? ' disabled' : ''}>›</button></div>
+<div class="cal-grid">${['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].map((d) => `<b>${d}</b>`).join('')}${cells}</div>`;
+    }
+    function filter() {
+      let shown = 0;
+      $$('.month .event').forEach((el) => {
+        const c = CATALOG[$('[data-add]', el).dataset.add];
+        const ok = c && matches(c) && (!day || (c.date <= day && c.endDate >= day));
+        el.hidden = !ok;
+        if (ok) shown++;
+      });
+      $$('.month').forEach((m) => { m.hidden = !$('.event:not([hidden])', m); });
+      $('#no-events').hidden = shown > 0;
+      const note = $('.day-filter');
+      note.hidden = !day;
+      if (day) note.innerHTML = `Showing ${esc(new Date(`${day}T00:00:00Z`).toLocaleDateString('en-ZA', { dateStyle: 'long', timeZone: 'UTC' }))}. <button type="button" class="link-btn" data-day="">Show all dates</button>`;
+    }
+    document.addEventListener('click', (e) => {
+      const move = e.target.closest('[data-move]');
+      const pick = e.target.closest('[data-day]');
+      const src = e.target.closest('[data-source-filter]');
+      if (move) month = shiftMonth(month, Number(move.dataset.move));
+      if (pick) day = pick.dataset.day === day ? '' : pick.dataset.day;
+      if (src) {
+        source = src.dataset.sourceFilter;
+        $$('[data-source-filter]').forEach((b) => b.setAttribute('aria-pressed', b === src));
+      }
+      if (move || pick || src) { draw(); filter(); }
+    });
+    calendar.hidden = false;
+    draw();
+    filter();
+  }
+
+  // ---------- forms ----------
+  // With contact.formEndpoint set, forms are posted there. Without it, the details open in WhatsApp.
+  $$('form[data-form]').forEach((form) => {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const status = $('.form-status', form);
+      const data = new FormData(form);
+      data.set('Subject', `${form.dataset.subject}: ${SITE.siteName}`);
+      if (SITE.formEndpoint) {
+        status.textContent = 'Sending…';
+        try {
+          const res = await fetch(SITE.formEndpoint, { method: 'POST', body: data, headers: { accept: 'application/json' } });
+          if (!res.ok) throw new Error(res.status);
+          form.reset();
+          status.textContent = 'Thank you. We have received it.';
+        } catch {
+          status.textContent = 'That did not send. Please try again, or contact us on WhatsApp.';
+        }
+        return;
+      }
+      const lines = [...data].filter(([k, v]) => k !== 'Subject' && v).map(([k, v]) => `${k}: ${v}`);
+      const url = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent([data.get('Subject'), ...lines].join('\n'))}`;
+      status.innerHTML = `Almost done: <a href="${esc(url)}" target="_blank" rel="noopener">open WhatsApp</a> and press send. Nothing is sent until you do.`;
+      window.open(url, '_blank', 'noopener');
+    });
+  });
+
+  load();
+  refresh();
+})();

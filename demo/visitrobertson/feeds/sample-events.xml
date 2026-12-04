@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:ev="http://purl.org/rss/1.0/modules/event/">
+  <channel>
+    <title>SAMPLE tourism news feed</title>
+    <link>https://example.com/</link>
+    <description>Sample data only.</description>
+    <item>
+      <title>Sample event: Easter Food Fair</title>
+      <guid>sample-easter-food-fair</guid>
+      <description><![CDATA[<p>SAMPLE imported event. Food stalls and kids' activities.</p>]]></description>
+      <ev:startdate>2027-03-27T10:00:00+02:00</ev:startdate>
+      <ev:enddate>2027-03-27T17:00:00+02:00</ev:enddate>
+      <ev:location>Sample venue, Robertson</ev:location>
+    </item>
+    <item>
+      <title>Sample event: Winter Fireside Tasting</title>
+      <guid>sample-winter-tasting</guid>
+      <description>SAMPLE imported event. Red wines and soup by the fire.</description>
+      <ev:startdate>2027-06-19T12:00:00+02:00</ev:startdate>
+      <ev:location>Sample cellar, Robertson</ev:location>
+    </item>
+  </channel>
+</rss>
