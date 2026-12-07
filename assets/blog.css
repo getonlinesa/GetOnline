@@ -164,3 +164,17 @@ nav.links a:hover::after{transform:scaleX(1)}
 .cta-box .btn{text-align:center}
 .cta-box .btn.ghost{color:#fff;border-color:rgba(255,255,255,.5)}
 .cta-box .btn.ghost:hover{background:#fff;color:var(--ink);border-color:#fff}
+
+/* post images */
+.post-img{display:block;width:100%;height:auto;border-radius:var(--radius);margin:0 0 28px}
+.post-img.diagram{margin:26px 0 8px}
+@media(max-width:600px){.post-img.diagram{max-width:360px;margin-left:auto;margin-right:auto}}
+.post-img.phone{max-width:260px;margin:30px auto 8px;border-radius:0}
+.tips{margin:18px 0 30px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 16px;box-shadow:var(--lift)}
+.tips ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.tips li{display:flex;align-items:center;gap:14px;background:var(--paper);border-radius:14px;padding:14px;line-height:1.3}
+.tips .n{flex:none;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px}
+.tips svg{flex:none;width:32px;height:32px}
+.tips figcaption{margin-top:14px;text-align:center;font-size:15px}
+@media(min-width:640px){.tips ol{grid-template-columns:repeat(5,1fr)}.tips li{flex-direction:column;text-align:center;padding:16px 8px;gap:12px;font-size:14.5px}}
+.cta-box p a{color:var(--glow)}
