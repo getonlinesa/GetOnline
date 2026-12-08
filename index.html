@@ -409,8 +409,12 @@ details.q p{padding:0 0 22px;max-width:66ch}
 /* footer + bars */
 footer{background:var(--ink);color:#c8d3df;padding:48px 0 56px;font-size:15px}
 footer .name{font-weight:560;font-size:22px}
-footer a.fb{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin:-12px -8px -12px -4px;vertical-align:middle;border-radius:10px}
-footer a.fb svg{width:18px;height:18px;display:block}
+footer .social{margin-top:14px;display:flex;align-items:center}
+footer a.fb{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;color:#fff;text-decoration:none}
+footer a.fb::before{content:"";position:absolute;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.1);border:1.5px solid rgba(200,211,223,.55);transition:background-color .15s,border-color .15s}
+footer a.fb svg{position:relative;width:22px;height:22px;display:block}
+footer a.fb:hover,footer a.fb:focus-visible{color:var(--ink)}
+footer a.fb:hover::before,footer a.fb:focus-visible::before{background:#fff;border-color:#fff}
 .mbar{background:rgba(255,255,255,.96);backdrop-filter:blur(10px)}
 .wa-float{box-shadow:0 10px 24px -8px rgba(10,22,38,.55)}
 
@@ -865,7 +869,8 @@ nav.links a:hover::after{transform:scaleX(1)}
     <div class="name">Get Online SA</div>
     <div>Get Online SA is a sole proprietorship based in Robertson, Western Cape.</div>
     <!-- TODO: add the street address here (ECTA section 43 asks for a physical address) -->
-    <div style="margin-top:6px">WhatsApp <a data-wa href="#">072&nbsp;753&nbsp;5744</a> · <a href="tel:+27727535744">Call 072&nbsp;753&nbsp;5744</a> · <a href="mailto:letsgo@getonlinesa.co.za">letsgo@getonlinesa.co.za</a> · getonlinesa.co.za · <a class="fb" href="https://www.facebook.com/getonlinesaweb" target="_blank" rel="noopener" aria-label="Get Online SA on Facebook"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"/></svg></a></div>
+    <div style="margin-top:6px">WhatsApp <a data-wa href="#">072&nbsp;753&nbsp;5744</a> · <a href="tel:+27727535744">Call 072&nbsp;753&nbsp;5744</a> · <a href="mailto:letsgo@getonlinesa.co.za">letsgo@getonlinesa.co.za</a> · getonlinesa.co.za</div>
+    <div class="social"><a class="fb" href="https://www.facebook.com/getonlinesaweb" target="_blank" rel="noopener" aria-label="Get Online SA on Facebook"><svg viewBox="0 0 320 512" aria-hidden="true"><path fill="currentColor" d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"/></svg></a></div>
     <div class="flinks"><a href="#prices">Prices</a><a href="#work">Examples</a><a href="/voorbeeld/">Example website</a><a href="#faq">FAQ</a><a href="/blog/">Blog</a><a href="#terms">Terms</a><a href="#privacy">Privacy</a><a href="#contact">Contact</a><a href="/af/" hreflang="af" lang="af">Lees in Afrikaans</a></div>
     <div style="margin-top:10px;font-size:13px">© 2026 Get Online SA. Fixed prices, no VAT.</div>
   </div>
