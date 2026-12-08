@@ -99,8 +99,12 @@ nav.links a:hover{color:var(--accent)}
 /* footer + bars */
 footer{background:var(--ink);color:#c8d3df;padding:48px 0 56px;font-size:15px}
 footer .name{font-weight:560;font-size:22px}
-footer a.fb{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin:-12px -8px -12px -4px;vertical-align:middle;border-radius:10px}
-footer a.fb svg{width:18px;height:18px;display:block}
+footer .social{margin-top:14px;display:flex;align-items:center}
+footer a.fb{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;color:#fff;text-decoration:none}
+footer a.fb::before{content:"";position:absolute;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.1);border:1.5px solid rgba(200,211,223,.55);transition:background-color .15s,border-color .15s}
+footer a.fb svg{position:relative;width:22px;height:22px;display:block}
+footer a.fb:hover,footer a.fb:focus-visible{color:var(--ink)}
+footer a.fb:hover::before,footer a.fb:focus-visible::before{background:#fff;border-color:#fff}
 .mbar{background:rgba(255,255,255,.96);backdrop-filter:blur(10px)}
 .wa-float{box-shadow:0 10px 24px -8px rgba(10,22,38,.55)}
 
