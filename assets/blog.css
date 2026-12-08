@@ -99,6 +99,8 @@ nav.links a:hover{color:var(--accent)}
 /* footer + bars */
 footer{background:var(--ink);color:#c8d3df;padding:48px 0 56px;font-size:15px}
 footer .name{font-weight:560;font-size:22px}
+footer a.fb{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin:-12px -8px -12px -4px;vertical-align:middle;border-radius:10px}
+footer a.fb svg{width:18px;height:18px;display:block}
 .mbar{background:rgba(255,255,255,.96);backdrop-filter:blur(10px)}
 .wa-float{box-shadow:0 10px 24px -8px rgba(10,22,38,.55)}
 
