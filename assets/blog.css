@@ -184,3 +184,6 @@ nav.links a:hover::after{transform:scaleX(1)}
 .tips figcaption{margin-top:14px;text-align:center;font-size:15px}
 @media(min-width:640px){.tips ol{grid-template-columns:repeat(5,1fr)}.tips li{flex-direction:column;text-align:center;padding:16px 8px;gap:12px;font-size:14.5px}}
 .cta-box p a{color:var(--glow)}
+.prose>ul,.prose>ol{font-size:18px;line-height:1.7;margin:0 0 18px;padding-left:1.4em}
+.prose>ul li,.prose>ol li{margin:0 0 8px}
+.prose .source{font-size:15px;color:var(--muted,#5b6878)}
