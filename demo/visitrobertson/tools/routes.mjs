@@ -84,7 +84,7 @@ function stopPhoto(s, b, site) {
   if (s.photo?.src) {
     const src = s.photo.src.replace(/^\//, '');
     const small = src.replace(/\.webp$/, '-800.webp');
-    return { src: existsSync(join(site._root, small)) ? small : src, alt: s.photo.alt || '', credit: s.photo.credit || '' };
+    return { src: existsSync(join(site._root, small)) ? small : src, alt: s.photo.alt || '', credit: s.photo.credit || '', creditUrl: /^https:\/\//.test(s.photo.creditUrl || '') ? s.photo.creditUrl : '' };
   }
   const first = b?._photos?.[0];
   if (first && !/\.svg$/.test(first.src)) {
@@ -260,7 +260,7 @@ ${s.note ? `<p>${esc(s.note)}</p>` : ''}
 <p class="rt-check">${s.days ? `<strong>${esc(s.days)}.</strong> ` : ''}Check times with the venue.</p>
 <div class="actions"><button type="button" class="btn btn-add" data-add="${esc(s.id)}" aria-pressed="false">Add to my day</button>${s.businessSlug ? `<a class="btn btn-line" href="${root}${s.businessSlug}/" data-route-stop="${s.businessSlug}">View page</a>` : ''}</div>
 </div>
-${s._photo ? `<figure class="rt-stop-photo"><img src="${root}${esc(s._photo.src)}" alt="${esc(s._photo.alt)}" width="800" height="600" loading="lazy">${s._photo.credit ? `<figcaption>Photo: ${esc(s._photo.credit)}</figcaption>` : s._photo.placeholder ? '<figcaption>Placeholder photo</figcaption>' : ''}</figure>` : `<div class="rt-stop-photo is-empty" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Photo of ${name} coming soon</span></div>`}
+${s._photo ? `<figure class="rt-stop-photo"><img src="${root}${esc(s._photo.src)}" alt="${esc(s._photo.alt)}" width="800" height="600" loading="lazy">${s._photo.credit ? `<figcaption>Photo: ${s._photo.creditUrl ? `<a href="${esc(s._photo.creditUrl)}" target="_blank" rel="noopener">${esc(s._photo.credit)}</a>` : esc(s._photo.credit)}</figcaption>` : s._photo.placeholder ? '<figcaption>Placeholder photo</figcaption>' : ''}</figure>` : `<div class="rt-stop-photo is-empty" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Photo of ${name} coming soon</span></div>`}
 </li>`;
   }).join('\n');
 

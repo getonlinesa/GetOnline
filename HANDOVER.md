@@ -96,7 +96,11 @@ Plain static HTML. Node 22, no dependencies apart from `sharp` for images.
   - Network: commons.wikimedia.org and upload.wikimedia.org were added to the cloud environment allowlist on
     2026-12-16.
   - The Commons API rate-limits this environment hard (HTTP 429). Space requests 20 to 30 seconds apart.
-  - Candidates found so far:
+  - Done (PR 8): Montagu town, Cogmanskloof tunnel, Cogmanskloof Pass and the Montagu tractor trip, in both towns' routes.
+    The site downloads Commons thumbnails at 1280px from upload.wikimedia.org/wikipedia/commons/thumb/... (the full-size
+    originals get refused with HTTP 429).
+  - Francois has a ready-made prompt for Grok to find more CC photos (in the project thread). Check every licence before use.
+  - Other candidates:
     - Cogmanskloof: "Cogmanskloof.jpg" (CC BY 2.0, fabulousfabs); "Cogmanskloof Tunnel, Montagu.jpg"
       (CC BY-SA 3.0, Col André Kritzinger); "Cogmanskloof Pass with old English Fort…" (CC BY-SA 3.0, A3alb).
     - Montagu: "Montagu street.JPG" (public domain, Zaian); "Montagu architecture.jpg" (CC BY 2.0, Chris Eason).

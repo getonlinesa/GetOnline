@@ -16,7 +16,7 @@
  },
  "stops": [
   {
-   "name": "Montagu",
+   "name": "Montagu", "photo": {"src": "/assets/routes/route-62-to-robertson/stop-montagu.webp", "alt": "Whitewashed Victorian houses on the main road in Montagu, with the mountains behind", "credit": "Chris Eason, CC BY 2.0", "creditUrl": "https://commons.wikimedia.org/wiki/File:Montagu_architecture.jpg"},
    "town": "Montagu",
    "type": "Town",
    "businessSlug": null,
@@ -29,7 +29,7 @@
    "featured": false
   },
   {
-   "name": "Cogmanskloof Pass, tunnel and Fort Sidney ruins",
+   "name": "Cogmanskloof Pass, tunnel and Fort Sidney ruins", "photo": {"src": "/assets/routes/route-62-to-robertson/stop-cogmanskloof-tunnel.webp", "alt": "The Cogmanskloof road tunnel through red rock, with the Fort Sidney ruins on the cliff above", "credit": "Col André Kritzinger, CC BY-SA 3.0", "creditUrl": "https://commons.wikimedia.org/wiki/File:Cogmanskloof_Tunnel,_Montagu.jpg"},
    "town": "Between Montagu and Ashton",
    "type": "Mountain pass",
    "businessSlug": null,
