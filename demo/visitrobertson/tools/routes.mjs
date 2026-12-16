@@ -104,10 +104,11 @@ export function prepareRoute(r, { site, businessBySlug }) {
 const mapsPlace = (s, site) => (s.geo ? `${s.geo.lat},${s.geo.lng}` : `${s.name.replace(/^Sample Business:\s*/i, '')}, ${s.town}, ${site.region || 'Western Cape'}`);
 export function mapsUrl(stops, site) {
   const used = stops.slice(0, 10).map((s) => mapsPlace(s, site));
-  const p = new URLSearchParams({ api: '1' });
-  if (used.length > 1) p.set('origin', used[0]);
+  // No origin: Google Maps starts from the visitor's current location. dir_action=navigate starts turn-by-turn
+  // navigation in the app where it can; otherwise Google shows the route.
+  const p = new URLSearchParams({ api: '1', travelmode: 'driving', dir_action: 'navigate' });
   p.set('destination', used[used.length - 1]);
-  if (used.length > 2) p.set('waypoints', used.slice(1, -1).join('|'));
+  if (used.length > 1) p.set('waypoints', used.slice(0, -1).join('|'));
   return `https://www.google.com/maps/dir/?${p}`;
 }
 const planHash = (route) => `#plan=~${route._stops.map((s) => (s.suggestedTime ? `${s.id}@${s.suggestedTime.replace(':', '')}` : s.id)).join(',')}`;
@@ -145,7 +146,7 @@ export function routeCard(r, root, { esc, compact = false, eager = false, viewBu
 <div class="rt-card-body"><h3><a href="${root}${r._url}">${esc(r.title)}</a></h3>
 ${compact ? '' : `<ul class="rt-tags" aria-label="Good for">${(r.goodFor || []).map((g) => `<li>${esc(g)}</li>`).join('')}</ul>`}
 <p class="rt-facts">${facts(r, esc)}</p>
-<div class="actions">${viewButton ? `<a class="btn btn-line" href="${root}${r._url}">View route</a>` : ''}<button type="button" class="btn btn-gold" data-route-load="${r.slug}">Load into My Day</button></div>
+<div class="actions">${viewButton ? `<a class="btn btn-line" href="${root}${r._url}">View route</a>` : ''}<button type="button" class="btn btn-gold" data-route-load="${r.slug}">Load this route</button></div>
 </div></article>`;
 }
 

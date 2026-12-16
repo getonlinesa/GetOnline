@@ -128,7 +128,7 @@ The My Day plan format and `#plan=` links are the same on every town site.
 4. **Featured stops (paid).** Set `"featured": true` on the stop and add it to `featuredStops.entries` with an end
    date: `{ "businessSlug": "sample-business-vineyard-bistro", "until": "2027-03-31" }`. At most 2 per route
    (`routes.maxFeaturedStops` in `data/site.json`). After the `until` date the stop disappears from the route, the
-   map and "Load into My Day", even before the weekly rebuild.
+   map and "Load this route", even before the weekly rebuild.
 5. **Extras (optional).** `tips` (title, text, links), `crossTown` (`{ "town": "Montagu", "site":
    "https://montagutown.co.za" }` links to that town's planner with the plan attached, marked "coming soon" until it
    is live) and `sources` (where the facts came from).
