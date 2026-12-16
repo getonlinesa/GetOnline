@@ -5,18 +5,64 @@
   "domain": "https://visitrobertson.co.za",
   "previewNoindex": true,
   "sampleMode": true,
-  "logo": { "letter": "R", "background": "#7a1f3d", "mountain": "#ffffff", "letterColour": "#d9a441" },
+  "logo": {
+    "letter": "R",
+    "background": "#7a1f3d",
+    "mountain": "#ffffff",
+    "letterColour": "#d9a441"
+  },
   "themeColour": "#7a1f3d",
-  "sponsor": { "name": "[Sponsor]", "logo": "/assets/img/sponsor.svg", "page": "/sponsor/" },
+  "sponsor": {
+    "name": "[Sponsor]",
+    "logo": "/assets/img/sponsor.svg",
+    "page": "/sponsor/"
+  },
   "whatsapp": "27727535744",
   "nav": [
-    { "label": "Directory", "href": "/directory/" },
-    { "label": "Events", "href": "/events/" },
-    { "label": "Things to do", "href": "/things-to-do/" },
-    { "label": "My Day", "href": "/my-day/" },
-    { "label": "Advertise", "href": "/advertise/" }
+    {
+      "label": "Directory",
+      "href": "/directory/"
+    },
+    {
+      "label": "Events",
+      "href": "/events/"
+    },
+    {
+      "label": "Things to do",
+      "href": "/things-to-do/"
+    },
+    {
+      "label": "Routes",
+      "href": "/routes/"
+    },
+    {
+      "label": "My Day",
+      "href": "/my-day/"
+    },
+    {
+      "label": "Advertise",
+      "href": "/advertise/"
+    }
   ],
-  "reservedSlugs": ["directory", "events", "my-day", "advertise", "sponsor", "things-to-do", "assets", "data", "feeds", "tools", "stats", "fonts", "img", "sitemap.xml", "robots.txt", "404"],
+  "reservedSlugs": [
+    "directory",
+    "events",
+    "my-day",
+    "advertise",
+    "sponsor",
+    "things-to-do",
+    "assets",
+    "data",
+    "feeds",
+    "tools",
+    "stats",
+    "fonts",
+    "img",
+    "sitemap.xml",
+    "robots.txt",
+    "404",
+    "routes"
+  ],
   "endpoints": {
     "track": "",
     "booking": "",
@@ -25,5 +71,33 @@
   "upsell": {
     "text": "Want a website and domain of your own? Get Online SA builds them in about 48 hours.",
     "url": "https://getonlinesa.co.za"
-  }
+  },
+  "routes": {
+    "maxFeaturedStops": 2,
+    "stripCount": 5,
+    "$comment": "Routes live in data/routes/<slug>.json. Featured stops per route are capped at maxFeaturedStops.",
+    "order": [
+      "wine-route",
+      "scenic-route-62",
+      "family-day-out",
+      "outdoor-nature",
+      "tractor-trip-day"
+    ]
+  },
+  "palette": {
+    "primary": "#2f4a33",
+    "primaryDark": "#1d3022",
+    "accent": "#7a1f3d",
+    "accentDark": "#591530",
+    "highlight": "#d9a441",
+    "background": "#fbf7ef",
+    "surface": "#ffffff",
+    "ink": "#23201b",
+    "muted": "#625c50",
+    "sky": "#f3d9b1",
+    "mountain": "#6d6a8a",
+    "leaf": "#6f8f4e"
+  },
+  "heroImage": "/assets/img/hero.svg",
+  "region": "Western Cape"
 }

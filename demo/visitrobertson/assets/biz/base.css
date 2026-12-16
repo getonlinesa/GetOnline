@@ -181,3 +181,6 @@ body.biz-page .toast{bottom:calc(132px + env(safe-area-inset-bottom))}
 .will-reveal.in{opacity:1;translate:0 0}
 @media(prefers-reduced-motion:reduce){.will-reveal{opacity:1;translate:none;transition:none}.bz *{transition:none!important;animation:none!important}}
 @media print{.bz-actions,.bz-dialog,.bz-nav,.bz-dots,.more-in,.upsell{display:none!important}.bz-track{display:block}.bz-slide:not(:first-child){display:none}}
+/* "Part of the ... route" link in the hero */
+.bz-route{display:flex;align-items:center;gap:.4rem;font-weight:600;margin:.5rem 0}
+.bz-route a{color:inherit}

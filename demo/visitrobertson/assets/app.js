@@ -56,7 +56,21 @@
     document.dispatchEvent(new CustomEvent('myday:change'));
   }
 
-  window.MyDay = { load, save, details, newStop, toast, esc, today, $, $$ };
+  // Google Maps directions: first stop is the start, last is the destination, the rest are waypoints (10 at most).
+  // Stops without a business page (towns, viewpoints) have coordinates or a map query in the catalogue, so they route too.
+  const LIMIT = 10;
+  const place = (d) => d.mapQuery || (d.lat != null && d.lng != null ? `${d.lat},${d.lng}` : `${d.name}, ${SITE.town}`);
+  function mapsUrl(stops) {
+    const used = stops.slice(0, LIMIT).map((s) => place(details(s) || s));
+    if (!used.length) return '';
+    const params = new URLSearchParams({ api: '1' });
+    if (used.length > 1) params.set('origin', used[0]);
+    params.set('destination', used[used.length - 1]);
+    if (used.length > 2) params.set('waypoints', used.slice(1, -1).join('|'));
+    return `https://www.google.com/maps/dir/?${params}`;
+  }
+
+  window.MyDay = { load, save, details, newStop, toast, esc, today, $, $$, mapsUrl, place, LIMIT };
 
   document.addEventListener('click', (e) => {
     const add = e.target.closest('[data-add]');

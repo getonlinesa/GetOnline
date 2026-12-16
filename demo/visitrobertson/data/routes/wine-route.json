@@ -1,0 +1,23 @@
+{
+  "slug": "wine-route",
+  "title": "Robertson wine route",
+  "seoTitle": "Robertson wine route: five cellars in a day | Visit Robertson",
+  "intro": "Five well-known cellars along the Breede River valley, from Cap Classique bubbles to riverside tastings. Start early, take it slowly and leave the driving to someone else.",
+  "description": "A one-day wine route through the Robertson valley: Graham Beck, Van Loveren, Springfield, Robertson Winery and Viljoensdrift, with safe-transport tips.",
+  "goodFor": ["Wine lovers", "Couples", "Groups"],
+  "heroImage": { "src": "/assets/routes/wine-route/placeholder-hero.webp", "alt": "Placeholder artwork of vineyards below the mountains", "placeholder": true },
+  "stops": [
+    { "name": "Graham Beck", "town": "Robertson", "type": "Wine estate", "businessSlug": null, "geo": null, "geoTodo": "TODO: look up on Google Maps (Graham Beck tasting room, Robertson). Not confirmed from the sources.", "note": "Cap Classique cellar and tasting room, founded in 1983 in the Robertson Valley.", "suggestedTime": "09:30", "featured": false },
+    { "name": "Van Loveren", "town": "Robertson", "type": "Wine estate", "businessSlug": null, "geo": { "lat": -33.875278, "lng": 20.002616 }, "note": "Family wine estate on the road to Bonnievale, known for its Cap Classique and Calcrete range.", "suggestedTime": "11:00", "featured": false },
+    { "name": "Sample Business: Vineyard Bistro", "town": "Robertson", "type": "Restaurant", "businessSlug": "sample-business-vineyard-bistro", "geo": { "lat": -33.8101, "lng": 19.8786 }, "note": "SAMPLE featured stop: shows how a paid Featured stop looks. Not a real business.", "suggestedTime": "12:30", "featured": true },
+    { "name": "Springfield Estate", "town": "Robertson", "type": "Wine estate", "businessSlug": null, "geo": { "lat": -33.836953, "lng": 19.915706 }, "note": "Wine estate on the R317 between Robertson and Bonnievale.", "suggestedTime": "14:00", "featured": false },
+    { "name": "Robertson Winery", "town": "Robertson", "type": "Wine cellar", "businessSlug": null, "geo": { "lat": -33.808563, "lng": 19.876143 }, "note": "The town's long-standing cellar, close to the centre of Robertson.", "suggestedTime": "15:15", "featured": false },
+    { "name": "Viljoensdrift", "town": "Robertson", "type": "Wine estate", "businessSlug": null, "geo": { "lat": -33.868853, "lng": 19.986217 }, "note": "Riverside wine farm on the R317, home of the Uncle Ben 2 river cruise.", "suggestedTime": "16:30", "featured": false }
+  ],
+  "featuredStops": { "max": 2, "entries": [ { "businessSlug": "sample-business-vineyard-bistro", "until": "2027-03-31" } ] },
+  "tips": [
+    { "title": "Don't drink and drive", "text": "Book a driver or a guided tasting tour. Wine Valley Safari and Wine Hop Tuk Tuk both run tours of the Langeberg wine region.", "links": [ { "label": "Wine Valley Safari and Wine Hop Tuk Tuk on Robertson Tourism", "url": "https://robertsonr62.com/experiences" } ] }
+  ],
+  "crossTown": [],
+  "sources": ["https://robertsonr62.com/wine", "https://robertsonr62.com/experiences", "https://viljoensdrift.co.za/river/"]
+}

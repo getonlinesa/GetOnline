@@ -1,4 +1,5 @@
-// Builds the free business pages for a Visit <Town> site from data/site.json and data/businesses/*.json.
+// Builds the free business pages and the routes for a Visit <Town> site from data/site.json,
+// data/businesses/*.json and data/routes/*.json.
 //
 //   node tools/build.mjs          validate, then write every business page, the catalogue, the listing grids and sitemap.xml
 //   node tools/build.mjs --check  validate only (exit code 1 on errors), write nothing
@@ -9,10 +10,13 @@ import { existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { validateRoute, prepareRoute, placeEntries, routesForBrowser, routeCard, routePage, routesIndex } from './routes.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const CHECK_ONLY = process.argv.includes('--check');
 const GENERATOR = 'visit-town business build';
+// Hand-made pages that link the shared CSS and JS; the build keeps their ?v= cache-busting numbers current.
+const HAND_MADE = ['index.html', 'directory/index.html', 'events/index.html', 'things-to-do/index.html', 'my-day/index.html', 'advertise/index.html', 'sponsor/index.html'];
 
 // ---------------------------------------------------------------- helpers
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -251,7 +255,7 @@ const ICON = {
 const icon = (name, cls = 'ic') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICON[name]}</svg>`;
 
 // ---------------------------------------------------------------- site frame (shared header and footer)
-function frameHead(site, { title, description, canonical, root, extraHead = '', bodyClass = '' }) {
+function frameHead(site, { title, description, canonical, root, extraHead = '', bodyClass = '', current = '/directory/', bodyAttrs = '' }) {
   return `<!doctype html>
 <html lang="en-ZA">
 <head>
@@ -265,13 +269,13 @@ ${site.previewNoindex ? '<meta name="robots" content="noindex,nofollow">\n' : ''
 <link rel="icon" href="${root}assets/img/favicon.svg" type="image/svg+xml">
 ${extraHead}
 </head>
-<body class="${bodyClass}" data-root="${root}">
+<body class="${bodyClass}" data-root="${root}"${bodyAttrs}>
 <a class="skip" href="#main">Skip to content</a>
 ${site.sampleMode ? '<div class="preview-bar">Preview: all listings, events and photos are SAMPLES</div>\n' : ''}<header class="site-header"><div class="wrap">
 <a class="brand" href="${root}"><img src="${root}assets/img/favicon.svg" alt="" width="38" height="38"><span>${esc(site.siteName)}</span></a>
 <a class="header-sponsor" href="${root}${site.sponsor.page.replace(/^\//, '')}"><small>Sponsored by</small><img src="${root}${site.sponsor.logo.replace(/^\//, '')}" alt="${esc(site.sponsor.name)}" width="96" height="32"></a>
 <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
-<nav id="menu" aria-label="Main">${site.nav.map((n) => `<a href="${root}${n.href.replace(/^\//, '')}"${n.href === '/directory/' ? ' aria-current="page"' : ''}>${esc(n.label)}</a>`).join('')}</nav>
+<nav id="menu" aria-label="Main">${site.nav.map((n) => `<a href="${root}${n.href.replace(/^\//, '')}"${n.href === current ? ' aria-current="page"' : ''}>${esc(n.label)}</a>`).join('')}</nav>
 </div></header>`;
 }
 function frameFoot(site, root, scripts) {
@@ -515,6 +519,7 @@ ${site.sampleMode && /^Sample Business/i.test(b.name) ? '<p class="bz-sample">Sa
 <h1>${esc(plainName(b.name))}${/^Sample Business/i.test(b.name) ? '<span class="sr"> (Sample Business)</span>' : ''}</h1>
 ${b.tagline ? `<p class="bz-tagline">${esc(b.tagline)}</p>` : ''}
 ${featured ? `<p class="bz-badge"${b.featured.until ? ` data-featured-until="${b.featured.until}"` : ''}>${icon('star')}<span>Featured in ${esc(town)}</span></p>` : ''}
+${(ctx.routesOf.get(b.slug) || []).map((r) => `<p class="bz-route">${icon('pin')}<span>Part of the <a href="${root}${r._url}">${esc(r.title)}</a></span></p>`).join('')}
 ${highlights.length ? `<ul class="bz-highlights">${highlights.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>` : ''}
 </div>
 ${gallery}
@@ -547,8 +552,8 @@ async function main() {
   const site = JSON.parse(await read('data/site.json'));
   const files = (await readdir(join(ROOT, 'data/businesses'))).filter((f) => f.endsWith('.json')).sort();
   const dataJs = await read('assets/data.js');
-  const catalog = JSON.parse(/window\.CATALOG=(\{.*\});/s.exec(dataJs)[1]);
-  const siteJs = JSON.parse(/window\.SITE=(\{.*?\});/s.exec(dataJs)[1]);
+  const catalog = JSON.parse(/window\.CATALOG=(\{.*?\});\n/s.exec(dataJs)[1]);
+  const siteJs = JSON.parse(/window\.SITE=(\{.*?\});\n/s.exec(dataJs)[1]);
 
   // Folders that are not ours: business slugs must not clash with them.
   const existingDirs = new Set();
@@ -571,6 +576,18 @@ async function main() {
   }
   const slugs = businesses.map((b) => b.slug);
   for (const s of slugs) if (slugs.indexOf(s) !== slugs.lastIndexOf(s)) fail('data/businesses', `slug "${s}" is used twice.`);
+
+  // --- routes
+  site._root = ROOT;
+  site._today = today;
+  const routeFiles = existsSync(join(ROOT, 'data/routes')) ? (await readdir(join(ROOT, 'data/routes'))).filter((f) => f.endsWith('.json')).sort() : [];
+  const rawRoutes = [];
+  for (const f of routeFiles) {
+    let r;
+    try { r = JSON.parse(await read(`data/routes/${f}`)); } catch (e) { fail(`data/routes/${f}`, `not valid JSON: ${e.message}`); continue; }
+    validateRoute(r, f, { site, businesses: new Set(slugs), fail, warn });
+    rawRoutes.push(r);
+  }
   if (errors.length) return report(1);
 
   for (const b of businesses) {
@@ -593,7 +610,14 @@ async function main() {
   const sorted = [...businesses.filter((b) => b._featured).sort(byName), ...businesses.filter((b) => !b._featured).sort(byName)];
   const events = Object.entries(catalog).filter(([, c]) => c.type === 'Event' && (c.endDate || c.date) >= today).map(([id, c]) => ({ id, ...c })).sort((a, b) => a.date.localeCompare(b.date));
 
-  if (CHECK_ONLY) return report(0, `${businesses.length} business files are valid.`);
+  const businessBySlug = new Map(businesses.map((b) => [b.slug, b]));
+  const order = site.routes?.order || [];
+  const routes = rawRoutes.map((r) => prepareRoute(r, { site, businessBySlug }))
+    .sort((a, b) => ((order.indexOf(a.slug) + 1 || 99) - (order.indexOf(b.slug) + 1 || 99)) || a.title.localeCompare(b.title));
+  const routesOf = new Map();
+  for (const r of routes) for (const s of r._stops) if (s.businessSlug) routesOf.set(s.businessSlug, [...(routesOf.get(s.businessSlug) || []), r]);
+
+  if (CHECK_ONLY) return report(0, `${businesses.length} business files and ${routes.length} routes are valid.`);
 
   // --- catalogue for the planner: business entries rebuilt from the data files, everything else kept
   const nextCatalog = {};
@@ -610,25 +634,51 @@ async function main() {
   for (const [id, c] of Object.entries(catalog)) {
     if (businessIds.has(id)) continue;
     if (CATEGORIES.includes(c.type)) { warn('assets/data.js', `listing "${id}" has no data file any more, so it was taken out of the catalogue.`); continue; }
+    if (c.place) continue; // route places are rebuilt below
     nextCatalog[id] = c;
   }
+  // Route stops without a business page ("place-<name>"): towns, viewpoints, wine estates not listed yet.
+  Object.assign(nextCatalog, placeEntries(routes, site));
   const nextSite = { ...siteJs, id: site.id, town: site.town, siteName: site.siteName, sponsor: site.sponsor.name, whatsapp: site.whatsapp, domain: site.domain, endpoints: site.endpoints };
-  const newDataJs = `window.SITE=${JSON.stringify(nextSite)};\nwindow.CATALOG=${JSON.stringify(nextCatalog)};\n`;
+  const newDataJs = `window.SITE=${JSON.stringify(nextSite)};\nwindow.CATALOG=${JSON.stringify(nextCatalog)};\nwindow.ROUTES=${JSON.stringify(routesForBrowser(routes))};\n`;
   await writeFile(join(ROOT, 'assets/data.js'), newDataJs);
 
   // --- logo / favicon from the town config
   const L = site.logo;
   await writeFile(join(ROOT, 'assets/img/favicon.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="${L.background}"/><path d="M6 50l18-24 10 12 9-15 15 27z" fill="${L.mountain}"/><text x="32" y="22" font-family="Georgia,serif" font-size="19" font-weight="700" fill="${L.letterColour}" text-anchor="middle">${esc(L.letter)}</text></svg>`);
 
+  // --- town look from the config: palette in styles.css, home hero artwork
+  if (site.palette) {
+    const css = await read('assets/styles.css');
+    const vars = Object.entries(site.palette).map(([k, val]) => `--${k.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`)}:${val}`).join(';');
+    const next = css.replace(/^:root\{[^}]*\}/, `:root{${vars}}`);
+    if (next !== css) await writeFile(join(ROOT, 'assets/styles.css'), next);
+  }
+  if (site.heroImage) {
+    const home = await read('index.html');
+    const next = home.replace(/(<section class="hero" style="background-image:url\(')[^']*('\))/, `$1${site.heroImage.replace(/^\//, '')}$2`);
+    if (next !== home) await writeFile(join(ROOT, 'index.html'), next);
+  }
+
   // --- versions for cache busting
   const v = async (p) => hash(await read(p));
-  const versions = { data: hash(newDataJs), app: await v('assets/app.js'), track: await v('assets/track.js'), site: await v('assets/styles.css'), base: await v('assets/biz/base.css'), bizjs: await v('assets/biz/business.js') };
+  const versions = { data: hash(newDataJs), app: await v('assets/app.js'), track: await v('assets/track.js'), site: await v('assets/styles.css'), base: await v('assets/biz/base.css'), bizjs: await v('assets/biz/business.js'), routescss: await v('assets/routes.css'), routesjs: await v('assets/routes.js'), planner: await v('assets/planner.js') };
   for (const s of Object.keys(STYLES)) versions[s] = await v(`assets/biz/style-${s}.css`);
 
   // --- pages
   for (const b of businesses) {
     await mkdir(join(ROOT, b.slug), { recursive: true });
-    await writeFile(join(ROOT, b.slug, 'index.html'), businessPage(b, { site, root: '../', versions, all: sorted, events }));
+    await writeFile(join(ROOT, b.slug, 'index.html'), businessPage(b, { site, root: '../', versions, all: sorted, events, routesOf }));
+  }
+  const rctx = { site, esc, icon, frameHead, frameFoot, versions, routes, plainName };
+  await mkdir(join(ROOT, 'routes'), { recursive: true });
+  await writeFile(join(ROOT, 'routes/index.html'), routesIndex(routes, { ...rctx, root: '../' }));
+  for (const r of routes) {
+    await mkdir(join(ROOT, 'routes', r.slug), { recursive: true });
+    await writeFile(join(ROOT, 'routes', r.slug, 'index.html'), routePage(r, { ...rctx, root: '../../' }));
+  }
+  for (const e of await readdir(join(ROOT, 'routes'), { withFileTypes: true })) {
+    if (e.isDirectory() && !routes.some((r) => r.slug === e.name)) warn(`routes/${e.name}`, 'this route page was built from a data file that no longer exists. Delete the folder.');
   }
 
   // --- listing grids in the existing pages (between <!--biz:NAME--> markers)
@@ -644,20 +694,39 @@ async function main() {
     if (!re.test(html)) { warn(file, `marker <!--biz:${name}--> not found; listing not updated.`); continue; }
     await writeFile(join(ROOT, file), html.replace(re, `$1${list.map((b, i) => card(b, root, { eager: name === 'all' && i === 0 })).join('')}$2`));
   }
+  const strips = [
+    ['index.html', 'strip', `<div class="rt-strip">${routes.slice(0, site.routes?.stripCount ?? 5).map((r) => routeCard(r, '', { esc, viewButton: false })).join('')}</div>`],
+    ['my-day/index.html', 'start', `<div class="rt-strip rt-strip--compact">${routes.map((r) => routeCard(r, '../', { esc, compact: true })).join('')}</div>`],
+  ];
+  for (const [file, name, html] of strips) {
+    const page = await read(file);
+    const re = new RegExp(`(<!--routes:${name}-->)[\\s\\S]*?(<!--/routes:${name}-->)`);
+    if (!re.test(page)) { warn(file, `marker <!--routes:${name}--> not found; routes not shown.`); continue; }
+    await writeFile(join(ROOT, file), page.replace(re, () => `<!--routes:${name}-->${html}<!--/routes:${name}-->`));
+  }
+
+  // --- cache busting in the hand-made pages (they link the same shared files)
+  const SHARED = { 'data.js': versions.data, 'app.js': versions.app, 'track.js': versions.track, 'styles.css': versions.site, 'routes.css': versions.routescss, 'routes.js': versions.routesjs, 'planner.js': versions.planner };
+  for (const file of HAND_MADE) {
+    if (!existsSync(join(ROOT, file))) continue;
+    const html = await read(file);
+    const next = html.replace(/(assets\/(data\.js|app\.js|track\.js|styles\.css|routes\.css|routes\.js|planner\.js))\?v=[0-9a-z]+/g, (m, path, name) => `${path}?v=${SHARED[name]}`);
+    if (next !== html) await writeFile(join(ROOT, file), next);
+  }
 
   // --- sitemap
-  const pages = ['', 'directory/', 'events/', 'things-to-do/', 'my-day/', 'advertise/', 'sponsor/'];
-  const urls = [...pages, ...sorted.map((b) => `${b.slug}/`)].map((p) => `<url><loc>${site.domain}/${p}</loc></url>`);
+  const pages = ['', 'directory/', 'events/', 'things-to-do/', 'routes/', 'my-day/', 'advertise/', 'sponsor/'];
+  const urls = [...pages, ...routes.map((r) => r._url), ...sorted.map((b) => `${b.slug}/`)].map((p) => `<url><loc>${site.domain}/${p}</loc></url>`);
   await writeFile(join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
 
   // --- generated pages whose data file has gone
   for (const e of await readdir(ROOT, { withFileTypes: true })) {
-    if (!e.isDirectory() || businessIds.has(e.name)) continue;
+    if (!e.isDirectory() || businessIds.has(e.name) || e.name === 'routes') continue;
     const idx = join(ROOT, e.name, 'index.html');
     if (existsSync(idx) && (await readFile(idx, 'utf8')).includes(`content="${GENERATOR}"`)) warn(e.name, 'this page was built from a data file that no longer exists. Delete the folder if the business has gone.');
   }
 
-  report(0, `Built ${businesses.length} business pages (${featuredList.length} featured today, ${today}). Styles used: ${[...new Set(businesses.map((b) => b._theme.style))].join(', ')}.`);
+  report(0, `Built ${businesses.length} business pages (${featuredList.length} featured today, ${today}) and ${routes.length} routes. Styles used: ${[...new Set(businesses.map((b) => b._theme.style))].join(', ')}.`);
 }
 
 function report(code, done) {

@@ -79,9 +79,11 @@ Default looks for a business with no theme: Eat fresh, Stay elegant, Shop rustic
 Only the business area changes. The Visit Robertson header, footer, "More in Robertson", upsell and site colours stay the same.
 
 ## Tracking and reports
-All buttons report through one function, `track(event, { slug, method })` in `assets/track.js`. Events: `page_view`,
+All buttons report through one function, `track(event, { slug, method, route })` in `assets/track.js`. Events: `page_view`,
 `whatsapp_click`, `call_click`, `website_click`, `booking_request` (method whatsapp, email or external),
-`add_to_my_day`, `share_click`. Only business, event, date and method are recorded: no personal data.
+`add_to_my_day`, `share_click`, and for routes `route_view`, `route_loaded_to_my_day` (method new, add or replace),
+`route_opened_in_maps`, `route_shared` and `route_stop_click` (slug = the business, route = the route).
+Only business or route, event, date and method are recorded: no personal data.
 
 - **Preview:** counts are kept in the browser and logged to the console. `/stats/` shows them per business per month
   and downloads a CSV.
@@ -93,11 +95,54 @@ All buttons report through one function, `track(event, { slug, method })` in `as
 ## Clone for another town (Montagu, McGregor, Bonnievale)
 1. Copy the whole `demo/visitrobertson/` folder, e.g. to `montagu/`.
 2. Edit `data/site.json`: `id` (`montagu`), `town`, `siteName`, `domain` (`https://montagutown.co.za`), `logo.letter`
-   (`M`) and logo colours, `themeColour`, `sponsor`, `whatsapp`.
-3. Replace `data/businesses/` with that town's businesses and photos. Write fresh text for each town; don't copy
-   Robertson's and swap the name (Google treats that as duplicate content).
-4. Run the build. The business pages, catalogue, planner and sitemap follow the new config.
+   (`M`) and logo colours, `themeColour`, `palette` (the site colours, written into `assets/styles.css`),
+   `heroImage` (home hero artwork), `sponsor`, `whatsapp`.
+3. Replace `data/businesses/` and `data/routes/` with that town's businesses, routes and photos. Write fresh text for
+   each town; don't copy Robertson's and swap the name (Google treats that as duplicate content).
+4. Run the build. The business pages, routes, catalogue, planner and sitemap follow the new config.
 
-Note: the rest of the town site (home, events, things to do, planner page text, colours in `assets/styles.css` and
-the hero artwork) is still hand-made HTML in this preview; moving those into the town config is the next step.
+Note: the rest of the town site text (home, events, things to do, planner page wording) is still hand-made HTML in
+this preview; moving that into the town config is the next step.
 The My Day plan format and `#plan=` links are the same on every town site.
+
+## How to add a new route in 10 minutes
+1. **Copy a route.** Duplicate `data/routes/family-day-out.json` and name it after the new slug, e.g.
+   `data/routes/river-day.json`. Set `"slug": "river-day"` (lower case, hyphens; must match the file name).
+2. **Write the text.** `title` (shown on the page), `seoTitle` (browser tab and Google, under 60 characters, ending
+   in `| Visit Robertson`), `intro` (2 to 3 sentences), `description` (unique, under 155 characters) and `goodFor`
+   tags such as `["Families", "Kids"]`.
+3. **Add the stops** in visiting order. Each stop:
+   ```json
+   { "name": "Viljoensdrift river cruise (Uncle Ben 2)", "town": "Robertson", "type": "River cruise",
+     "businessSlug": null, "geo": { "lat": -33.868853, "lng": 19.986217 },
+     "note": "One short, factual sentence.", "days": "Daily, booking essential",
+     "suggestedTime": "11:00", "featured": false }
+   ```
+   - Real places only. Don't invent phone numbers, prices or opening hours. Every stop already shows
+     "Check times with the venue"; `days` is optional (e.g. `"Thu–Sun"`).
+   - `geo`: copy the pin from Google Maps (right-click the place, click the numbers). If you can't confirm it, leave
+     `"geo": null` and add `"geoTodo": "TODO: what still needs checking"`. Don't guess. The stop still works in
+     My Day and Google Maps (by name) but is left off the schematic map.
+   - `businessSlug`: if the stop has a business page, put its slug here. The stop then links to that page and the
+     page shows "Part of the [route]". Stops without a page get the id `place-<name>` automatically.
+4. **Featured stops (paid).** Set `"featured": true` on the stop and add it to `featuredStops.entries` with an end
+   date: `{ "businessSlug": "sample-business-vineyard-bistro", "until": "2027-03-31" }`. At most 2 per route
+   (`routes.maxFeaturedStops` in `data/site.json`). After the `until` date the stop disappears from the route, the
+   map and "Load into My Day", even before the weekly rebuild.
+5. **Extras (optional).** `tips` (title, text, links), `crossTown` (`{ "town": "Montagu", "site":
+   "https://montagutown.co.za" }` links to that town's planner with the plan attached, marked "coming soon" until it
+   is live) and `sources` (where the facts came from).
+6. **Hero image.** Put the photo in `data/route-photos/<slug>/` and run `npm run images` in `tools/`; set
+   `heroImage.src` to `/assets/routes/<slug>/<name>.webp` with `alt` text. Set `"placeholder": true` until it is a
+   real photo.
+7. **Build:** `node tools/build.mjs`. It checks the file (missing geo without a TODO, too many featured stops,
+   unknown business slugs, times out of order) and writes `/routes/<slug>/`, the routes index, the home strip,
+   the planner's "Start from a route", the catalogue and the sitemap. Order on the home page: `routes.order` in
+   `data/site.json`.
+
+**How routes use My Day.** A route loads into the same planner (`localStorage` key `myday:<site id>`, format
+`{date, stops:[{id, time, snap}]}`). If the visitor already has stops, they're asked "Replace my day or add to it?".
+The only format change is new catalogue ids for places without a business page (`place-graham-beck`, etc.). They use
+the same id characters, so existing saved days and `#plan=YYYY-MM-DD~id@HHMM,id` links keep working unchanged, and
+old links simply never contain place ids. Distance on a route card is the straight-line distance between stops and is
+only shown when every stop has a verified pin; the time span comes from the suggested times.

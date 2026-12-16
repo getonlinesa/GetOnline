@@ -1,0 +1,20 @@
+{
+  "slug": "scenic-route-62",
+  "title": "Scenic Route 62: Robertson to Montagu",
+  "seoTitle": "Scenic Route 62 from Robertson to Montagu | Visit Robertson",
+  "intro": "Start with the town's history, then follow Route 62 east through Ashton and the dramatic Cogmanskloof gorge, under Thomas Bain's 1877 tunnel, to finish in the hot springs at Montagu.",
+  "description": "A scenic Route 62 drive from Robertson Museum through Ashton and Cogmanskloof, past the Fort Sidney ruins, to Montagu and Avalon Springs.",
+  "goodFor": ["Road trippers", "History", "Photographers"],
+  "heroImage": { "src": "/assets/routes/scenic-route-62/placeholder-hero.webp", "alt": "Placeholder artwork of a road through a mountain gorge", "placeholder": true },
+  "stops": [
+    { "name": "Robertson Museum", "town": "Robertson", "type": "Museum", "businessSlug": null, "geo": { "lat": -33.800198, "lng": 19.885723 }, "geoNote": "From the museum's map listing (50 Paul Kruger St). Check on Google Maps before going live.", "note": "Local history museum on Paul Kruger Street.", "suggestedTime": "09:30", "featured": false },
+    { "name": "Ashton", "town": "Ashton", "type": "Town", "businessSlug": null, "geo": { "lat": -33.833944, "lng": 20.055337 }, "note": "Small valley town where Route 62 begins, at the junction with the R60.", "suggestedTime": "11:00", "featured": false },
+    { "name": "Cogmanskloof Pass, tunnel and Fort Sidney ruins", "town": "Between Ashton and Montagu", "type": "Mountain pass", "businessSlug": null, "geo": { "lat": -33.803032, "lng": 20.09458 }, "note": "Thomas Bain's 1877 pass through the Langeberg, with a short road tunnel and the 1901 Fort Sidney ruins on the rock above. Park at the picnic spot to walk up.", "suggestedTime": "11:30", "featured": false },
+    { "name": "Montagu", "town": "Montagu", "type": "Town", "businessSlug": null, "geo": { "lat": -33.786994, "lng": 20.117828 }, "note": "Historic Route 62 town at the eastern end of Cogmanskloof.", "suggestedTime": "12:30", "featured": false },
+    { "name": "Avalon Springs", "town": "Montagu", "type": "Hot springs", "businessSlug": null, "geo": { "lat": -33.765883, "lng": 20.117475 }, "note": "Hot springs resort in Montagu; the operator says the water rises at 43 °C.", "suggestedTime": "14:30", "featured": false }
+  ],
+  "featuredStops": { "max": 2, "entries": [] },
+  "tips": [],
+  "crossTown": [ { "town": "Montagu", "site": "https://montagutown.co.za" } ],
+  "sources": ["https://capewinelands.net/en/routes/cogmanskloof/", "https://montagu.org.za/information/cogmanskloof/", "https://robertsonr62.com/experiences", "https://whatsonincapetown.com/6-kid-friendly-adventures-in-robertson/"]
+}

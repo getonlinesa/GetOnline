@@ -5,8 +5,8 @@
 //      and BUSINESS_EMAILS (JSON map slug -> email, so the address is never taken from the browser).
 //   3. In data/site.json set endpoints.track to https://<worker>/t, endpoints.booking to https://<worker>/booking,
 //      and endpoints.turnstileSiteKey to the Turnstile site key. Rebuild.
-// Routes: POST /t (count an event), GET /t/export.json and /t/export.csv (counts per business per month), POST /booking.
-const EVENTS = new Set(['page_view', 'whatsapp_click', 'call_click', 'website_click', 'booking_request', 'add_to_my_day', 'share_click']);
+// Routes: POST /t (count an event), GET /t/export.json and /t/export.csv (counts per business or route per month), POST /booking.
+const EVENTS = new Set(['page_view', 'whatsapp_click', 'call_click', 'website_click', 'booking_request', 'add_to_my_day', 'share_click', 'route_view', 'route_loaded_to_my_day', 'route_opened_in_maps', 'route_shared', 'route_stop_click']);
 
 export default {
   async fetch(req, env) {
@@ -21,16 +21,17 @@ export default {
       if (!EVENTS.has(r.event) || !/^[a-z0-9-]{1,80}$/.test(r.slug || '') || !/^[a-z0-9-]{1,40}$/.test(r.site || '')) return new Response('bad', { status: 400, headers: cors });
       const date = new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Johannesburg' });
       const method = String(r.method || '').replace(/[^a-z]/g, '').slice(0, 20);
-      await env.DB.prepare('INSERT INTO counts (site, slug, event, method, day, n) VALUES (?1, ?2, ?3, ?4, ?5, 1) ON CONFLICT (site, slug, event, method, day) DO UPDATE SET n = n + 1')
-        .bind(r.site, r.slug, r.event, method, date).run();
+      const route = /^[a-z0-9-]{1,80}$/.test(r.route || '') ? r.route : '';
+      await env.DB.prepare('INSERT INTO counts (site, slug, event, method, route, day, n) VALUES (?1, ?2, ?3, ?4, ?5, ?6, 1) ON CONFLICT (site, slug, event, method, route, day) DO UPDATE SET n = n + 1')
+        .bind(r.site, r.slug, r.event, method, route, date).run();
       return new Response(null, { status: 204, headers: cors });
     }
 
     if (url.pathname === '/t/export.json' || url.pathname === '/t/export.csv') {
       const site = url.searchParams.get('site') || '';
-      const { results } = await env.DB.prepare("SELECT substr(day, 1, 7) AS month, slug, event, method, SUM(n) AS n FROM counts WHERE (?1 = '' OR site = ?1) GROUP BY month, slug, event, method ORDER BY month, slug").bind(site).all();
-      if (url.pathname.endsWith('.json')) return Response.json(results.map((x) => [x.month, x.slug, x.event, x.method, x.n]), { headers: cors });
-      const csv = ['month,slug,event,method,count', ...results.map((x) => [x.month, x.slug, x.event, x.method, x.n].join(','))].join('\n');
+      const { results } = await env.DB.prepare("SELECT substr(day, 1, 7) AS month, slug, event, method, route, SUM(n) AS n FROM counts WHERE (?1 = '' OR site = ?1) GROUP BY month, slug, event, method, route ORDER BY month, slug").bind(site).all();
+      if (url.pathname.endsWith('.json')) return Response.json(results.map((x) => [x.month, x.slug, x.event, x.method, x.route, x.n]), { headers: cors });
+      const csv = ['month,slug,event,method,route,count', ...results.map((x) => [x.month, x.slug, x.event, x.method, x.route, x.n].join(','))].join('\n');
       return new Response(csv, { headers: { ...cors, 'content-type': 'text/csv' } });
     }
 
