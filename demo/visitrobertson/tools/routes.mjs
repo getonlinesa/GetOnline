@@ -280,7 +280,7 @@ ${s.note ? `<p>${esc(s.note)}</p>` : ''}
 <figure class="rt-hero-img"><img src="${root}${r._hero}" srcset="${root}${r._heroSmall} 800w, ${root}${r._hero} 1600w" sizes="(min-width: 900px) 50vw, 100vw" alt="${esc(r.heroImage.alt)}" width="1600" height="1000" fetchpriority="high">${r.heroImage.placeholder ? '<figcaption>Placeholder artwork</figcaption>' : ''}</figure>
 </header>
 <nav class="rt-actions wrap" aria-label="Route actions">
-<button type="button" class="btn btn-gold" data-route-load="${r.slug}">Load this route into My Day</button>
+<button type="button" class="btn btn-gold" data-route-load="${r.slug}">Load this route</button>
 <a class="btn btn-line" href="${esc(gMaps)}" target="_blank" rel="noopener" data-route-maps="${r.slug}">${icon('pin')} Open in Google Maps</a>
 <button type="button" class="btn btn-line" data-route-share="${r.slug}">${icon('share')} Share route</button>
 <button type="button" class="btn btn-add" data-route-book="${r.slug}">${icon('book')} Book my whole day</button>
