@@ -1,0 +1,40 @@
+{
+  "slug": "sample-business-riverside-grill",
+  "name": "Sample Business: Riverside Grill",
+  "category": "Eat",
+  "tagline": "Relaxed family dinners and weekend braai plates.",
+  "about": "Sample text. Relaxed family dinners and weekend braai plates. This placeholder copy shows how a business tells visitors who they are and what makes them worth a stop. Replace it with the business's own words.",
+  "services": [
+    "Sample grill menu",
+    "Sample kids' menu"
+  ],
+  "photos": [
+    "/assets/businesses/sample-business-riverside-grill/placeholder-1.webp",
+    "/assets/businesses/sample-business-riverside-grill/placeholder-2.webp",
+    "/assets/businesses/sample-business-riverside-grill/placeholder-3.webp"
+  ],
+  "hours": {
+    "Mon": "Closed",
+    "Tue-Sat": "08:30-21:00",
+    "Sun": "09:00-15:00"
+  },
+  "phone": "+27000000000",
+  "whatsapp": "+27000000000",
+  "email": "sample@example.com",
+  "address": "Sample address, Robertson",
+  "geo": {
+    "lat": -33.8152,
+    "lng": 19.8903
+  },
+  "booking": {
+    "methods": [
+      "whatsapp"
+    ],
+    "type": "table",
+    "externalUrl": null
+  },
+  "featured": {
+    "active": false,
+    "until": null
+  }
+}

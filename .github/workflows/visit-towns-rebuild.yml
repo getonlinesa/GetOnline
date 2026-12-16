@@ -1,0 +1,33 @@
+# Rebuilds the Visit <Town> business pages every night just after midnight (SA time), so featured listings
+# drop off after their featured.until date, and whenever a business data file changes on main.
+# It commits only when the built pages actually change. The pages also hide expired badges in the
+# browser on load, so a late or failed run never shows a stale "Featured" badge.
+name: Visit towns rebuild
+on:
+  schedule:
+    - cron: '5 22 * * *' # 00:05 Africa/Johannesburg
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['demo/visitrobertson/data/**']
+permissions:
+  contents: write
+concurrency: visit-towns-rebuild
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Build Visit Robertson business pages
+        run: node demo/visitrobertson/tools/build.mjs
+      - name: Commit if anything changed
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "visit-towns-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A demo/
+            git commit -m "Rebuild Visit town business pages"
+            git push
+          fi

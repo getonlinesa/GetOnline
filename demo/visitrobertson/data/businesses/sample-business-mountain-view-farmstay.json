@@ -1,0 +1,38 @@
+{
+  "slug": "sample-business-mountain-view-farmstay",
+  "name": "Sample Business: Mountain View Farm Stay",
+  "category": "Stay",
+  "tagline": "Self-catering cottages between the vineyards.",
+  "about": "Sample text. Self-catering cottages between the vineyards. This placeholder copy shows how a business tells visitors who they are and what makes them worth a stop. Replace it with the business's own words.",
+  "services": [
+    "Sample self-catering cottage",
+    "Sample farm walks"
+  ],
+  "photos": [
+    "/assets/businesses/sample-business-mountain-view-farmstay/placeholder-1.webp",
+    "/assets/businesses/sample-business-mountain-view-farmstay/placeholder-2.webp",
+    "/assets/businesses/sample-business-mountain-view-farmstay/placeholder-3.webp"
+  ],
+  "hours": {
+    "Daily": "07:00-20:00"
+  },
+  "phone": "+27000000000",
+  "whatsapp": "+27000000000",
+  "email": "sample@example.com",
+  "address": "Sample address, Robertson",
+  "geo": {
+    "lat": -33.7861,
+    "lng": 19.8622
+  },
+  "booking": {
+    "methods": [
+      "whatsapp"
+    ],
+    "type": "room",
+    "externalUrl": null
+  },
+  "featured": {
+    "active": false,
+    "until": null
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "slug": "sample-business-town-gift-shop",
+  "name": "Sample Business: Town Gift Shop",
+  "category": "Shop",
+  "tagline": "Local crafts, rose products and small gifts.",
+  "about": "Sample text. Local crafts, rose products and small gifts. This placeholder copy shows how a business tells visitors who they are and what makes them worth a stop. Replace it with the business's own words.",
+  "services": [
+    "Sample crafts",
+    "Sample rose products"
+  ],
+  "photos": [
+    "/assets/businesses/sample-business-town-gift-shop/placeholder-1.webp",
+    "/assets/businesses/sample-business-town-gift-shop/placeholder-2.webp",
+    "/assets/businesses/sample-business-town-gift-shop/placeholder-3.webp"
+  ],
+  "hours": {
+    "Mon-Fri": "08:00-17:00",
+    "Sat": "09:00-13:00",
+    "Sun": "Closed"
+  },
+  "phone": "+27000000000",
+  "whatsapp": "+27000000000",
+  "email": "sample@example.com",
+  "address": "Sample address, Robertson",
+  "geo": {
+    "lat": -33.8024,
+    "lng": 19.8859
+  },
+  "featured": {
+    "active": false,
+    "until": null
+  }
+}

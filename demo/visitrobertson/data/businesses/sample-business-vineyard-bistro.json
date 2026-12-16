@@ -1,0 +1,41 @@
+{
+  "slug": "sample-business-vineyard-bistro",
+  "name": "Sample Business: Vineyard Bistro",
+  "category": "Eat",
+  "tagline": "Long lunches with a view over the vines.",
+  "about": "Sample text. Long lunches with a view over the vines. This placeholder copy shows how a business tells visitors who they are and what makes them worth a stop. Replace it with the business's own words.",
+  "services": [
+    "Sample breakfast menu",
+    "Sample seasonal lunch",
+    "Sample wine pairing"
+  ],
+  "photos": [
+    "/assets/businesses/sample-business-vineyard-bistro/placeholder-1.webp",
+    "/assets/businesses/sample-business-vineyard-bistro/placeholder-2.webp",
+    "/assets/businesses/sample-business-vineyard-bistro/placeholder-3.webp"
+  ],
+  "hours": {
+    "Mon": "Closed",
+    "Tue-Sat": "08:30-21:00",
+    "Sun": "09:00-15:00"
+  },
+  "phone": "+27000000000",
+  "whatsapp": "+27000000000",
+  "email": "sample@example.com",
+  "address": "Sample address, Robertson",
+  "geo": {
+    "lat": -33.8101,
+    "lng": 19.8786
+  },
+  "booking": {
+    "methods": [
+      "whatsapp"
+    ],
+    "type": "table",
+    "externalUrl": null
+  },
+  "featured": {
+    "active": true,
+    "until": null
+  }
+}

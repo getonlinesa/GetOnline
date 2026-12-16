@@ -1,0 +1,41 @@
+{
+  "slug": "sample-business-main-road-coffee",
+  "name": "Sample Business: Main Road Coffee",
+  "category": "Eat",
+  "tagline": "Good coffee and fresh bakes in the middle of town.",
+  "about": "Sample text. Good coffee and fresh bakes in the middle of town. This placeholder copy shows how a business tells visitors who they are and what makes them worth a stop. Replace it with the business's own words.",
+  "services": [
+    "Sample coffee bar",
+    "Sample baked goods",
+    "Sample takeaways"
+  ],
+  "photos": [
+    "/assets/businesses/sample-business-main-road-coffee/placeholder-1.webp",
+    "/assets/businesses/sample-business-main-road-coffee/placeholder-2.webp",
+    "/assets/businesses/sample-business-main-road-coffee/placeholder-3.webp"
+  ],
+  "hours": {
+    "Mon-Fri": "08:00-17:00",
+    "Sat": "09:00-13:00",
+    "Sun": "Closed"
+  },
+  "phone": "+27000000000",
+  "whatsapp": "+27000000000",
+  "email": "sample@example.com",
+  "address": "Sample address, Robertson",
+  "geo": {
+    "lat": -33.8031,
+    "lng": 19.8846
+  },
+  "booking": {
+    "methods": [
+      "whatsapp"
+    ],
+    "type": "table",
+    "externalUrl": null
+  },
+  "featured": {
+    "active": true,
+    "until": "2026-12-31"
+  }
+}

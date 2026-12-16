@@ -1,0 +1,40 @@
+{
+  "slug": "sample-business-plumbing-and-electrical",
+  "name": "Sample Business: Plumbing and Electrical",
+  "category": "Services",
+  "tagline": "Repairs and installations for homes and guesthouses.",
+  "about": "Sample text. Repairs and installations for homes and guesthouses. This placeholder copy shows how a business tells visitors who they are and what makes them worth a stop. Replace it with the business's own words.",
+  "services": [
+    "Sample call-outs",
+    "Sample maintenance"
+  ],
+  "photos": [
+    "/assets/businesses/sample-business-plumbing-and-electrical/placeholder-1.webp",
+    "/assets/businesses/sample-business-plumbing-and-electrical/placeholder-2.webp",
+    "/assets/businesses/sample-business-plumbing-and-electrical/placeholder-3.webp"
+  ],
+  "hours": {
+    "Mon-Fri": "08:00-17:00",
+    "Sat": "09:00-13:00",
+    "Sun": "Closed"
+  },
+  "phone": "+27000000000",
+  "whatsapp": "+27000000000",
+  "email": "sample@example.com",
+  "address": "Sample address, Robertson",
+  "geo": {
+    "lat": -33.8062,
+    "lng": 19.8801
+  },
+  "booking": {
+    "methods": [
+      "whatsapp"
+    ],
+    "type": "appointment",
+    "externalUrl": null
+  },
+  "featured": {
+    "active": false,
+    "until": null
+  }
+}

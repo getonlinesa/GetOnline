@@ -1,0 +1,29 @@
+{
+  "id": "robertson",
+  "town": "Robertson",
+  "siteName": "Visit Robertson",
+  "domain": "https://visitrobertson.co.za",
+  "previewNoindex": true,
+  "sampleMode": true,
+  "logo": { "letter": "R", "background": "#7a1f3d", "mountain": "#ffffff", "letterColour": "#d9a441" },
+  "themeColour": "#7a1f3d",
+  "sponsor": { "name": "[Sponsor]", "logo": "/assets/img/sponsor.svg", "page": "/sponsor/" },
+  "whatsapp": "27727535744",
+  "nav": [
+    { "label": "Directory", "href": "/directory/" },
+    { "label": "Events", "href": "/events/" },
+    { "label": "Things to do", "href": "/things-to-do/" },
+    { "label": "My Day", "href": "/my-day/" },
+    { "label": "Advertise", "href": "/advertise/" }
+  ],
+  "reservedSlugs": ["directory", "events", "my-day", "advertise", "sponsor", "things-to-do", "assets", "data", "feeds", "tools", "stats", "fonts", "img", "sitemap.xml", "robots.txt", "404"],
+  "endpoints": {
+    "track": "",
+    "booking": "",
+    "turnstileSiteKey": ""
+  },
+  "upsell": {
+    "text": "Want a website and domain of your own? Get Online SA builds them in about 48 hours.",
+    "url": "https://getonlinesa.co.za"
+  }
+}

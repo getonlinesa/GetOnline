@@ -1,0 +1,40 @@
+{
+  "slug": "sample-business-print-and-design",
+  "name": "Sample Business: Print and Design",
+  "category": "Services",
+  "tagline": "Flyers, signage and everyday printing.",
+  "about": "Sample text. Flyers, signage and everyday printing. This placeholder copy shows how a business tells visitors who they are and what makes them worth a stop. Replace it with the business's own words.",
+  "services": [
+    "Sample printing",
+    "Sample signage"
+  ],
+  "photos": [
+    "/assets/businesses/sample-business-print-and-design/placeholder-1.webp",
+    "/assets/businesses/sample-business-print-and-design/placeholder-2.webp",
+    "/assets/businesses/sample-business-print-and-design/placeholder-3.webp"
+  ],
+  "hours": {
+    "Mon-Fri": "08:00-17:00",
+    "Sat": "09:00-13:00",
+    "Sun": "Closed"
+  },
+  "phone": "+27000000000",
+  "whatsapp": "+27000000000",
+  "email": "sample@example.com",
+  "address": "Sample address, Robertson",
+  "geo": {
+    "lat": -33.8017,
+    "lng": 19.8872
+  },
+  "booking": {
+    "methods": [
+      "whatsapp"
+    ],
+    "type": "appointment",
+    "externalUrl": null
+  },
+  "featured": {
+    "active": false,
+    "until": null
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "slug": "sample-business-cycle-trails",
+  "name": "Sample Business: Cycle Trails",
+  "category": "Do",
+  "tagline": "Bike hire and marked farm-road routes.",
+  "about": "Sample text. Bike hire and marked farm-road routes. This placeholder copy shows how a business tells visitors who they are and what makes them worth a stop. Replace it with the business's own words.",
+  "services": [
+    "Sample bike hire",
+    "Sample guided ride"
+  ],
+  "photos": [
+    "/assets/businesses/sample-business-cycle-trails/placeholder-1.webp",
+    "/assets/businesses/sample-business-cycle-trails/placeholder-2.webp",
+    "/assets/businesses/sample-business-cycle-trails/placeholder-3.webp"
+  ],
+  "hours": {
+    "Mon-Fri": "08:00-17:00",
+    "Sat": "09:00-13:00",
+    "Sun": "Closed"
+  },
+  "phone": "+27000000000",
+  "whatsapp": "+27000000000",
+  "email": "sample@example.com",
+  "address": "Sample address, Robertson",
+  "geo": {
+    "lat": -33.7958,
+    "lng": 19.8744
+  },
+  "booking": {
+    "methods": [
+      "whatsapp"
+    ],
+    "type": "tickets",
+    "externalUrl": null
+  },
+  "featured": {
+    "active": false,
+    "until": null
+  },
+  "theme": {
+    "style": "playful"
+  }
+}

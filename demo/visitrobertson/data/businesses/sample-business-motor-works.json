@@ -1,0 +1,40 @@
+{
+  "slug": "sample-business-motor-works",
+  "name": "Sample Business: Motor Works",
+  "category": "Services",
+  "tagline": "Car servicing and help for travellers on Route 62.",
+  "about": "Sample text. Car servicing and help for travellers on Route 62. This placeholder copy shows how a business tells visitors who they are and what makes them worth a stop. Replace it with the business's own words.",
+  "services": [
+    "Sample service",
+    "Sample tyre repairs"
+  ],
+  "photos": [
+    "/assets/businesses/sample-business-motor-works/placeholder-1.webp",
+    "/assets/businesses/sample-business-motor-works/placeholder-2.webp",
+    "/assets/businesses/sample-business-motor-works/placeholder-3.webp"
+  ],
+  "hours": {
+    "Mon-Fri": "08:00-17:00",
+    "Sat": "09:00-13:00",
+    "Sun": "Closed"
+  },
+  "phone": "+27000000000",
+  "whatsapp": "+27000000000",
+  "email": "sample@example.com",
+  "address": "Sample address, Robertson",
+  "geo": {
+    "lat": -33.8088,
+    "lng": 19.8765
+  },
+  "booking": {
+    "methods": [
+      "whatsapp"
+    ],
+    "type": "appointment",
+    "externalUrl": null
+  },
+  "featured": {
+    "active": false,
+    "until": null
+  }
+}

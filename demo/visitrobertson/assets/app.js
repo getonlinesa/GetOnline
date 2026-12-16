@@ -45,7 +45,13 @@
     $$('[data-add]').forEach((btn) => {
       const added = ids.has(btn.dataset.add);
       btn.setAttribute('aria-pressed', added);
-      btn.textContent = added ? '✓ In my day' : 'Add to my day';
+      // Buttons with their own labels (business pages) keep their icon and use data-on / data-off.
+      if (btn.dataset.on) {
+        const long = $('[data-label]', btn);
+        const short = $('[data-label-short]', btn);
+        if (long) long.textContent = added ? btn.dataset.on : btn.dataset.off;
+        if (short) short.textContent = added ? btn.dataset.onShort : btn.dataset.offShort;
+      } else btn.textContent = added ? '✓ In my day' : 'Add to my day';
     });
     document.dispatchEvent(new CustomEvent('myday:change'));
   }
@@ -84,6 +90,20 @@
   // Keep several open tabs in step.
   window.addEventListener('storage', (e) => { if (e.key === KEY) { load(); refresh(); } });
   window.addEventListener('pageshow', (e) => { if (e.persisted) { load(); refresh(); } });
+
+  // ---------- featured listings end on featured.until (end of that day, SA time) ----------
+  // The nightly rebuild also drops them; this check makes it exact even if a rebuild is late.
+  const featuredOnly = new Set($$('.grid').filter((g) => $$('.card', g).length && $$('.card', g).every((c) => c.classList.contains('is-featured'))));
+  $$('.card[data-featured-until]').forEach((card) => {
+    if (card.dataset.featuredUntil >= today) return;
+    const grid = card.parentElement;
+    if (featuredOnly.has(grid)) { card.remove(); return; }
+    card.classList.remove('is-featured');
+    $('.badge', card)?.remove();
+    const cards = $$(':scope > .card', grid);
+    cards.sort((a, b) => (b.classList.contains('is-featured') - a.classList.contains('is-featured')) || (a.dataset.name || '').localeCompare(b.dataset.name || ''));
+    cards.forEach((c) => grid.appendChild(c));
+  });
 
   // ---------- menu ----------
   const menuButton = $('.menu-btn');
