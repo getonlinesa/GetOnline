@@ -94,6 +94,10 @@
   "whatsappDisplay": "072 753 5744",
   "nav": [
     {
+      "label": "Routes",
+      "href": "/routes/"
+    },
+    {
       "label": "Directory",
       "href": "/directory/"
     },
@@ -104,10 +108,6 @@
     {
       "label": "Things to do",
       "href": "/things-to-do/"
-    },
-    {
-      "label": "Routes",
-      "href": "/routes/"
     },
     {
       "label": "My Day",
