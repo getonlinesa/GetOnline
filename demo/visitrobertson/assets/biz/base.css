@@ -92,7 +92,10 @@ body.biz-page{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
 .bz-act.act-book,.bz-act.act-online{background:var(--p);color:var(--on-p)}
 .bz-act.act-share{margin-left:0}
 .bz-act[aria-pressed="true"]{background:var(--a);color:var(--on-a)}
-body.biz-page .myday-float{bottom:calc(76px + env(safe-area-inset-bottom));font-size:.82rem;padding:.4rem .8rem;box-shadow:0 4px 14px #0004}
+body.biz-page .myday-float{bottom:calc(74px + env(safe-area-inset-bottom));right:.6rem;font-size:.78rem;padding:.35rem .75rem;min-height:40px;display:inline-flex;align-items:center;border-width:1.5px;box-shadow:0 3px 10px #0003;transition:width .2s,padding .2s,font-size .2s}
+/* While scrolling down it shrinks to a small round count badge, so it never sits over prices or text for long */
+body.biz-page .myday-float.mini{font-size:0;padding:0;width:40px;justify-content:center}
+body.biz-page .myday-float.mini [data-count]{font-size:.85rem}
 .bz .bz-actions .bz-act{letter-spacing:0;text-transform:none;font-size:.68rem;font-weight:700;border:0;border-radius:0;box-shadow:none;transform:none}
 .bz-act.act-book+.bz-act.act-online{box-shadow:inset 1px 0 0 #fff5!important}
 body.biz-page .toast{bottom:calc(132px + env(safe-area-inset-bottom))}

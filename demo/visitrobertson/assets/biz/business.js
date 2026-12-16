@@ -176,6 +176,18 @@
     });
   }
 
+  // ---------- floating My Day counter: small badge while scrolling down on phones, full pill when scrolling up or near the top ----------
+  const float = $('.myday-float');
+  if (float) {
+    let lastY = scrollY;
+    addEventListener('scroll', () => {
+      const y = scrollY;
+      if (Math.abs(y - lastY) < 8) return;
+      float.classList.toggle('mini', y > lastY && y > 300 && matchMedia('(max-width: 759px)').matches);
+      lastY = y;
+    }, { passive: true });
+  }
+
   // ---------- gentle reveal on scroll (skipped when reduced motion is on) ----------
   if (!reduced && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' });
