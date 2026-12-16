@@ -53,7 +53,7 @@ selling points), `quote` (pull quote; the tagline is used if missing), `social.f
 `"featured": { "active": true, "until": "2027-03-31" }` gives the gold/wine badge and puts the business first in the
 directory, "More in Robertson", the home page strip and the planner's suggested stops. It ends by itself after the
 `until` date (end of that day, SA time) in two ways: every page checks the date in the browser on load and drops the
-badge and the ordering, and a nightly GitHub Action (`.github/workflows/visit-towns-rebuild.yml`, 00:05 SA time)
+badge and the ordering, and a weekly GitHub Action (`.github/workflows/visit-towns-rebuild.yml`, Mondays 00:05 SA time, plus whenever a data file changes)
 rebuilds so the saved pages are correct too. No `until` means featured until you switch it off.
 
 ## Styles

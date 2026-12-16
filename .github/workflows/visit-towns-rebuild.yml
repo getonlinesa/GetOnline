@@ -1,11 +1,11 @@
-# Rebuilds the Visit <Town> business pages every night just after midnight (SA time), so featured listings
+# Rebuilds the Visit <Town> business pages every Monday just after midnight (SA time), so featured listings
 # drop off after their featured.until date, and whenever a business data file changes on main.
 # It commits only when the built pages actually change. The pages also hide expired badges in the
 # browser on load, so a late or failed run never shows a stale "Featured" badge.
 name: Visit towns rebuild
 on:
   schedule:
-    - cron: '5 22 * * *' # 00:05 Africa/Johannesburg
+    - cron: '5 22 * * 0' # Mondays 00:05 Africa/Johannesburg
   workflow_dispatch:
   push:
     branches: [main]
