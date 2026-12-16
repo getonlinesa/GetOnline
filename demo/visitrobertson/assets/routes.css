@@ -122,8 +122,7 @@
 .rt-flip-card{position:relative}
 .rt-flip-face img{height:100%}
 .rt-flip-back{transform:rotateY(180deg)}
-.rt-flip-hint{position:absolute;left:.5rem;bottom:.5rem;background:#000000a6;color:#fff;font-size:.75rem;font-weight:700;padding:.2rem .55rem;border-radius:99px}
-.rt-flip-hint::before{content:"\21BB  "}
+.rt-flip-hint{position:absolute;right:.5rem;bottom:.5rem;display:grid;place-items:center;width:2.1rem;height:2.1rem;background:#000000a6;color:#fff;border-radius:50%}
 @media(hover:hover){.rt-flip-card:hover .rt-flip-front{transform:rotateY(-180deg)}.rt-flip-card:hover .rt-flip-back{transform:rotateY(0)}}
 .rt-flip-card[aria-pressed=true] .rt-flip-front{transform:rotateY(-180deg)}
 .rt-flip-card[aria-pressed=true] .rt-flip-back{transform:rotateY(0)}
