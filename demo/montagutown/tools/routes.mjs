@@ -94,6 +94,23 @@ function stopPhoto(s, b, site) {
   }
   return null;
 }
+// Illustration for a stop, in the site's flat style, picked from its type.
+const ART = [[/wine|cellar|estate|vineyard/i, 'vineyard-1'], [/museum|church|house|fort|histor|monument/i, 'history-3'], [/river|cruise|spring|dam/i, 'river-2'],
+  [/tractor|farm|sanctuary|donkey|horse/i, 'farm-2'], [/town|village/i, 'history-4'], [/pass|trail|walk|reserve|garden|golf|mountain|kloof/i, 'outdoors-2']];
+const stopArt = (s) => `assets/img/${(ART.find(([re]) => re.test(`${s.type || ''} ${s.name}`)) || [, 'outdoors-1'])[1]}.svg`;
+const creditHtml = (p, esc) => (p.credit ? `Photo: ${p.creditUrl ? `<a href="${esc(p.creditUrl)}" target="_blank" rel="noopener">${esc(p.credit)}</a>` : esc(p.credit)}` : '');
+// The picture beside a stop. With a real photo: the illustration on the front, flipping over to the photo on hover or tap.
+// A business stop shows its page photo. Anything else shows the illustration only.
+function stopPhotoHtml(s, name, root) {
+  const esc = (v) => String(v).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const p = s._photo;
+  const art = `<img src="${root}${stopArt(s)}" alt="" width="800" height="600" loading="lazy">`;
+  if (p && s.photo) {
+    return `<figure class="rt-stop-photo rt-flip"><button type="button" class="rt-flip-card" data-flip aria-pressed="false" aria-label="Show a real photo of ${name}"><span class="rt-flip-face rt-flip-front">${art}<span class="rt-flip-hint">See the real place</span></span><span class="rt-flip-face rt-flip-back"><img src="${root}${esc(p.src)}" alt="${esc(p.alt)}" width="800" height="600" loading="lazy"></span></button><figcaption>${creditHtml(p, esc)}</figcaption></figure>`;
+  }
+  if (p) return `<figure class="rt-stop-photo"><img src="${root}${esc(p.src)}" alt="" width="800" height="600" loading="lazy">${p.credit ? `<figcaption>${creditHtml(p, esc)}</figcaption>` : p.placeholder ? '<figcaption>Placeholder photo</figcaption>' : ''}</figure>`;
+  return `<figure class="rt-stop-photo" aria-hidden="true">${art}<figcaption>Placeholder artwork</figcaption></figure>`;
+}
 export function prepareRoute(r, { site, businessBySlug }) {
   const entries = r.featuredStops?.entries || [];
   const stops = [];
@@ -260,7 +277,7 @@ ${s.note ? `<p>${esc(s.note)}</p>` : ''}
 <p class="rt-check">${s.days ? `<strong>${esc(s.days)}.</strong> ` : ''}Check times with the venue.</p>
 <div class="actions"><button type="button" class="btn btn-add" data-add="${esc(s.id)}" aria-pressed="false">Add to my day</button>${s.businessSlug ? `<a class="btn btn-line" href="${root}${s.businessSlug}/" data-route-stop="${s.businessSlug}">View page</a>` : ''}</div>
 </div>
-${s._photo ? `<figure class="rt-stop-photo"><img src="${root}${esc(s._photo.src)}" alt="${esc(s._photo.alt)}" width="800" height="600" loading="lazy">${s._photo.credit ? `<figcaption>Photo: ${s._photo.creditUrl ? `<a href="${esc(s._photo.creditUrl)}" target="_blank" rel="noopener">${esc(s._photo.credit)}</a>` : esc(s._photo.credit)}</figcaption>` : s._photo.placeholder ? '<figcaption>Placeholder photo</figcaption>' : ''}</figure>` : `<div class="rt-stop-photo is-empty" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Photo of ${name} coming soon</span></div>`}
+${stopPhotoHtml(s, name, root)}
 </li>`;
   }).join('\n');
 
