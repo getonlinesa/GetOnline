@@ -1,0 +1,163 @@
+{
+  "id": "robertson",
+  "town": "Robertson",
+  "siteName": "Visit Robertson",
+  "domain": "https://visitrobertson.co.za",
+  "previewNoindex": true,
+  "sampleMode": true,
+  "logo": {
+    "letter": "R",
+    "background": "#7a1f3d",
+    "mountain": "#ffffff",
+    "letterColour": "#d9a441"
+  },
+  "themeColour": "#7a1f3d",
+  "sponsor": {
+    "name": "[Sponsor]",
+    "logo": "/assets/img/sponsor.svg",
+    "page": "/sponsor/"
+  },
+  "whatsapp": "27727535744",
+  "nav": [
+    {
+      "label": "Routes",
+      "href": "/routes/"
+    },
+    {
+      "label": "Directory",
+      "href": "/directory/"
+    },
+    {
+      "label": "Events",
+      "href": "/events/"
+    },
+    {
+      "label": "Things to do",
+      "href": "/things-to-do/"
+    },
+    {
+      "label": "My Day",
+      "href": "/my-day/"
+    },
+    {
+      "label": "Advertise",
+      "href": "/advertise/"
+    }
+  ],
+  "reservedSlugs": [
+    "directory",
+    "events",
+    "my-day",
+    "advertise",
+    "sponsor",
+    "things-to-do",
+    "assets",
+    "data",
+    "feeds",
+    "tools",
+    "stats",
+    "fonts",
+    "img",
+    "sitemap.xml",
+    "robots.txt",
+    "404",
+    "routes"
+  ],
+  "endpoints": {
+    "track": "",
+    "booking": "",
+    "turnstileSiteKey": ""
+  },
+  "upsell": {
+    "text": "Want a website and domain of your own? Get Online SA builds them in about 48 hours.",
+    "url": "https://getonlinesa.co.za"
+  },
+  "routes": {
+    "maxFeaturedStops": 2,
+    "stripCount": 5,
+    "$comment": "Routes live in data/routes/<slug>.json. Featured stops per route are capped at maxFeaturedStops.",
+    "order": [
+      "wine-route",
+      "scenic-route-62",
+      "family-day-out",
+      "outdoor-nature",
+      "tractor-trip-day"
+    ]
+  },
+  "palette": {
+    "primary": "#2f4a33",
+    "primaryDark": "#1d3022",
+    "accent": "#7a1f3d",
+    "accentDark": "#591530",
+    "highlight": "#d9a441",
+    "background": "#fbf7ef",
+    "surface": "#ffffff",
+    "ink": "#23201b",
+    "muted": "#625c50",
+    "sky": "#f3d9b1",
+    "mountain": "#6d6a8a",
+    "leaf": "#6f8f4e"
+  },
+  "heroImage": "/assets/img/hero.svg",
+  "region": "Western Cape",
+  "whatsappDisplay": "072 753 5744",
+  "centre": {
+    "lat": -33.8027,
+    "lng": 19.8854
+  },
+  "text": {
+    "homeTitle": "Visit Robertson: the Valley of Wine and Roses",
+    "homeDescription": "Visit Robertson on Route 62: places to eat, stay, shop and explore in the Valley of Wine and Roses, local events and a free day planner.",
+    "heroTitle": "Visit Robertson: the Valley of Wine and Roses",
+    "heroIntro": "Vineyards, mountain views and slow Route 62 days. Find where to eat, stay and play, then plan your day in a few taps.",
+    "about": [
+      "SAMPLE text. Robertson is a Breede River Valley town on Route 62, ringed by mountains and known for wine, roses and an easy country pace.",
+      "Come for a tasting, stay for the weekend. This paragraph is placeholder copy to be replaced with the town's own story."
+    ],
+    "thingsDescription": "Wine route, outdoors, history and places to visit in and around Robertson.",
+    "thingsIntro": [
+      "SAMPLE text. Robertson is a Breede River Valley town on Route 62, ringed by mountains and known for wine, roses and an easy country pace.",
+      "Come for a tasting, stay for the weekend. This paragraph is placeholder copy to be replaced with the town's own story."
+    ],
+    "thingsSections": [
+      {
+        "id": "wine",
+        "title": "Wine route",
+        "image": "/assets/img/vineyard-2.svg",
+        "paragraphs": [
+          "SAMPLE text. Spend the day moving from cellar to cellar: tastings, cellar lunches and vineyard views.",
+          "Always check tasting hours and book ahead over holidays. Never drink and drive: arrange a designated driver or a tour."
+        ],
+        "link": {
+          "label": "See tastings and activities",
+          "href": "directory/?cat=Do"
+        }
+      },
+      {
+        "id": "outdoors",
+        "title": "Outdoors",
+        "image": "/assets/img/outdoors-3.svg",
+        "paragraphs": [
+          "SAMPLE text. Walking and hiking in the hills, cycling the farm roads and lazy hours next to the river."
+        ]
+      },
+      {
+        "id": "history",
+        "title": "History",
+        "image": "/assets/img/history-4.svg",
+        "paragraphs": [
+          "SAMPLE text. A short story of how the town grew, its older streets and buildings, and the people who shaped it. To be written with a local historian or museum."
+        ]
+      }
+    ]
+  },
+  "nearby": [
+    {
+      "id": "montagu",
+      "town": "Montagu",
+      "siteName": "Visit Montagu",
+      "domain": "https://montagutown.co.za",
+      "folder": "../montagutown"
+    }
+  ]
+}

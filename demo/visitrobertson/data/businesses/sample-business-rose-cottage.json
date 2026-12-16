@@ -1,0 +1,41 @@
+{
+  "slug": "sample-business-rose-cottage",
+  "name": "Sample Business: Rose Cottage Guesthouse",
+  "category": "Stay",
+  "tagline": "Quiet garden rooms a short walk from town.",
+  "about": "Sample text. Four garden rooms around an old rose garden, five minutes' walk from the main road. Breakfast is served on the stoep, and the hosts know every cellar door in the valley. Replace this with the business's own words.",
+  "services": ["Sample breakfast on the stoep", "Sample secure off-street parking", "Sample wine route planning", "Sample airport shuttle on request"],
+  "rooms": [
+    { "name": "Sample Garden Room", "note": "Queen bed, private patio", "price": "from R1 100 per night" },
+    { "name": "Sample Rose Suite", "note": "King bed, bath with a view", "price": "from R1 450 per night" },
+    { "name": "Sample Family Cottage", "note": "Sleeps four, kitchenette", "price": "from R1 800 per night" }
+  ],
+  "amenities": ["Wi-Fi", "Air conditioning", "Pool", "Braai area", "Garden", "Secure parking"],
+  "checkIn": "14:00",
+  "checkOut": "10:00",
+  "photos": [
+    "/assets/businesses/sample-business-rose-cottage/placeholder-1.webp",
+    "/assets/businesses/sample-business-rose-cottage/placeholder-2.webp",
+    "/assets/businesses/sample-business-rose-cottage/placeholder-3.webp",
+    "/assets/businesses/sample-business-rose-cottage/placeholder-4.webp"
+  ],
+  "hours": { "Daily": "07:00-20:00" },
+  "phone": "+27000000000",
+  "whatsapp": "+27000000000",
+  "email": "sample@example.com",
+  "address": "Sample street, Robertson",
+  "geo": { "lat": -33.7992, "lng": 19.8881 },
+  "website": "https://example.co.za",
+  "booking": { "methods": ["whatsapp", "email"], "type": "room", "externalUrl": null },
+  "featured": { "active": false, "until": null },
+  "theme": {
+    "style": "elegant",
+    "palette": { "primary": "#5b2333", "accent": "#a8834a", "background": "#faf7f2", "text": "#2b2b2b" },
+    "fonts": { "heading": "Cormorant Garamond", "body": "Inter" },
+    "hero": "split",
+    "logo": null
+  },
+  "quote": "Wake up to roses, end the day with a glass of the valley's best.",
+  "highlights": ["Sample: four garden rooms", "Sample: five minutes' walk to town", "Sample: breakfast included"],
+  "social": { "facebook": "https://facebook.com/", "instagram": null }
+}

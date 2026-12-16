@@ -1,0 +1,90 @@
+{
+  "slug": "sample-business-orchard-farm-stall",
+  "name": "Sample Business: Orchard Farm Stall",
+  "category": "Shop",
+  "tagline": "Dried fruit, jams and fresh bakes from the valley orchards.",
+  "about": "Sample text. A roadside stall on a family fruit farm, with dried fruit, preserves and bakes made in the farm kitchen. Stop for a coffee under the trees on your way through. Replace this with the business's own words.",
+  "services": [
+    "Sample farm-kitchen preserves",
+    "Sample dried fruit and nuts",
+    "Sample padkos and pies",
+    "Sample gift boxes made up to order"
+  ],
+  "products": [
+    {
+      "name": "Sample apricot jam",
+      "note": "Small batches from the farm kitchen",
+      "price": "R65"
+    },
+    {
+      "name": "Sample dried peaches",
+      "note": "Sun-dried on the farm",
+      "price": "R80 / 500 g"
+    },
+    {
+      "name": "Sample buttermilk rusks",
+      "note": "Baked every Thursday",
+      "price": "R70"
+    },
+    {
+      "name": "Sample gift box",
+      "note": "Mix and match, packed while you wait",
+      "price": "from R250"
+    }
+  ],
+  "photos": [
+    "/assets/businesses/sample-business-orchard-farm-stall/placeholder-1.webp",
+    "/assets/businesses/sample-business-orchard-farm-stall/placeholder-2.webp",
+    "/assets/businesses/sample-business-orchard-farm-stall/placeholder-3.webp",
+    "/assets/businesses/sample-business-orchard-farm-stall/placeholder-4.webp"
+  ],
+  "hours": {
+    "Mon-Fri": "07:30-17:00",
+    "Sat": "08:00-15:00",
+    "Sun": "08:00-13:00"
+  },
+  "phone": "+27000000000",
+  "whatsapp": "+27000000000",
+  "email": "sample@example.com",
+  "address": "Sample farm road, Montagu",
+  "geo": {
+    "lat": -33.7866,
+    "lng": 20.1162
+  },
+  "booking": {
+    "methods": [
+      "whatsapp"
+    ],
+    "type": "table",
+    "externalUrl": null
+  },
+  "featured": {
+    "active": false,
+    "until": null
+  },
+  "theme": {
+    "style": "rustic",
+    "palette": {
+      "primary": "#6b3a1f",
+      "accent": "#b8651c",
+      "background": "#f4ead8",
+      "text": "#2b2118"
+    },
+    "fonts": {
+      "heading": "Zilla Slab",
+      "body": "Nunito Sans"
+    },
+    "hero": "full",
+    "logo": null
+  },
+  "quote": "From the orchard to your padkos box.",
+  "highlights": [
+    "Sample: farm-made preserves",
+    "Sample: dried fruit by weight",
+    "Sample: coffee under the trees"
+  ],
+  "social": {
+    "facebook": null,
+    "instagram": null
+  }
+}

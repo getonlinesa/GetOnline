@@ -1,0 +1,41 @@
+{
+  "slug": "sample-business-sweet-wine-tasting",
+  "name": "Sample Business: Sweet Wine Tasting Room",
+  "category": "Do",
+  "tagline": "Taste the valley's sweet wines and dry whites.",
+  "about": "Sample text. A small tasting room for local wines, from dry whites to the sweet fortified wines the valley is known for. Book for groups. Replace this with the business's own words.",
+  "services": [
+    "Sample tasting flight",
+    "Sample cheese platters",
+    "Sample group bookings"
+  ],
+  "photos": [
+    "/assets/businesses/sample-business-sweet-wine-tasting/placeholder-1.webp",
+    "/assets/businesses/sample-business-sweet-wine-tasting/placeholder-2.webp",
+    "/assets/businesses/sample-business-sweet-wine-tasting/placeholder-3.webp"
+  ],
+  "hours": {
+    "Mon-Fri": "08:00-17:00",
+    "Sat": "09:00-13:00",
+    "Sun": "Closed"
+  },
+  "phone": "+27000000000",
+  "whatsapp": "+27000000000",
+  "email": "sample@example.com",
+  "address": "Sample address, Montagu",
+  "geo": {
+    "lat": -33.7922,
+    "lng": 20.1129
+  },
+  "booking": {
+    "methods": [
+      "whatsapp"
+    ],
+    "type": "tickets",
+    "externalUrl": null
+  },
+  "featured": {
+    "active": true,
+    "until": "2027-06-30"
+  }
+}

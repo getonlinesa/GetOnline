@@ -1,0 +1,81 @@
+{
+ "slug": "montagu-old-town",
+ "title": "Montagu old town and museums",
+ "seoTitle": "Montagu old town and museums: a day on foot | Visit Montagu",
+ "intro": "Park once and walk. Start at Joubert House, built in 1853, see the medicinal plant garden behind it, visit the old mission church and finish with lunch and a bookshop in town.",
+ "description": "A walking day in Montagu: Joubert House (1853) and its medicinal plant garden, the Old Mission Church museum, lunch and a browse in town.",
+ "goodFor": [
+  "History",
+  "Walkers",
+  "Rainy days"
+ ],
+ "heroImage": {
+  "src": "/assets/routes/montagu-old-town/placeholder-hero.webp",
+  "alt": "Placeholder artwork of an old town house below the mountains",
+  "placeholder": true
+ },
+ "stops": [
+  {
+   "name": "Joubert House",
+   "town": "Montagu",
+   "type": "Museum",
+   "businessSlug": null,
+   "geo": null,
+   "geoTodo": "TODO: part of the Montagu Museum complex. Look up the house on Google Maps.",
+   "note": "Built in 1853 and part of the Montagu Museum; shows rural life in the 1850s.",
+   "suggestedTime": "09:30",
+   "featured": false
+  },
+  {
+   "name": "Indigenous Medicinal Plant Garden",
+   "town": "Montagu",
+   "type": "Garden",
+   "businessSlug": null,
+   "geo": null,
+   "geoTodo": "TODO: directly behind Joubert House. Use the same pin once Joubert House is confirmed.",
+   "note": "A garden of indigenous medicinal plants directly behind Joubert House.",
+   "suggestedTime": "10:30",
+   "featured": false
+  },
+  {
+   "name": "Old Mission Church",
+   "town": "Montagu",
+   "type": "Museum",
+   "businessSlug": null,
+   "geo": null,
+   "geoTodo": "TODO: part of the Montagu Museum complex. Look up on Google Maps.",
+   "note": "A neo-Gothic church from 1907, a museum since 1975 and now a historical research centre.",
+   "suggestedTime": "11:15",
+   "featured": false
+  },
+  {
+   "name": "Sample Business: Bath Street Bistro",
+   "town": "Montagu",
+   "type": "Restaurant",
+   "businessSlug": "sample-business-bath-street-bistro",
+   "geo": null,
+   "note": "SAMPLE stop: not a real business.",
+   "suggestedTime": "12:30",
+   "featured": false
+  },
+  {
+   "name": "Sample Business: Village Bookshop",
+   "town": "Montagu",
+   "type": "Bookshop",
+   "businessSlug": "sample-business-village-bookshop",
+   "geo": null,
+   "note": "SAMPLE stop: not a real business.",
+   "suggestedTime": "14:00",
+   "featured": false
+  }
+ ],
+ "featuredStops": {
+  "max": 2,
+  "entries": []
+ },
+ "tips": [],
+ "crossTown": [],
+ "sources": [
+  "https://southafrica.co.za/historic-buildings-montagu.html"
+ ]
+}

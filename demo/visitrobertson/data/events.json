@@ -1,0 +1,360 @@
+[
+ {
+  "id": "imp-484372db780c",
+  "name": "Sample event: Monthly Saturday Market",
+  "date": "2026-12-05",
+  "time": "09:00",
+  "endTime": "13:00",
+  "address": "Sample square, Robertson",
+  "geo": {
+   "lat": -33.8029,
+   "lng": 19.8842
+  },
+  "blurb": "SAMPLE imported event. Fresh produce, bakes and crafts.",
+  "source": {
+   "name": "Sample community calendar",
+   "url": "/feeds/sample-calendar.ics"
+  }
+ },
+ {
+  "id": "imp-4bfe1640ec45",
+  "name": "Sample event: Carols in the Park",
+  "date": "2026-12-13",
+  "time": "18:00",
+  "endTime": "20:00",
+  "address": "Sample park, Robertson",
+  "geo": {
+   "lat": -33.8043,
+   "lng": 19.8869
+  },
+  "blurb": "SAMPLE imported event. Bring a blanket and a picnic.",
+  "source": {
+   "name": "Sample community calendar",
+   "url": "/feeds/sample-calendar.ics"
+  }
+ },
+ {
+  "id": "sample-summer-evening-market",
+  "name": "Sample event: Summer Evening Market",
+  "date": "2026-12-18",
+  "time": "17:00",
+  "endTime": "21:00",
+  "address": "Sample square, Robertson",
+  "geo": {
+   "lat": -33.8029,
+   "lng": 19.8842
+  },
+  "blurb": "SAMPLE. Local food, crafts and live music as the day cools."
+ },
+ {
+  "id": "imp-7f8f38bb0f27",
+  "name": "Sample event: Monthly Saturday Market",
+  "date": "2027-01-02",
+  "time": "09:00",
+  "endTime": "13:00",
+  "address": "Sample square, Robertson",
+  "geo": {
+   "lat": -33.8029,
+   "lng": 19.8842
+  },
+  "blurb": "SAMPLE imported event. Fresh produce, bakes and crafts.",
+  "source": {
+   "name": "Sample community calendar",
+   "url": "/feeds/sample-calendar.ics"
+  }
+ },
+ {
+  "id": "imp-8a8f34704bd2",
+  "name": "Sample event: Community Open Day",
+  "date": "2027-01-23",
+  "address": "Sample grounds, Robertson",
+  "blurb": "SAMPLE imported event. A fun day for the whole family.",
+  "source": {
+   "name": "Sample community calendar",
+   "url": "/feeds/sample-calendar.ics"
+  }
+ },
+ {
+  "id": "imp-67c5e8196b5b",
+  "name": "Sample event: Monthly Saturday Market",
+  "date": "2027-02-06",
+  "time": "09:00",
+  "endTime": "13:00",
+  "address": "Sample square, Robertson",
+  "geo": {
+   "lat": -33.8029,
+   "lng": 19.8842
+  },
+  "blurb": "SAMPLE imported event. Fresh produce, bakes and crafts.",
+  "source": {
+   "name": "Sample community calendar",
+   "url": "/feeds/sample-calendar.ics"
+  }
+ },
+ {
+  "id": "sample-festival-weekend",
+  "name": "Sample event: Wine and Roses Weekend",
+  "date": "2027-02-13",
+  "endDate": "2027-02-14",
+  "time": "10:00",
+  "address": "Sample venue, Robertson",
+  "geo": {
+   "lat": -33.8035,
+   "lng": 19.8851
+  },
+  "blurb": "SAMPLE. A weekend of tastings, music and food stalls.",
+  "featured": true,
+  "image": "/assets/img/event-3.svg"
+ },
+ {
+  "id": "sample-harvest-day",
+  "name": "Sample event: Harvest Day on the Farm",
+  "date": "2027-03-06",
+  "time": "09:00",
+  "endTime": "15:00",
+  "address": "Sample farm, Robertson",
+  "geo": {
+   "lat": -33.7924,
+   "lng": 19.9043
+  },
+  "blurb": "SAMPLE. Grape picking, stomping and a long table lunch."
+ },
+ {
+  "id": "imp-fce308b91fc3",
+  "name": "Sample event: Monthly Saturday Market",
+  "date": "2027-03-06",
+  "time": "09:00",
+  "endTime": "13:00",
+  "address": "Sample square, Robertson",
+  "geo": {
+   "lat": -33.8029,
+   "lng": 19.8842
+  },
+  "blurb": "SAMPLE imported event. Fresh produce, bakes and crafts.",
+  "source": {
+   "name": "Sample community calendar",
+   "url": "/feeds/sample-calendar.ics"
+  }
+ },
+ {
+  "id": "imp-ae4288ada8db",
+  "name": "Sample event: Easter Food Fair",
+  "date": "2027-03-27",
+  "time": "10:00",
+  "endTime": "17:00",
+  "address": "Sample venue, Robertson",
+  "blurb": "SAMPLE imported event. Food stalls and kids' activities.",
+  "source": {
+   "name": "Sample tourism news feed",
+   "url": "/feeds/sample-events.xml"
+  }
+ },
+ {
+  "id": "imp-30794e2b0bc1",
+  "name": "Sample event: Monthly Saturday Market",
+  "date": "2027-04-03",
+  "time": "09:00",
+  "endTime": "13:00",
+  "address": "Sample square, Robertson",
+  "geo": {
+   "lat": -33.8029,
+   "lng": 19.8842
+  },
+  "blurb": "SAMPLE imported event. Fresh produce, bakes and crafts.",
+  "source": {
+   "name": "Sample community calendar",
+   "url": "/feeds/sample-calendar.ics"
+  }
+ },
+ {
+  "id": "imp-2b41ba90ee96",
+  "name": "Sample event: Monthly Saturday Market",
+  "date": "2027-05-01",
+  "time": "09:00",
+  "endTime": "13:00",
+  "address": "Sample square, Robertson",
+  "geo": {
+   "lat": -33.8029,
+   "lng": 19.8842
+  },
+  "blurb": "SAMPLE imported event. Fresh produce, bakes and crafts.",
+  "source": {
+   "name": "Sample community calendar",
+   "url": "/feeds/sample-calendar.ics"
+  }
+ },
+ {
+  "id": "sample-trail-run",
+  "name": "Sample event: Mountain Trail Run",
+  "date": "2027-05-15",
+  "time": "07:30",
+  "endTime": "12:00",
+  "address": "Sample start point, Robertson",
+  "geo": {
+   "lat": -33.7905,
+   "lng": 19.8702
+  },
+  "blurb": "SAMPLE. Short and long routes through the foothills."
+ },
+ {
+  "id": "imp-6c3a863cdad9",
+  "name": "Sample event: Monthly Saturday Market",
+  "date": "2027-06-05",
+  "time": "09:00",
+  "endTime": "13:00",
+  "address": "Sample square, Robertson",
+  "geo": {
+   "lat": -33.8029,
+   "lng": 19.8842
+  },
+  "blurb": "SAMPLE imported event. Fresh produce, bakes and crafts.",
+  "source": {
+   "name": "Sample community calendar",
+   "url": "/feeds/sample-calendar.ics"
+  }
+ },
+ {
+  "id": "imp-a03a0ceadb9b",
+  "name": "Sample event: Winter Fireside Tasting",
+  "date": "2027-06-19",
+  "time": "12:00",
+  "address": "Sample cellar, Robertson",
+  "blurb": "SAMPLE imported event. Red wines and soup by the fire.",
+  "source": {
+   "name": "Sample tourism news feed",
+   "url": "/feeds/sample-events.xml"
+  }
+ },
+ {
+  "id": "imp-c65994f06b3f",
+  "name": "Sample event: Monthly Saturday Market",
+  "date": "2027-07-03",
+  "time": "09:00",
+  "endTime": "13:00",
+  "address": "Sample square, Robertson",
+  "geo": {
+   "lat": -33.8029,
+   "lng": 19.8842
+  },
+  "blurb": "SAMPLE imported event. Fresh produce, bakes and crafts.",
+  "source": {
+   "name": "Sample community calendar",
+   "url": "/feeds/sample-calendar.ics"
+  }
+ },
+ {
+  "id": "imp-ece1f2510d1e",
+  "name": "Sample event: Monthly Saturday Market",
+  "date": "2027-08-07",
+  "time": "09:00",
+  "endTime": "13:00",
+  "address": "Sample square, Robertson",
+  "geo": {
+   "lat": -33.8029,
+   "lng": 19.8842
+  },
+  "blurb": "SAMPLE imported event. Fresh produce, bakes and crafts.",
+  "source": {
+   "name": "Sample community calendar",
+   "url": "/feeds/sample-calendar.ics"
+  }
+ },
+ {
+  "id": "imp-e63e234f230a",
+  "name": "Sample event: Monthly Saturday Market",
+  "date": "2027-09-04",
+  "time": "09:00",
+  "endTime": "13:00",
+  "address": "Sample square, Robertson",
+  "geo": {
+   "lat": -33.8029,
+   "lng": 19.8842
+  },
+  "blurb": "SAMPLE imported event. Fresh produce, bakes and crafts.",
+  "source": {
+   "name": "Sample community calendar",
+   "url": "/feeds/sample-calendar.ics"
+  }
+ },
+ {
+  "id": "imp-7fbc5e6aed99",
+  "name": "Sample event: Monthly Saturday Market",
+  "date": "2027-10-02",
+  "time": "09:00",
+  "endTime": "13:00",
+  "address": "Sample square, Robertson",
+  "geo": {
+   "lat": -33.8029,
+   "lng": 19.8842
+  },
+  "blurb": "SAMPLE imported event. Fresh produce, bakes and crafts.",
+  "source": {
+   "name": "Sample community calendar",
+   "url": "/feeds/sample-calendar.ics"
+  }
+ },
+ {
+  "id": "sample-spring-rose-show",
+  "name": "Sample event: Spring Rose Show",
+  "date": "2027-10-16",
+  "time": "09:00",
+  "endTime": "16:00",
+  "address": "Sample hall, Robertson",
+  "geo": {
+   "lat": -33.8043,
+   "lng": 19.8869
+  },
+  "blurb": "SAMPLE. Blooms, teas and a plant sale."
+ },
+ {
+  "id": "imp-4e4256f4c5bf",
+  "name": "Sample event: Monthly Saturday Market",
+  "date": "2027-11-06",
+  "time": "09:00",
+  "endTime": "13:00",
+  "address": "Sample square, Robertson",
+  "geo": {
+   "lat": -33.8029,
+   "lng": 19.8842
+  },
+  "blurb": "SAMPLE imported event. Fresh produce, bakes and crafts.",
+  "source": {
+   "name": "Sample community calendar",
+   "url": "/feeds/sample-calendar.ics"
+  }
+ },
+ {
+  "id": "imp-500e44e8e35b",
+  "name": "Sample event: Monthly Saturday Market",
+  "date": "2027-12-04",
+  "time": "09:00",
+  "endTime": "13:00",
+  "address": "Sample square, Robertson",
+  "geo": {
+   "lat": -33.8029,
+   "lng": 19.8842
+  },
+  "blurb": "SAMPLE imported event. Fresh produce, bakes and crafts.",
+  "source": {
+   "name": "Sample community calendar",
+   "url": "/feeds/sample-calendar.ics"
+  }
+ },
+ {
+  "id": "imp-72310e45c888",
+  "name": "Sample event: Monthly Saturday Market",
+  "date": "2028-01-01",
+  "time": "09:00",
+  "endTime": "13:00",
+  "address": "Sample square, Robertson",
+  "geo": {
+   "lat": -33.8029,
+   "lng": 19.8842
+  },
+  "blurb": "SAMPLE imported event. Fresh produce, bakes and crafts.",
+  "source": {
+   "name": "Sample community calendar",
+   "url": "/feeds/sample-calendar.ics"
+  }
+ }
+]

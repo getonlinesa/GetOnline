@@ -1,0 +1,21 @@
+{
+  "slug": "outdoor-nature",
+  "title": "Outdoor and nature day",
+  "seoTitle": "Outdoor and nature day in Robertson | Visit Robertson",
+  "intro": "A riverside bird trail, easy walks to the bird hides at Vrolijkheid, an afternoon ride along the river and a round of golf to finish.",
+  "description": "An outdoor day in Robertson: the Van Loveren Fish Eagle trail, Vrolijkheid Nature Reserve, a horse trail along the Breede River and Robertson Golf Club.",
+  "goodFor": ["Walkers", "Birders", "Active couples"],
+  "heroImage": { "src": "/assets/routes/outdoor-nature/placeholder-hero.webp", "alt": "Placeholder artwork of a walker in the mountains", "placeholder": true },
+  "stops": [
+    { "name": "Van Loveren Fish Eagle trail", "town": "Robertson", "type": "Walking trail", "businessSlug": null, "geo": { "lat": -33.875278, "lng": 20.002616 }, "geoNote": "The trail starts on the Van Loveren estate; this pin is the estate. Ask there for the trail start.", "note": "7.5 km trail from the estate along the river; the local bird club has recorded up to 92 species in a morning.", "suggestedTime": "07:30", "featured": false },
+    { "name": "Vrolijkheid Nature Reserve", "town": "Between Robertson and McGregor", "type": "Nature reserve", "businessSlug": null, "geo": { "lat": -33.916722, "lng": 19.878272 }, "note": "Reserve about 15 km south of Robertson on the McGregor road, with short trails to bird hides and longer hikes.", "suggestedTime": "10:30", "featured": false },
+    { "name": "Robertson Horse Adventures", "town": "Robertson", "type": "Horse riding", "businessSlug": null, "geo": null, "geoTodo": "TODO: sources only say 'Klipdrift farm, Robertson'. Look up the farm on Google Maps.", "note": "Horse trails through vineyards and orchards and along the Breede River.", "suggestedTime": "13:30", "featured": false },
+    { "name": "Robertson Golf Club", "town": "Robertson", "type": "Golf course", "businessSlug": null, "geo": null, "geoTodo": "TODO: at Silwerstrand Golf and River Estate, Robertson. Look up on Google Maps.", "note": "The town's golf course at Silwerstrand Golf and River Estate.", "suggestedTime": "15:30", "featured": false }
+  ],
+  "featuredStops": { "max": 2, "entries": [] },
+  "tips": [
+    { "title": "More adventure", "text": "Arangieskop is a strenuous two-day hike in the Dassieshoek Nature Reserve just outside Robertson, with an overnight hut.", "links": [ { "label": "Arangieskop and other walks on Robertson Tourism", "url": "https://robertsonr62.com/nature-walks" } ] }
+  ],
+  "crossTown": [],
+  "sources": ["https://robertsonr62.com/nature-walks", "https://robertsonr62.com/experiences", "https://whatsonincapetown.com/6-kid-friendly-adventures-in-robertson/"]
+}

@@ -1,33 +1,25 @@
 // The My Day planner page.
 (() => {
-  const { load, save, details, newStop, toast, esc, today, $, $$ } = window.MyDay;
+  const { load, save, details, lookup, link, newStop, toast, esc, today, $, $$, mapsUrl, LIMIT, NEARBY } = window.MyDay;
   const SITE = window.SITE;
   const CATALOG = window.CATALOG;
   const ROOT = document.body.dataset.root;
-  const LIMIT = 10;
   const list = $('#stops');
+  const track = window.track || (() => {});
 
-  const absolute = (path) => new URL(ROOT + path, location.href).href;
-  const place = (d) => d.mapQuery || (d.lat != null && d.lng != null ? `${d.lat},${d.lng}` : `${d.name}, ${SITE.town}`);
   const longDate = (v) => (v ? new Date(`${v}T00:00:00Z`).toLocaleDateString('en-ZA', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : '');
   const current = () => load().stops.filter(details);
 
-  // Google Maps directions: first stop is the start, last is the destination, the rest are waypoints.
-  function mapsUrl(stops) {
-    const used = stops.slice(0, LIMIT).map((s) => place(details(s)));
-    if (!used.length) return '';
-    const params = new URLSearchParams({ api: '1' });
-    if (used.length > 1) params.set('origin', used[0]);
-    params.set('destination', used[used.length - 1]);
-    if (used.length > 2) params.set('waypoints', used.slice(1, -1).join('|'));
-    return `https://www.google.com/maps/dir/?${params}`;
+  // The #plan= part, the same on every town site: #plan=YYYY-MM-DD~id@HHMM,id
+  function planHash() {
+    const plan = load();
+    const stops = current().filter((s) => lookup(s.id)).map((s) => (s.time ? `${s.id}@${s.time.replace(':', '')}` : s.id));
+    return `#plan=${plan.date}~${stops.join(',')}`;
   }
-
   // A link that rebuilds this itinerary on another device. Data after # is not sent to the server.
   function planUrl() {
     const plan = load();
-    const stops = current().filter((s) => CATALOG[s.id]).map((s) => (s.time ? `${s.id}@${s.time.replace(':', '')}` : s.id));
-    return `${location.origin}${location.pathname}#plan=${plan.date}~${stops.join(',')}`;
+    return `${location.origin}${location.pathname}${planHash()}`;
   }
 
   function shareText() {
@@ -60,7 +52,7 @@
       return `<li class="stop${i >= LIMIT ? ' over' : ''}" data-id="${esc(s.id)}">
 <button type="button" class="handle" aria-label="Drag to reorder ${name}. Use the up and down arrow keys.">⠿</button>
 <span class="num">${i + 1}</span>
-<div class="stop-body"><h2><a href="${esc(ROOT + (CATALOG[s.id] ? d.url : ''))}">${name}</a></h2>
+<div class="stop-body"><h2><a href="${esc(lookup(s.id) ? link(d) : ROOT)}">${name}</a></h2>
 <p class="meta">${esc(d.type)}${d.when ? ` · ${esc(d.when)}` : ''}</p><p class="meta">${esc(d.address)}${d.phone ? ` · ${esc(d.phone)}` : ''}</p>
 <div class="stop-tools"><label>Time <input type="time" value="${esc(s.time)}" data-time></label>
 <button type="button" data-step="-1" aria-label="Move ${name} up"${i === 0 ? ' disabled' : ''}>↑</button>
@@ -91,6 +83,49 @@
     }).join('')}</tbody></table>
 ${stops.length ? `<p><strong>Google Maps route${stops.length > LIMIT ? ` (first ${LIMIT} stops)` : ''}:</strong><br><a href="${esc(mapsUrl(stops))}">${esc(mapsUrl(stops))}</a></p>` : '<p>No stops yet.</p>'}
 <p>Your ${esc(SITE.town)} day, brought to you by ${esc(SITE.sponsor)} · ${esc(SITE.siteName)}</p>`;
+    bookDay(plan, stops);
+    nearbyLinks();
+  }
+
+  // ---------- Nearby towns: open the same plan on the next town's site and keep adding to it ----------
+  function nearbyLinks() {
+    const box = $('#nearby');
+    if (!box || !NEARBY.towns.length) return;
+    box.hidden = false;
+    const hash = current().length ? planHash() : '';
+    $('#nearby-links').innerHTML = NEARBY.towns.map((t) => `<a class="btn btn-line" href="${esc((/^https?:/.test(t.base) ? t.base : ROOT + t.base) + 'my-day/' + hash)}">${esc(t.siteName)}${hash ? ': take my day' : ''}</a>`).join('');
+  }
+
+  // ---------- Book my whole day ----------
+  // One booking request per stop that takes WhatsApp bookings, with the same message as the business page.
+  // Other stops get "Check times with the venue" and their phone number if we have one. Nothing is sent until the visitor presses send in WhatsApp.
+  const WHAT = { table: 'a table', room: 'a room', tickets: 'tickets', appointment: 'an appointment' };
+  const bookPanel = $('#book');
+  function bookDay(plan, stops) {
+    if (!bookPanel) return;
+    bookPanel.hidden = stops.length === 0;
+    const n = Math.max(1, Number($('#book-people').value) || 1);
+    const name = $('#book-name').value.trim();
+    $('#book-note').hidden = Boolean(plan.date && name);
+    $('#book-list').innerHTML = stops.map((s) => {
+      const d = details(s);
+      const c = lookup(s.id) || {};
+      const head = `<strong>${s.time ? `${esc(s.time)} ` : ''}${esc(d.name)}</strong>`;
+      if (c.booking && c.whatsapp && c.booking.methods.includes('whatsapp')) {
+        const msg = `Hi, I found you on ${SITE.siteName}. I'd like to book ${WHAT[c.booking.type] || 'an appointment'} for ${n} ${n === 1 ? 'person' : 'people'} on ${plan.date ? longDate(plan.date) : '[date]'}${s.time ? ` at ${s.time}` : ''}. Name: ${name || '[your name]'}.`;
+        return `<li>${head}<a class="btn btn-wa" href="https://wa.me/${esc(c.whatsapp)}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener" data-book-stop="${esc(s.id)}">Request booking</a></li>`;
+      }
+      if (c.booking) return `<li>${head}<a class="btn btn-line" href="${esc(link(c))}">Book on their page</a></li>`;
+      const tel = (d.phone || '').replace(/[^\d+]/g, '');
+      return `<li>${head}<span class="fine">No online booking here. Check times with the venue${tel ? `: <a href="tel:${esc(tel)}">${esc(d.phone)}</a>` : '.'}</span></li>`;
+    }).join('');
+  }
+  if (bookPanel) {
+    bookPanel.addEventListener('input', (e) => { if (e.target.matches('input')) update(); });
+    bookPanel.addEventListener('click', (e) => {
+      const a = e.target.closest('[data-book-stop]');
+      if (a) track('booking_request', { slug: a.dataset.bookStop, method: 'whatsapp' });
+    });
   }
 
   function reorder(ids) {
@@ -191,7 +226,7 @@ ${stops.length ? `<p><strong>Google Maps route${stops.length > LIMIT ? ` (first 
     const stops = [];
     for (const part of m[2].split(',').slice(0, 30)) {
       const s = /^([a-z0-9-]+)(?:@([01]\d|2[0-3])([0-5]\d))?$/.exec(part);
-      if (s && Object.hasOwn(CATALOG, s[1]) && !seen.has(s[1])) {
+      if (s && lookup(s[1]) && !seen.has(s[1])) {
         seen.add(s[1]);
         stops.push(newStop(s[1], s[2] ? `${s[2]}:${s[3]}` : ''));
       }

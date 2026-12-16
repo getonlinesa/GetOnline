@@ -1,0 +1,41 @@
+{
+  "slug": "sample-business-cellar-door",
+  "name": "Sample Business: Cellar Door Wine Tasting",
+  "category": "Do",
+  "tagline": "Guided tastings and a stroll through the cellar.",
+  "about": "Sample text. Guided tastings and a stroll through the cellar. This placeholder copy shows how a business tells visitors who they are and what makes them worth a stop. Replace it with the business's own words.",
+  "services": [
+    "Sample tasting flight",
+    "Sample cellar tour",
+    "Sample picnic baskets"
+  ],
+  "photos": [
+    "/assets/businesses/sample-business-cellar-door/placeholder-1.webp",
+    "/assets/businesses/sample-business-cellar-door/placeholder-2.webp",
+    "/assets/businesses/sample-business-cellar-door/placeholder-3.webp"
+  ],
+  "hours": {
+    "Mon-Fri": "08:00-17:00",
+    "Sat": "09:00-13:00",
+    "Sun": "Closed"
+  },
+  "phone": "+27000000000",
+  "whatsapp": "+27000000000",
+  "email": "sample@example.com",
+  "address": "Sample address, Robertson",
+  "geo": {
+    "lat": -33.7924,
+    "lng": 19.9043
+  },
+  "booking": {
+    "methods": [
+      "whatsapp"
+    ],
+    "type": "tickets",
+    "externalUrl": null
+  },
+  "featured": {
+    "active": true,
+    "until": "2027-06-30"
+  }
+}

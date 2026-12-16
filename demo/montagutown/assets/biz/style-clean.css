@@ -1,0 +1,31 @@
+/* Clean: trades and services. Structured, trustworthy: colour banner, cards with shadows, numbered steps, check badges. */
+.bz--clean{--r:10px}
+.bz--clean .bz-hero{width:100%;padding:0;background:linear-gradient(135deg,var(--p),color-mix(in srgb,var(--p) 70%,#000));color:var(--on-p)}
+.bz--clean .bz-hero>*{min-width:0}
+.bz--clean .bz-hero-text{padding:1.75rem max(1rem,calc((100% - 1140px)/2)) 0}
+.bz--clean .bz-gallery{padding:0 max(1rem,calc((100% - 1140px)/2)) 1.75rem}
+@media(min-width:900px){.bz--clean.hero--split .bz-hero{grid-template-columns:1fr 1fr;padding:2.5rem max(1rem,calc((100% - 1140px)/2))}.bz--clean .bz-hero-text,.bz--clean .bz-gallery{padding:0}}
+.bz--clean .bz-hero h1,.bz--clean .bz-hero .bz-cat,.bz--clean .bz-hero .bz-tagline{color:var(--on-p)}
+.bz--clean h1{font-weight:800;letter-spacing:-.025em;font-size:clamp(2rem,6vw,3.4rem)}
+.bz--clean h2{font-weight:800;letter-spacing:-.02em;font-size:clamp(1.35rem,3vw,1.8rem);padding-left:.8rem;border-left:4px solid var(--a)}
+.bz--clean h2 .ic{display:none}
+.bz--clean .bz-cat{opacity:.9;letter-spacing:.1em}
+.bz--clean .bz-highlights li{border:0;background:#ffffff1f;color:var(--on-p);border-radius:6px;padding:.4rem .7rem .4rem 1.9rem;position:relative}
+.bz--clean .bz-highlights li::before{content:"✓";position:absolute;left:.65rem;font-weight:800;color:var(--a);filter:brightness(1.6)}
+.bz--clean .bz-badge{border-radius:6px}
+.bz--clean .bz-act{border-radius:8px;border-width:1.5px}
+.bz--clean .bz-act.act-book{background:var(--a);border-color:var(--a);color:var(--on-a)}
+.bz--clean .bz-btn{border-radius:8px}
+.bz--clean .bz-body{grid-template-columns:minmax(0,1fr)}
+@media(min-width:960px){.bz--clean .bz-body{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.bz--clean .bz-about,.bz--clean .bz-info,.bz--clean .bz-location{grid-column:1/-1}}
+.bz--clean .bz-sec{background:#fff;border-radius:var(--r);padding:clamp(1.2rem,3vw,1.75rem);box-shadow:0 1px 2px #0000000f,0 8px 24px -12px #0002;border:1px solid #0000000d}
+.bz--clean .bz-sec-in{max-width:none}
+.bz--clean .bz-quote{font-family:var(--fb);font-weight:700;font-size:1.15rem;padding:.9rem 1.1rem;background:color-mix(in srgb,var(--a) 10%,#fff);border-radius:8px;color:var(--tx)}
+.bz--clean .bz-offer-steps .bz-list{counter-reset:s;gap:0}
+.bz--clean .bz-offer-steps .bz-item{justify-content:flex-start;gap:1rem;border:0;padding:.4rem 0 1.1rem;position:relative}
+.bz--clean .bz-offer-steps .bz-item::before{content:attr(data-step);flex:none;display:grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--p);color:var(--on-p);font-weight:800}
+.bz--clean .bz-offer-steps .bz-item:not(:last-child)::after{content:"";position:absolute;left:1.05rem;top:2.7rem;bottom:.2rem;width:2px;background:color-mix(in srgb,var(--p) 25%,transparent)}
+.bz--clean .bz-ticks{grid-template-columns:1fr}
+.bz--clean .bz-ticks li{padding:.55rem .7rem;border-radius:8px;background:color-mix(in srgb,var(--p) 5%,#fff)}
+.bz--clean .bz-card{background:#fff;box-shadow:0 1px 2px #0000000f,0 8px 24px -12px #0002;border:1px solid #0000000d}
+.bz--clean .bz-card h2{font-size:1.25rem}

@@ -1,0 +1,38 @@
+{
+  "slug": "sample-business-route-62-lodge",
+  "name": "Sample Business: Route 62 Lodge",
+  "category": "Stay",
+  "tagline": "An easy overnight stop for road trippers.",
+  "about": "Sample text. An easy overnight stop for road trippers. This placeholder copy shows how a business tells visitors who they are and what makes them worth a stop. Replace it with the business's own words.",
+  "services": [
+    "Sample family rooms",
+    "Sample pool"
+  ],
+  "photos": [
+    "/assets/businesses/sample-business-route-62-lodge/placeholder-1.webp",
+    "/assets/businesses/sample-business-route-62-lodge/placeholder-2.webp",
+    "/assets/businesses/sample-business-route-62-lodge/placeholder-3.webp"
+  ],
+  "hours": {
+    "Daily": "07:00-20:00"
+  },
+  "phone": "+27000000000",
+  "whatsapp": "+27000000000",
+  "email": "sample@example.com",
+  "address": "Sample address, Robertson",
+  "geo": {
+    "lat": -33.8079,
+    "lng": 19.9012
+  },
+  "booking": {
+    "methods": [
+      "whatsapp"
+    ],
+    "type": "room",
+    "externalUrl": null
+  },
+  "featured": {
+    "active": true,
+    "until": "2026-12-10"
+  }
+}

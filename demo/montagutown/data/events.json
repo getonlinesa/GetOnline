@@ -1,0 +1,285 @@
+[
+ {
+  "id": "sample-summer-night-market",
+  "name": "Sample event: Summer Night Market",
+  "date": "2026-12-19",
+  "time": "17:30",
+  "endTime": "21:30",
+  "address": "Sample square, Montagu",
+  "geo": {
+   "lat": -33.7872,
+   "lng": 20.1183
+  },
+  "blurb": "SAMPLE. Food stalls, local wine and live music on a warm evening."
+ },
+ {
+  "id": "imp-montagu-carols",
+  "name": "Sample event: Carols on the Square",
+  "date": "2026-12-22",
+  "time": "19:00",
+  "endTime": "20:30",
+  "address": "Sample square, Montagu",
+  "blurb": "SAMPLE imported event. Bring a candle and a camping chair.",
+  "source": {
+   "name": "Sample town calendar",
+   "url": "/feeds/sample-calendar.ics"
+  }
+ },
+ {
+  "id": "imp-montagu-market-2027-01",
+  "name": "Sample event: First Saturday Market",
+  "date": "2027-01-02",
+  "time": "08:30",
+  "endTime": "12:30",
+  "address": "Sample square, Montagu",
+  "geo": {
+   "lat": -33.7872,
+   "lng": 20.1183
+  },
+  "blurb": "SAMPLE imported event. Farm produce, preserves, bakes and crafts.",
+  "source": {
+   "name": "Sample town calendar",
+   "url": "/feeds/sample-calendar.ics"
+  }
+ },
+ {
+  "id": "imp-montagu-market-2027-02",
+  "name": "Sample event: First Saturday Market",
+  "date": "2027-02-06",
+  "time": "08:30",
+  "endTime": "12:30",
+  "address": "Sample square, Montagu",
+  "geo": {
+   "lat": -33.7872,
+   "lng": 20.1183
+  },
+  "blurb": "SAMPLE imported event. Farm produce, preserves, bakes and crafts.",
+  "source": {
+   "name": "Sample town calendar",
+   "url": "/feeds/sample-calendar.ics"
+  }
+ },
+ {
+  "id": "imp-montagu-market-2027-03",
+  "name": "Sample event: First Saturday Market",
+  "date": "2027-03-06",
+  "time": "08:30",
+  "endTime": "12:30",
+  "address": "Sample square, Montagu",
+  "geo": {
+   "lat": -33.7872,
+   "lng": 20.1183
+  },
+  "blurb": "SAMPLE imported event. Farm produce, preserves, bakes and crafts.",
+  "source": {
+   "name": "Sample town calendar",
+   "url": "/feeds/sample-calendar.ics"
+  }
+ },
+ {
+  "id": "sample-kloof-climbing-weekend",
+  "name": "Sample event: Kloof Climbing Weekend",
+  "date": "2027-03-20",
+  "endDate": "2027-03-21",
+  "time": "08:00",
+  "address": "Sample crag, Montagu",
+  "geo": {
+   "lat": -33.7905,
+   "lng": 20.1032
+  },
+  "blurb": "SAMPLE. Guided climbs for beginners, talks and a film evening.",
+  "featured": true,
+  "image": "/assets/img/outdoors-2.svg"
+ },
+ {
+  "id": "imp-montagu-market-2027-04",
+  "name": "Sample event: First Saturday Market",
+  "date": "2027-04-03",
+  "time": "08:30",
+  "endTime": "12:30",
+  "address": "Sample square, Montagu",
+  "geo": {
+   "lat": -33.7872,
+   "lng": 20.1183
+  },
+  "blurb": "SAMPLE imported event. Farm produce, preserves, bakes and crafts.",
+  "source": {
+   "name": "Sample town calendar",
+   "url": "/feeds/sample-calendar.ics"
+  }
+ },
+ {
+  "id": "imp-montagu-market-2027-05",
+  "name": "Sample event: First Saturday Market",
+  "date": "2027-05-01",
+  "time": "08:30",
+  "endTime": "12:30",
+  "address": "Sample square, Montagu",
+  "geo": {
+   "lat": -33.7872,
+   "lng": 20.1183
+  },
+  "blurb": "SAMPLE imported event. Farm produce, preserves, bakes and crafts.",
+  "source": {
+   "name": "Sample town calendar",
+   "url": "/feeds/sample-calendar.ics"
+  }
+ },
+ {
+  "id": "sample-trail-run-montagu",
+  "name": "Sample event: Langeberg Trail Run",
+  "date": "2027-05-15",
+  "time": "07:00",
+  "endTime": "12:00",
+  "address": "Sample start point, Montagu",
+  "blurb": "SAMPLE. 10 km and 21 km routes into the mountains."
+ },
+ {
+  "id": "imp-montagu-market-2027-06",
+  "name": "Sample event: First Saturday Market",
+  "date": "2027-06-05",
+  "time": "08:30",
+  "endTime": "12:30",
+  "address": "Sample square, Montagu",
+  "geo": {
+   "lat": -33.7872,
+   "lng": 20.1183
+  },
+  "blurb": "SAMPLE imported event. Farm produce, preserves, bakes and crafts.",
+  "source": {
+   "name": "Sample town calendar",
+   "url": "/feeds/sample-calendar.ics"
+  }
+ },
+ {
+  "id": "sample-sweet-wine-evening",
+  "name": "Sample event: Sweet Wine Evening",
+  "date": "2027-06-19",
+  "time": "18:00",
+  "endTime": "21:00",
+  "address": "Sample tasting room, Montagu",
+  "blurb": "SAMPLE. A winter tasting of the valley's sweet wines by the fire."
+ },
+ {
+  "id": "imp-montagu-market-2027-07",
+  "name": "Sample event: First Saturday Market",
+  "date": "2027-07-03",
+  "time": "08:30",
+  "endTime": "12:30",
+  "address": "Sample square, Montagu",
+  "geo": {
+   "lat": -33.7872,
+   "lng": 20.1183
+  },
+  "blurb": "SAMPLE imported event. Farm produce, preserves, bakes and crafts.",
+  "source": {
+   "name": "Sample town calendar",
+   "url": "/feeds/sample-calendar.ics"
+  }
+ },
+ {
+  "id": "imp-montagu-market-2027-08",
+  "name": "Sample event: First Saturday Market",
+  "date": "2027-08-07",
+  "time": "08:30",
+  "endTime": "12:30",
+  "address": "Sample square, Montagu",
+  "geo": {
+   "lat": -33.7872,
+   "lng": 20.1183
+  },
+  "blurb": "SAMPLE imported event. Farm produce, preserves, bakes and crafts.",
+  "source": {
+   "name": "Sample town calendar",
+   "url": "/feeds/sample-calendar.ics"
+  }
+ },
+ {
+  "id": "imp-montagu-market-2027-09",
+  "name": "Sample event: First Saturday Market",
+  "date": "2027-09-04",
+  "time": "08:30",
+  "endTime": "12:30",
+  "address": "Sample square, Montagu",
+  "geo": {
+   "lat": -33.7872,
+   "lng": 20.1183
+  },
+  "blurb": "SAMPLE imported event. Farm produce, preserves, bakes and crafts.",
+  "source": {
+   "name": "Sample town calendar",
+   "url": "/feeds/sample-calendar.ics"
+  }
+ },
+ {
+  "id": "imp-montagu-blossom-day",
+  "name": "Sample event: Orchard Blossom Day",
+  "date": "2027-09-11",
+  "address": "Sample farm, Montagu",
+  "blurb": "SAMPLE imported event. Farm walks and picnics among the blossoms.",
+  "source": {
+   "name": "Sample town calendar",
+   "url": "/feeds/sample-calendar.ics"
+  }
+ },
+ {
+  "id": "sample-heritage-street-walk",
+  "name": "Sample event: Heritage Street Walk",
+  "date": "2027-09-24",
+  "time": "10:00",
+  "endTime": "12:00",
+  "address": "Sample meeting point, Montagu",
+  "blurb": "SAMPLE. A guided walk past the town's old houses on Heritage Day."
+ },
+ {
+  "id": "imp-montagu-market-2027-10",
+  "name": "Sample event: First Saturday Market",
+  "date": "2027-10-02",
+  "time": "08:30",
+  "endTime": "12:30",
+  "address": "Sample square, Montagu",
+  "geo": {
+   "lat": -33.7872,
+   "lng": 20.1183
+  },
+  "blurb": "SAMPLE imported event. Farm produce, preserves, bakes and crafts.",
+  "source": {
+   "name": "Sample town calendar",
+   "url": "/feeds/sample-calendar.ics"
+  }
+ },
+ {
+  "id": "imp-montagu-market-2027-11",
+  "name": "Sample event: First Saturday Market",
+  "date": "2027-11-06",
+  "time": "08:30",
+  "endTime": "12:30",
+  "address": "Sample square, Montagu",
+  "geo": {
+   "lat": -33.7872,
+   "lng": 20.1183
+  },
+  "blurb": "SAMPLE imported event. Farm produce, preserves, bakes and crafts.",
+  "source": {
+   "name": "Sample town calendar",
+   "url": "/feeds/sample-calendar.ics"
+  }
+ },
+ {
+  "id": "imp-montagu-market-2027-12",
+  "name": "Sample event: First Saturday Market",
+  "date": "2027-12-04",
+  "time": "08:30",
+  "endTime": "12:30",
+  "address": "Sample square, Montagu",
+  "geo": {
+   "lat": -33.7872,
+   "lng": 20.1183
+  },
+  "blurb": "SAMPLE imported event. Farm produce, preserves, bakes and crafts.",
+  "source": {
+   "name": "Sample town calendar",
+   "url": "/feeds/sample-calendar.ics"
+  }
+ }
+]

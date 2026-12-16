@@ -1,0 +1,43 @@
+{
+  "slug": "sample-business-river-adventures",
+  "name": "Sample Business: River Adventures",
+  "category": "Do",
+  "tagline": "Paddle the Breede. No experience needed.",
+  "about": "Sample text. Guided canoe and kayak trips on the Breede River for first-timers, families and groups. Every trip comes with a guide, life jackets and a riverside stop for something cold. Replace this with the business's own words.",
+  "services": ["Sample guided canoe trips", "Sample kayak hire", "Sample team-building days", "Sample birthday and school groups"],
+  "experiences": [
+    { "name": "Sample Sundowner Paddle", "note": "2 hours · easy · ages 8+", "price": "R350 pp" },
+    { "name": "Sample Half-day River Trip", "note": "4 hours · easy · lunch stop", "price": "R550 pp" },
+    { "name": "Sample Full-day Expedition", "note": "7 hours · moderate · lunch included", "price": "R850 pp" }
+  ],
+  "photos": [
+    "/assets/businesses/sample-business-river-adventures/placeholder-1.webp",
+    "/assets/businesses/sample-business-river-adventures/placeholder-2.webp",
+    "/assets/businesses/sample-business-river-adventures/placeholder-3.webp",
+    "/assets/businesses/sample-business-river-adventures/placeholder-4.webp"
+  ],
+  "hours": { "Daily": "08:00-18:00" },
+  "phone": "+27000000000",
+  "whatsapp": "+27000000000",
+  "email": "sample@example.com",
+  "address": "Sample river launch, Robertson",
+  "geo": { "lat": -33.8217, "lng": 19.8995 },
+  "booking": {
+    "methods": ["whatsapp", "external"],
+    "type": "tickets",
+    "externalUrl": "https://example.com/book",
+    "referralParam": "ref",
+    "referralCode": "visitrobertson"
+  },
+  "featured": { "active": true, "until": "2027-03-31" },
+  "theme": {
+    "style": "bold",
+    "palette": { "primary": "#0d4f5c", "accent": "#f08a24", "background": "#f6f3ec", "text": "#14212b" },
+    "fonts": { "heading": "Anton", "body": "Barlow" },
+    "hero": "collage",
+    "logo": null
+  },
+  "quote": "Grab a paddle. The river does the rest.",
+  "highlights": ["Sample: trips daily", "Sample: guides on every trip", "Sample: kids from 8"],
+  "social": { "facebook": null, "instagram": "https://instagram.com/" }
+}

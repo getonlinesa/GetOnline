@@ -1,0 +1,65 @@
+{
+ "slug": "tractor-trip-day",
+ "title": "Tractor trip day in Montagu",
+ "seoTitle": "Tractor trip day in Montagu | Visit Montagu",
+ "intro": "From Montagu, drive out to the Koo Valley for the tractor ride up the Langeberg, then soak it off in the hot springs. The tractor runs on Wednesdays and Saturdays only, so book ahead.",
+ "description": "A Montagu day out: coffee in town, the Protea Farm tractor trip in the Koo Valley, then an afternoon at Avalon Springs.",
+ "goodFor": [
+  "Families",
+  "Groups",
+  "Road trippers"
+ ],
+ "heroImage": {
+  "src": "/assets/routes/tractor-trip-day/placeholder-hero.webp",
+  "alt": "Placeholder artwork of a farm below the mountains",
+  "placeholder": true
+ },
+ "stops": [
+  {
+   "name": "Sample Business: Long Street Coffee",
+   "town": "Montagu",
+   "type": "Coffee shop",
+   "businessSlug": "sample-business-long-street-coffee",
+   "geo": null,
+   "note": "SAMPLE stop: coffee before the drive out. Not a real business.",
+   "suggestedTime": "08:30",
+   "featured": false
+  },
+  {
+   "name": "Montagu Tractor Trip, Protea Farm",
+   "town": "Koo Valley, Montagu",
+   "type": "Tractor trip",
+   "businessSlug": null,
+   "geo": null,
+   "geoTodo": "TODO: Protea Farm is in the Koo Valley, about 29 km from Montagu. The listing's coordinates point at Montagu town centre, so they were not used. Look up the farm on Google Maps.",
+   "note": "Tractor ride up the Langeberg to about 1 500 m, with views over the Koo Valley and the Robertson valley.",
+   "days": "Wed & Sat, booking essential",
+   "suggestedTime": "10:00",
+   "featured": false
+  },
+  {
+   "name": "Avalon Springs",
+   "town": "Montagu",
+   "type": "Hot springs",
+   "businessSlug": null,
+   "geo": {
+    "lat": -33.765883,
+    "lng": 20.117475
+   },
+   "note": "Hot springs resort in Montagu, a good place to end the day.",
+   "suggestedTime": "14:30",
+   "featured": false
+  }
+ ],
+ "featuredStops": {
+  "max": 2,
+  "entries": []
+ },
+ "tips": [],
+ "crossTown": [],
+ "sources": [
+  "https://sa-venues.com/things-to-do/westerncape/montagu-tractor-ride/",
+  "https://capewinelands.net/en/routes/cogmanskloof/",
+  "https://whatsonincapetown.com/6-kid-friendly-adventures-in-robertson/"
+ ]
+}

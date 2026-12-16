@@ -25,9 +25,14 @@
     refresh();
   }
   // A saved copy of each stop keeps it readable after an event drops out of the catalogue.
-  const details = (stop) => CATALOG[stop.id] || stop.snap || null;
+  // Stops from nearby town sites (window.NEARBY, built from their catalogues) so a plan shared between towns still opens.
+  // Their "base" is the other site's address, so links go there.
+  const NEARBY = window.NEARBY || { towns: [], stops: {} };
+  const lookup = (id) => (Object.hasOwn(CATALOG, id) ? CATALOG[id] : Object.hasOwn(NEARBY.stops, id) ? NEARBY.stops[id] : null);
+  const details = (stop) => lookup(stop.id) || stop.snap || null;
+  const link = (d) => (d.base && !/^https?:/.test(d.base) ? ROOT + d.base : d.base || ROOT) + d.url;
   const newStop = (id, time) => {
-    const c = CATALOG[id];
+    const c = lookup(id);
     return { id, time: time ?? c.time ?? '', snap: c };
   };
 
@@ -45,12 +50,33 @@
     $$('[data-add]').forEach((btn) => {
       const added = ids.has(btn.dataset.add);
       btn.setAttribute('aria-pressed', added);
-      btn.textContent = added ? '✓ In my day' : 'Add to my day';
+      // Buttons with their own labels (business pages) keep their icon and use data-on / data-off.
+      if (btn.dataset.on) {
+        const long = $('[data-label]', btn);
+        const short = $('[data-label-short]', btn);
+        if (long) long.textContent = added ? btn.dataset.on : btn.dataset.off;
+        if (short) short.textContent = added ? btn.dataset.onShort : btn.dataset.offShort;
+      } else btn.textContent = added ? '✓ In my day' : 'Add to my day';
     });
     document.dispatchEvent(new CustomEvent('myday:change'));
   }
 
-  window.MyDay = { load, save, details, newStop, toast, esc, today, $, $$ };
+  // Google Maps directions from the visitor's current location: the last stop is the destination, the rest are
+  // waypoints (10 stops at most). dir_action=navigate starts turn-by-turn navigation in the Google Maps app;
+  // where navigation isn't available (desktop, no location) Google shows the route instead.
+  // Stops without a business page (towns, viewpoints) have coordinates or a map query in the catalogue, so they route too.
+  const LIMIT = 10;
+  const place = (d) => d.mapQuery || (d.lat != null && d.lng != null ? `${d.lat},${d.lng}` : `${d.name}, ${SITE.town}`);
+  function mapsUrl(stops) {
+    const used = stops.slice(0, LIMIT).map((s) => place(details(s) || s));
+    if (!used.length) return '';
+    const params = new URLSearchParams({ api: '1', travelmode: 'driving', dir_action: 'navigate' });
+    params.set('destination', used[used.length - 1]);
+    if (used.length > 1) params.set('waypoints', used.slice(0, -1).join('|'));
+    return `https://www.google.com/maps/dir/?${params}`;
+  }
+
+  window.MyDay = { load, save, details, lookup, link, newStop, toast, esc, today, $, $$, mapsUrl, place, LIMIT, NEARBY };
 
   document.addEventListener('click', (e) => {
     const add = e.target.closest('[data-add]');
@@ -84,6 +110,20 @@
   // Keep several open tabs in step.
   window.addEventListener('storage', (e) => { if (e.key === KEY) { load(); refresh(); } });
   window.addEventListener('pageshow', (e) => { if (e.persisted) { load(); refresh(); } });
+
+  // ---------- featured listings end on featured.until (end of that day, SA time) ----------
+  // The nightly rebuild also drops them; this check makes it exact even if a rebuild is late.
+  const featuredOnly = new Set($$('.grid').filter((g) => $$('.card', g).length && $$('.card', g).every((c) => c.classList.contains('is-featured'))));
+  $$('.card[data-featured-until]').forEach((card) => {
+    if (card.dataset.featuredUntil >= today) return;
+    const grid = card.parentElement;
+    if (featuredOnly.has(grid)) { card.remove(); return; }
+    card.classList.remove('is-featured');
+    $('.badge', card)?.remove();
+    const cards = $$(':scope > .card', grid);
+    cards.sort((a, b) => (b.classList.contains('is-featured') - a.classList.contains('is-featured')) || (a.dataset.name || '').localeCompare(b.dataset.name || ''));
+    cards.forEach((c) => grid.appendChild(c));
+  });
 
   // ---------- menu ----------
   const menuButton = $('.menu-btn');

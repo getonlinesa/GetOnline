@@ -1,0 +1,26 @@
+/* Playful: family attractions, kids' activities, markets. Rounded friendly type, confetti, scalloped edges, tilted cards. */
+.bz--playful{--r:22px;background-image:radial-gradient(circle at 20% 30%,color-mix(in srgb,var(--a) 35%,transparent) 3px,transparent 4px),radial-gradient(circle at 70% 80%,color-mix(in srgb,var(--p) 25%,transparent) 3px,transparent 4px),radial-gradient(circle at 85% 15%,#d9a44166 4px,transparent 5px);background-size:140px 140px,190px 190px,230px 230px}
+.bz--playful h1{font-weight:800;font-size:clamp(2.4rem,8vw,4.4rem);line-height:1}
+.bz--playful h2{font-weight:800}
+.bz--playful h2 .ic{background:var(--a);color:var(--on-a);border-radius:12px;padding:.3rem;width:1.7em;height:1.7em;transform:rotate(-8deg)}
+.bz--playful .bz-cat{background:var(--p);color:var(--on-p);padding:.35rem .9rem;border-radius:99px;transform:rotate(-2deg)}
+.bz--playful .bz-highlights li{border:0;font-weight:800;color:#fff;background:var(--p);transform:rotate(-2deg)}
+.bz--playful .bz-highlights li:nth-child(2){background:var(--a);transform:rotate(2deg)}
+.bz--playful .bz-highlights li:nth-child(3){background:#b5651d;transform:rotate(-1deg)}
+.bz--playful .bz-track{border-radius:var(--r);border:5px solid #fff;box-shadow:0 10px 0 -2px var(--a)}
+@media(min-width:900px){.bz--playful.hero--collage .bz-track{border:0;box-shadow:none}.bz--playful.hero--collage .bz-slide{border:5px solid #fff;box-shadow:0 8px 0 -2px var(--a)}.bz--playful.hero--collage .bz-slide:nth-child(2){transform:rotate(2deg)}.bz--playful.hero--collage .bz-slide:nth-child(3){transform:rotate(-2deg)}}
+.bz--playful .bz-act{border-radius:16px;font-weight:800;box-shadow:0 4px 0 color-mix(in srgb,var(--p) 50%,transparent)}
+.bz--playful .bz-act:active{transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--p) 50%,transparent)}
+@media(max-width:759px){.bz--playful .bz-act{box-shadow:none}}
+.bz--playful .bz-btn{border-radius:16px;box-shadow:0 4px 0 color-mix(in srgb,var(--p) 50%,transparent)}
+.bz--playful .bz-sec{background:#fff;border-radius:var(--r);padding:clamp(1.4rem,4vw,2.25rem);position:relative;box-shadow:0 8px 0 -3px color-mix(in srgb,var(--a) 50%,transparent)}
+.bz--playful .bz-sec::before{content:"";position:absolute;left:12px;right:12px;top:-9px;height:10px;background:radial-gradient(circle at 10px 10px,#fff 9px,transparent 10px) repeat-x;background-size:20px 20px}
+.bz--playful .bz-sec:nth-child(odd){transform:rotate(-.4deg)}
+.bz--playful .bz-sec:nth-child(even){transform:rotate(.4deg)}
+.bz--playful .bz-sec-in{max-width:none}
+.bz--playful .bz-quote{font-weight:800;color:var(--a)}
+.bz--playful .bz-ticks li{background:color-mix(in srgb,var(--a) 12%,#fff);border-radius:14px;padding:.6rem .8rem}
+.bz--playful .bz-ticks .ic{color:var(--p)}
+.bz--playful .bz-item{border:0;background:color-mix(in srgb,var(--p) 6%,#fff);border-radius:16px;padding:.9rem 1rem}
+.bz--playful .bz-price{background:var(--a);color:var(--on-a);border-radius:99px;padding:.1rem .7rem}
+.bz--playful .bz-card{background:#fff;border:3px dashed color-mix(in srgb,var(--a) 60%,transparent)}
