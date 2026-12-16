@@ -55,7 +55,7 @@
    "featured": false
   },
   {
-   "name": "Robertson Museum",
+   "name": "Robertson Museum", "photo": {"src": "/assets/routes/route-62-to-robertson/stop-robertson-museum.webp", "alt": "Druid's Lodge, the thatched 1860 house of the Robertson Museum, under flowering jacarandas on a street corner", "credit": "A3alb, CC BY-SA 4.0", "creditUrl": "https://commons.wikimedia.org/wiki/File:Druid's_Lodge,_Robertson_Museum._Built_in_1860._06.jpg"},
    "town": "Robertson",
    "type": "Museum",
    "businessSlug": null,
