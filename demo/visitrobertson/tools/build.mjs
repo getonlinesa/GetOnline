@@ -10,6 +10,7 @@ import { existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { stopArtSvg } from './stopart.mjs';
 import { townLook } from './look.mjs';
 import { validateEvents, catalogEntries, renderPages } from './pages.mjs';
 import { validateRoute, prepareRoute, placeEntries, routesForBrowser, routeCard, routePage, routesIndex } from './routes.mjs';
@@ -620,6 +621,9 @@ async function main() {
   const order = site.routes?.order || [];
   const routes = rawRoutes.map((r) => prepareRoute(r, { site, businessBySlug }))
     .sort((a, b) => ((order.indexOf(a.slug) + 1 || 99) - (order.indexOf(b.slug) + 1 || 99)) || a.title.localeCompare(b.title));
+  // A unique illustration for every route stop (see tools/stopart.mjs).
+  await mkdir(join(ROOT, 'assets/img/stops'), { recursive: true });
+  for (const r of routes) for (const s of r._stops) await writeFile(join(ROOT, 'assets/img/stops', `${s.id}.svg`), stopArtSvg(s, look.art));
   const routesOf = new Map();
   for (const r of routes) for (const s of r._stops) if (s.businessSlug) routesOf.set(s.businessSlug, [...(routesOf.get(s.businessSlug) || []), r]);
 

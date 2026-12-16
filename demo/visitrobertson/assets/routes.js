@@ -70,6 +70,8 @@
   }
 
   document.addEventListener('click', async (e) => {
+    const flip = e.target.closest('[data-flip]');
+    if (flip) { flip.setAttribute('aria-pressed', String(flip.getAttribute('aria-pressed') !== 'true')); return; }
     const loadBtn = e.target.closest('[data-route-load]');
     if (loadBtn) {
       if (loadBtn.dataset.loaded && !onPlanner) { location.href = `${ROOT}my-day/`; return; }
