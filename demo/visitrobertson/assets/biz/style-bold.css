@@ -16,7 +16,8 @@
 .bz--bold .bz-slide{border:3px solid var(--tx)}
 .bz--bold .bz-act{border-radius:0;border-width:3px;border-color:var(--tx);color:var(--tx);text-transform:uppercase;letter-spacing:.04em;font-weight:800;box-shadow:4px 4px 0 var(--tx)}
 .bz--bold .bz-act:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--tx)}
-.bz--bold .bz-act.act-book,.bz--bold .bz-act.act-online{background:var(--a);color:var(--on-a)}
+.bz--bold .bz-act.act-book{background:var(--a);color:var(--on-a)}
+.bz--bold .bz-act.act-online{background:#fff;color:var(--tx);border-style:solid}
 @media(max-width:759px){.bz--bold .bz-act{box-shadow:none;border:0}.bz--bold .bz-act:hover{transform:none;box-shadow:none}.bz--bold .bz-actions{border-top:4px solid var(--tx)}}
 .bz--bold .bz-btn{border-radius:0;border:3px solid var(--tx);box-shadow:4px 4px 0 var(--tx);text-transform:uppercase;font-weight:800}
 .bz--bold .bz-about{background:var(--p);color:var(--on-p);box-shadow:0 0 0 100vmax var(--p);clip-path:polygon(-100vmax 2.5rem,100vmax 0,100vmax calc(100% - 2.5rem),-100vmax 100%);padding:4.5rem 0}
