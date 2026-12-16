@@ -99,6 +99,10 @@ Plain static HTML. Node 22, no dependencies apart from `sharp` for images.
   - Done (PR 8): Montagu town, Cogmanskloof tunnel, Cogmanskloof Pass and the Montagu tractor trip, in both towns' routes.
     The site downloads Commons thumbnails at 1280px from upload.wikimedia.org/wikipedia/commons/thumb/... (the full-size
     originals get refused with HTTP 429).
+  - Also done: Joubert House, Old Mission Church (Montagu old town) and Robertson Museum / Druid's Lodge (both Route 62
+    routes). Francois supplied the files; matched to A3alb's Commons uploads (CC BY-SA 3.0 / 3.0 / 4.0) by EXIF date and size.
+    Druid's Lodge collapsed in 2014 during renovation, so the 2011 photo may not match what stands today.
+  - Ashton: Francois supplied a steam locomotive photo (Canon EOS 20D, 2008). Source not confirmed, so not published.
   - Francois has a ready-made prompt for Grok to find more CC photos (in the project thread). Check every licence before use.
   - Other candidates:
     - Cogmanskloof: "Cogmanskloof.jpg" (CC BY 2.0, fabulousfabs); "Cogmanskloof Tunnel, Montagu.jpg"
