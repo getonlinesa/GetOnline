@@ -42,7 +42,7 @@
    "featured": false
   },
   {
-   "name": "Ashton",
+   "name": "Ashton", "photo": {"src": "/assets/routes/route-62-to-robertson/stop-ashton.webp", "alt": "A restored black steam locomotive on display beside the main street in Ashton", "credit": "South African Tourism, CC BY 2.0", "creditUrl": "https://commons.wikimedia.org/wiki/File:Locomotive_-_Ashton_-_Western_Cape,_South_Africa_(3880731745).jpg"},
    "town": "Ashton",
    "type": "Town",
    "businessSlug": null,

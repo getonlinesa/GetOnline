@@ -102,7 +102,7 @@ Plain static HTML. Node 22, no dependencies apart from `sharp` for images.
   - Also done: Joubert House, Old Mission Church (Montagu old town) and Robertson Museum / Druid's Lodge (both Route 62
     routes). Francois supplied the files; matched to A3alb's Commons uploads (CC BY-SA 3.0 / 3.0 / 4.0) by EXIF date and size.
     Druid's Lodge collapsed in 2014 during renovation, so the 2011 photo may not match what stands today.
-  - Ashton: Francois supplied a steam locomotive photo (Canon EOS 20D, 2008). Source not confirmed, so not published.
+  - Ashton: steam locomotive, South African Tourism, CC BY 2.0 (Commons file Locomotive_-_Ashton_-_Western_Cape,_South_Africa_(3880731745).jpg).
   - Francois has a ready-made prompt for Grok to find more CC photos (in the project thread). Check every licence before use.
   - Other candidates:
     - Cogmanskloof: "Cogmanskloof.jpg" (CC BY 2.0, fabulousfabs); "Cogmanskloof Tunnel, Montagu.jpg"
