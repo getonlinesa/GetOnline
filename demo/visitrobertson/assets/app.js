@@ -25,9 +25,14 @@
     refresh();
   }
   // A saved copy of each stop keeps it readable after an event drops out of the catalogue.
-  const details = (stop) => CATALOG[stop.id] || stop.snap || null;
+  // Stops from nearby town sites (window.NEARBY, built from their catalogues) so a plan shared between towns still opens.
+  // Their "base" is the other site's address, so links go there.
+  const NEARBY = window.NEARBY || { towns: [], stops: {} };
+  const lookup = (id) => (Object.hasOwn(CATALOG, id) ? CATALOG[id] : Object.hasOwn(NEARBY.stops, id) ? NEARBY.stops[id] : null);
+  const details = (stop) => lookup(stop.id) || stop.snap || null;
+  const link = (d) => (d.base && !/^https?:/.test(d.base) ? ROOT + d.base : d.base || ROOT) + d.url;
   const newStop = (id, time) => {
-    const c = CATALOG[id];
+    const c = lookup(id);
     return { id, time: time ?? c.time ?? '', snap: c };
   };
 
@@ -71,7 +76,7 @@
     return `https://www.google.com/maps/dir/?${params}`;
   }
 
-  window.MyDay = { load, save, details, newStop, toast, esc, today, $, $$, mapsUrl, place, LIMIT };
+  window.MyDay = { load, save, details, lookup, link, newStop, toast, esc, today, $, $$, mapsUrl, place, LIMIT, NEARBY };
 
   document.addEventListener('click', (e) => {
     const add = e.target.closest('[data-add]');

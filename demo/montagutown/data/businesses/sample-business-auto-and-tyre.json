@@ -1,0 +1,40 @@
+{
+  "slug": "sample-business-auto-and-tyre",
+  "name": "Sample Business: Auto and Tyre Centre",
+  "category": "Services",
+  "tagline": "Tyres, batteries and quick repairs for Route 62 travellers.",
+  "about": "Sample text. Tyres, batteries, services and quick fixes so you can get back on the road. Replace this with the business's own words.",
+  "services": [
+    "Sample service",
+    "Sample tyre repairs"
+  ],
+  "photos": [
+    "/assets/businesses/sample-business-auto-and-tyre/placeholder-1.webp",
+    "/assets/businesses/sample-business-auto-and-tyre/placeholder-2.webp",
+    "/assets/businesses/sample-business-auto-and-tyre/placeholder-3.webp"
+  ],
+  "hours": {
+    "Mon-Fri": "08:00-17:00",
+    "Sat": "09:00-13:00",
+    "Sun": "Closed"
+  },
+  "phone": "+27000000000",
+  "whatsapp": "+27000000000",
+  "email": "sample@example.com",
+  "address": "Sample address, Montagu",
+  "geo": {
+    "lat": -33.7827,
+    "lng": 20.1153
+  },
+  "booking": {
+    "methods": [
+      "whatsapp"
+    ],
+    "type": "appointment",
+    "externalUrl": null
+  },
+  "featured": {
+    "active": false,
+    "until": null
+  }
+}

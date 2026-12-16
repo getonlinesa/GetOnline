@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['demo/visitrobertson/data/**']
+    paths: ['demo/visitrobertson/data/**', 'demo/montagutown/data/**']
 permissions:
   contents: write
 concurrency: visit-towns-rebuild
@@ -20,8 +20,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - name: Build Visit Robertson business pages
-        run: node demo/visitrobertson/tools/build.mjs
+      - name: Build every Visit <Town> site
+        # Two passes: each town reads its neighbours' built catalogue for the Nearby towns links.
+        run: |
+          for pass in 1 2; do
+            for town in demo/montagutown demo/visitrobertson; do node "$town/tools/build.mjs"; done
+          done
       - name: Commit if anything changed
         run: |
           if [ -n "$(git status --porcelain)" ]; then

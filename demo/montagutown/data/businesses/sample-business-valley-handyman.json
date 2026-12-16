@@ -1,0 +1,40 @@
+{
+  "slug": "sample-business-valley-handyman",
+  "name": "Sample Business: Valley Handyman Services",
+  "category": "Services",
+  "tagline": "Plumbing, electrical and repairs for homes and guesthouses.",
+  "about": "Sample text. Reliable repairs and maintenance for homes, guesthouses and farms in and around town. Replace this with the business's own words.",
+  "services": [
+    "Sample call-outs",
+    "Sample maintenance"
+  ],
+  "photos": [
+    "/assets/businesses/sample-business-valley-handyman/placeholder-1.webp",
+    "/assets/businesses/sample-business-valley-handyman/placeholder-2.webp",
+    "/assets/businesses/sample-business-valley-handyman/placeholder-3.webp"
+  ],
+  "hours": {
+    "Mon-Fri": "08:00-17:00",
+    "Sat": "09:00-13:00",
+    "Sun": "Closed"
+  },
+  "phone": "+27000000000",
+  "whatsapp": "+27000000000",
+  "email": "sample@example.com",
+  "address": "Sample address, Montagu",
+  "geo": {
+    "lat": -33.7861,
+    "lng": 20.1166
+  },
+  "booking": {
+    "methods": [
+      "whatsapp"
+    ],
+    "type": "appointment",
+    "externalUrl": null
+  },
+  "featured": {
+    "active": false,
+    "until": null
+  }
+}

@@ -1,0 +1,78 @@
+{
+ "slug": "hot-springs-and-lovers-walk",
+ "title": "Hot springs and Lover's Walk",
+ "seoTitle": "Hot springs and Lover's Walk in Montagu | Visit Montagu",
+ "intro": "A slow day built around water: coffee in town, a short river walk below Kanonkop, a sweet-wine tasting and an afternoon in the hot springs.",
+ "description": "An easy Montagu day: coffee in town, the short Lover's Walk along the Keisie River, a tasting, then the hot springs at Avalon Springs.",
+ "goodFor": [
+  "Couples",
+  "Slow travellers",
+  "Families"
+ ],
+ "heroImage": {
+  "src": "/assets/routes/hot-springs-and-lovers-walk/placeholder-hero.webp",
+  "alt": "Placeholder artwork of a river below the mountains",
+  "placeholder": true
+ },
+ "stops": [
+  {
+   "name": "Sample Business: Long Street Coffee",
+   "town": "Montagu",
+   "type": "Coffee shop",
+   "businessSlug": "sample-business-long-street-coffee",
+   "geo": null,
+   "note": "SAMPLE stop: shows how a business page appears in a route. Not a real business.",
+   "suggestedTime": "09:00",
+   "featured": false
+  },
+  {
+   "name": "Lover's Walk",
+   "town": "Montagu",
+   "type": "Walking trail",
+   "businessSlug": null,
+   "geo": null,
+   "geoTodo": "TODO: the walk starts at the upper end of Barry Street. Look up the trailhead on Google Maps.",
+   "note": "A short walk of about 500 m along the Keisie River below Kanonkop, part of the Badskloof Trail.",
+   "suggestedTime": "10:00",
+   "featured": false
+  },
+  {
+   "name": "Sample Business: Sweet Wine Tasting Room",
+   "town": "Montagu",
+   "type": "Tasting room",
+   "businessSlug": "sample-business-sweet-wine-tasting",
+   "geo": null,
+   "note": "SAMPLE featured stop: shows how a paid Featured stop looks. Not a real business.",
+   "suggestedTime": "12:00",
+   "featured": true
+  },
+  {
+   "name": "Avalon Springs",
+   "town": "Montagu",
+   "type": "Hot springs",
+   "businessSlug": null,
+   "geo": {
+    "lat": -33.765883,
+    "lng": 20.117475
+   },
+   "note": "Hot springs resort in the kloof outside town; the operator says the water rises at 43 °C.",
+   "suggestedTime": "14:00",
+   "featured": false
+  }
+ ],
+ "featuredStops": {
+  "max": 2,
+  "entries": [
+   {
+    "businessSlug": "sample-business-sweet-wine-tasting",
+    "until": "2027-06-30"
+   }
+  ]
+ },
+ "tips": [],
+ "crossTown": [],
+ "sources": [
+  "https://www.sa-venues.com/things-to-do/westerncape/loverswalk-montagu/",
+  "https://en.wikivoyage.org/wiki/Montagu"
+ ]
+}

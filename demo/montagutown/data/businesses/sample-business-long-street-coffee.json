@@ -1,0 +1,41 @@
+{
+  "slug": "sample-business-long-street-coffee",
+  "name": "Sample Business: Long Street Coffee",
+  "category": "Eat",
+  "tagline": "Coffee and fresh bakes in the old part of town.",
+  "about": "Sample text. A small coffee shop in an old house in the centre of town, with a stoep for watching the street go by. Replace this with the business's own words.",
+  "services": [
+    "Sample coffee bar",
+    "Sample breakfast",
+    "Sample takeaways"
+  ],
+  "photos": [
+    "/assets/businesses/sample-business-long-street-coffee/placeholder-1.webp",
+    "/assets/businesses/sample-business-long-street-coffee/placeholder-2.webp",
+    "/assets/businesses/sample-business-long-street-coffee/placeholder-3.webp"
+  ],
+  "hours": {
+    "Mon-Fri": "08:00-17:00",
+    "Sat": "09:00-13:00",
+    "Sun": "Closed"
+  },
+  "phone": "+27000000000",
+  "whatsapp": "+27000000000",
+  "email": "sample@example.com",
+  "address": "Sample address, Montagu",
+  "geo": {
+    "lat": -33.7923,
+    "lng": 20.1179
+  },
+  "booking": {
+    "methods": [
+      "whatsapp"
+    ],
+    "type": "table",
+    "externalUrl": null
+  },
+  "featured": {
+    "active": true,
+    "until": "2027-01-31"
+  }
+}

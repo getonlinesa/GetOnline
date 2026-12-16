@@ -92,18 +92,33 @@ Only business or route, event, date and method are recorded: no personal data.
   (also at `<worker>/t/export.csv`). The same worker handles email booking requests with Cloudflare Turnstile
   (`endpoints.booking`, `endpoints.turnstileSiteKey`).
 
-## Clone for another town (Montagu, McGregor, Bonnievale)
-1. Copy the whole `demo/visitrobertson/` folder, e.g. to `montagu/`.
-2. Edit `data/site.json`: `id` (`montagu`), `town`, `siteName`, `domain` (`https://montagutown.co.za`), `logo.letter`
-   (`M`) and logo colours, `themeColour`, `palette` (the site colours, written into `assets/styles.css`),
-   `heroImage` (home hero artwork), `sponsor`, `whatsapp`.
-3. Replace `data/businesses/` and `data/routes/` with that town's businesses, routes and photos. Write fresh text for
-   each town; don't copy Robertson's and swap the name (Google treats that as duplicate content).
-4. Run the build. The business pages, routes, catalogue, planner and sitemap follow the new config.
+## Clone for another town (McGregor, Bonnievale, ...)
+Montagu (`demo/montagutown/`) was cloned this way. Every page comes from `templates/` plus the town's data files,
+so a new town needs data, not HTML edits.
+1. **Copy the folder.** Copy `demo/montagutown/` to e.g. `demo/visitmcgregor/`. Delete the built output (the
+   `sample-business-*/`, `routes/` and `feeds/` folders, `assets/businesses/`, `assets/routes/`) and the old
+   `data/businesses/`, `data/routes/`, `data/photos/`, `data/route-photos/` contents.
+2. **Edit `data/site.json`.** `id` (`mcgregor`; this is also the My Day storage key), `town`, `siteName`, `domain`,
+   `centre` (town pin), `region`, `logo.letter`, `sponsor`, `whatsapp`, `whatsappDisplay`, `routes.order`.
+   - `text`: write original copy for the home hero, about, and the things-to-do sections. Don't copy another
+     town's text and swap the name (Google treats that as duplicate content).
+   - `palettes`: two or more options, each with `palette` (site colours), `art` (sky, sun, mountain, ridge, field,
+     rows, accent for the illustrations), `logo` (background, mountain, letterColour) and `themeColour`.
+     `paletteChoice` picks one. Try another without editing: `PALETTE=<name> node tools/build.mjs`.
+   - `nearby`: the neighbouring towns (`id`, `town`, `siteName`, `domain`, `folder`). Add the new town to each
+     neighbour's `nearby` too.
+3. **Add the content.** `data/events.json` (label samples "Sample event"), `data/places.json`,
+   `data/businesses/*.json` with photos in `data/photos/<slug>/`, and `data/routes/*.json` with photos in
+   `data/route-photos/<slug>/`. Replace `assets/img/hero.svg` with the town's own scene in the same flat style.
+4. **Build, in this order** (from the town folder):
+   `node tools/art.mjs` (recolours the artwork to the chosen palette), `cd tools && npm run images` (WebP photos),
+   `node tools/build.mjs`. Then rebuild the neighbours so their Nearby towns links pick up the new town.
+5. **Add the town** to the loop in `.github/workflows/visit-towns-rebuild.yml`.
 
-Note: the rest of the town site text (home, events, things to do, planner page wording) is still hand-made HTML in
-this preview; moving that into the town config is the next step.
-The My Day plan format and `#plan=` links are the same on every town site.
+Keep `tools/`, `templates/` and the shared files in `assets/` (`app.js`, `planner.js`, `routes.js`, `track.js`,
+CSS) identical across towns: change them in one folder and copy them to the others. Don't copy `assets/img/`
+(each town's artwork is recoloured) or `assets/styles.css` (its `:root` line holds the town palette).
+The My Day plan format and `#plan=` links are the same on every town site, so a plan opens on any of them.
 
 ## How to add a new route in 10 minutes
 1. **Copy a route.** Duplicate `data/routes/family-day-out.json` and name it after the new slug, e.g.

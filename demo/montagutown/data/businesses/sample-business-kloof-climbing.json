@@ -1,0 +1,86 @@
+{
+  "slug": "sample-business-kloof-climbing",
+  "name": "Sample Business: Kloof Climbing Guides",
+  "category": "Do",
+  "tagline": "Guided climbs on the red cliffs. Beginners welcome.",
+  "about": "Sample text. Qualified guides take small groups onto the folded sandstone cliffs around town, from a first climb on easy rock to full days on the big walls. All the gear is supplied. Replace this with the business's own words.",
+  "services": [
+    "Sample guided climbs",
+    "Sample gear hire included",
+    "Sample small groups",
+    "Sample beginner sessions"
+  ],
+  "experiences": [
+    {
+      "name": "Sample First Climb",
+      "note": "Two hours on easy rock, all gear included",
+      "price": "from R650 per person"
+    },
+    {
+      "name": "Sample Half-Day Climb",
+      "note": "For people who have climbed before",
+      "price": "from R950 per person"
+    },
+    {
+      "name": "Sample Family Session",
+      "note": "Ages 8 and up, with a parent",
+      "price": "from R1 800 per family"
+    }
+  ],
+  "photos": [
+    "/assets/businesses/sample-business-kloof-climbing/placeholder-1.webp",
+    "/assets/businesses/sample-business-kloof-climbing/placeholder-2.webp",
+    "/assets/businesses/sample-business-kloof-climbing/placeholder-3.webp",
+    "/assets/businesses/sample-business-kloof-climbing/placeholder-4.webp"
+  ],
+  "hours": {
+    "Daily": "08:00-18:00"
+  },
+  "phone": "+27000000000",
+  "whatsapp": "+27000000000",
+  "email": "sample@example.com",
+  "address": "Sample river launch, Montagu",
+  "geo": {
+    "lat": -33.7891,
+    "lng": 20.1136
+  },
+  "booking": {
+    "methods": [
+      "whatsapp",
+      "external"
+    ],
+    "type": "tickets",
+    "externalUrl": "https://example.com/book",
+    "referralParam": "ref",
+    "referralCode": "visitmontagu"
+  },
+  "featured": {
+    "active": true,
+    "until": "2027-03-31"
+  },
+  "theme": {
+    "style": "bold",
+    "palette": {
+      "primary": "#0d4f5c",
+      "accent": "#f08a24",
+      "background": "#f6f3ec",
+      "text": "#14212b"
+    },
+    "fonts": {
+      "heading": "Anton",
+      "body": "Barlow"
+    },
+    "hero": "collage",
+    "logo": null
+  },
+  "quote": "Your first climb, on some of the best rock in the Western Cape.",
+  "highlights": [
+    "Sample: all gear supplied",
+    "Sample: qualified guides",
+    "Sample: no experience needed"
+  ],
+  "social": {
+    "facebook": null,
+    "instagram": "https://instagram.com/"
+  }
+}

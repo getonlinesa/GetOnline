@@ -1,0 +1,41 @@
+{
+  "slug": "sample-business-bath-street-bistro",
+  "name": "Sample Business: Bath Street Bistro",
+  "category": "Eat",
+  "tagline": "Long lunches and slow suppers in town.",
+  "about": "Sample text. A bistro in a restored town house, with a seasonal menu built around valley produce. Replace this with the business's own words.",
+  "services": [
+    "Sample breakfast menu",
+    "Sample seasonal lunch",
+    "Sample wine pairing"
+  ],
+  "photos": [
+    "/assets/businesses/sample-business-bath-street-bistro/placeholder-1.webp",
+    "/assets/businesses/sample-business-bath-street-bistro/placeholder-2.webp",
+    "/assets/businesses/sample-business-bath-street-bistro/placeholder-3.webp"
+  ],
+  "hours": {
+    "Mon": "Closed",
+    "Tue-Sat": "08:30-21:00",
+    "Sun": "09:00-15:00"
+  },
+  "phone": "+27000000000",
+  "whatsapp": "+27000000000",
+  "email": "sample@example.com",
+  "address": "Sample address, Montagu",
+  "geo": {
+    "lat": -33.7879,
+    "lng": 20.1217
+  },
+  "booking": {
+    "methods": [
+      "whatsapp"
+    ],
+    "type": "table",
+    "externalUrl": null
+  },
+  "featured": {
+    "active": false,
+    "until": null
+  }
+}

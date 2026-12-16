@@ -10,6 +10,8 @@ import { existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { townLook } from './look.mjs';
+import { validateEvents, catalogEntries, renderPages } from './pages.mjs';
 import { validateRoute, prepareRoute, placeEntries, routesForBrowser, routeCard, routePage, routesIndex } from './routes.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -346,7 +348,7 @@ function businessPage(b, ctx) {
     u.searchParams.set(booking.referralParam || 'ref', booking.referralCode);
     return u.href;
   })() : '';
-  const website = b.website ? `${b.website}${b.website.includes('?') ? '&' : '?'}utm_source=visitrobertson&utm_medium=listing` : '';
+  const website = b.website ? `${b.website}${b.website.includes('?') ? '&' : '?'}utm_source=${site.siteName.toLowerCase().replace(/[^a-z0-9]/g, '')}&utm_medium=listing` : '';
   const featured = b._featured;
 
   // --- JSON-LD (only the fields we have)
@@ -550,10 +552,12 @@ ${shareDialog}
 // ---------------------------------------------------------------- main
 async function main() {
   const site = JSON.parse(await read('data/site.json'));
+  const look = townLook(site);
+  Object.assign(site, { palette: look.palette, logo: look.logo, themeColour: look.themeColour });
   const files = (await readdir(join(ROOT, 'data/businesses'))).filter((f) => f.endsWith('.json')).sort();
-  const dataJs = await read('assets/data.js');
-  const catalog = JSON.parse(/window\.CATALOG=(\{.*?\});\n/s.exec(dataJs)[1]);
-  const siteJs = JSON.parse(/window\.SITE=(\{.*?\});\n/s.exec(dataJs)[1]);
+  const readJson = async (p, fallback) => (existsSync(join(ROOT, p)) ? JSON.parse(await read(p)) : fallback);
+  const eventData = await readJson('data/events.json', []);
+  const placeData = await readJson('data/places.json', []);
 
   // Folders that are not ours: business slugs must not clash with them.
   const existingDirs = new Set();
@@ -588,6 +592,7 @@ async function main() {
     validateRoute(r, f, { site, businesses: new Set(slugs), fail, warn });
     rawRoutes.push(r);
   }
+  validateEvents(eventData, placeData, site, { fail, warn });
   if (errors.length) return report(1);
 
   for (const b of businesses) {
@@ -608,7 +613,8 @@ async function main() {
   }
   const byName = (a, b) => plainName(a.name).localeCompare(plainName(b.name));
   const sorted = [...businesses.filter((b) => b._featured).sort(byName), ...businesses.filter((b) => !b._featured).sort(byName)];
-  const events = Object.entries(catalog).filter(([, c]) => c.type === 'Event' && (c.endDate || c.date) >= today).map(([id, c]) => ({ id, ...c })).sort((a, b) => a.date.localeCompare(b.date));
+  const eventCatalog = catalogEntries(eventData, placeData, site);
+  const events = Object.entries(eventCatalog).filter(([, c]) => c.type === 'Event' && (c.endDate || c.date) >= today).map(([id, c]) => ({ id, ...c })).sort((a, b) => a.date.localeCompare(b.date));
 
   const businessBySlug = new Map(businesses.map((b) => [b.slug, b]));
   const order = site.routes?.order || [];
@@ -631,16 +637,26 @@ async function main() {
     };
   }
   const businessIds = new Set(businesses.map((b) => b.slug));
-  for (const [id, c] of Object.entries(catalog)) {
-    if (businessIds.has(id)) continue;
-    if (CATEGORIES.includes(c.type)) { warn('assets/data.js', `listing "${id}" has no data file any more, so it was taken out of the catalogue.`); continue; }
-    if (c.place) continue; // route places are rebuilt below
-    nextCatalog[id] = c;
-  }
+  // Events (data/events.json) and things-to-do places (data/places.json).
+  for (const [id, c] of Object.entries(eventCatalog)) if (!nextCatalog[id]) nextCatalog[id] = c;
   // Route stops without a business page ("place-<name>"): towns, viewpoints, wine estates not listed yet.
   Object.assign(nextCatalog, placeEntries(routes, site));
-  const nextSite = { ...siteJs, id: site.id, town: site.town, siteName: site.siteName, sponsor: site.sponsor.name, whatsapp: site.whatsapp, domain: site.domain, endpoints: site.endpoints };
-  const newDataJs = `window.SITE=${JSON.stringify(nextSite)};\nwindow.CATALOG=${JSON.stringify(nextCatalog)};\nwindow.ROUTES=${JSON.stringify(routesForBrowser(routes))};\n`;
+  const nextSite = { id: site.id, town: site.town, siteName: site.siteName, sponsor: site.sponsor.name, whatsapp: site.whatsapp, formEndpoint: site.formEndpoint || '', centre: site.centre || null, domain: site.domain, endpoints: site.endpoints };
+  // Nearby town sites (site.json "nearby"): their stops, so a plan shared from there opens here with working links.
+  const nearby = { towns: [], stops: {} };
+  for (const t of site.nearby || []) {
+    const base = site.previewNoindex && t.folder ? `${t.folder.replace(/\/?$/, '/')}` : `${t.domain.replace(/\/?$/, '/')}`;
+    nearby.towns.push({ id: t.id, town: t.town, siteName: t.siteName, base });
+    const file = t.folder && join(ROOT, t.folder, 'assets/data.js');
+    if (!file || !existsSync(file)) { warn('data/site.json', `nearby town ${t.town}: no catalogue found at ${t.folder}/assets/data.js; its stops won't open here until it is built.`); continue; }
+    const theirs = JSON.parse(/window\.CATALOG=(\{.*?\});\n/s.exec(await readFile(file, 'utf8'))[1]);
+    for (const [id, c] of Object.entries(theirs)) {
+      if (nextCatalog[id] || nearby.stops[id]) continue;
+      const keep = ['name', 'type', 'address', 'phone', 'lat', 'lng', 'mapQuery', 'url', 'date', 'endDate', 'time', 'when', 'booking', 'whatsapp'];
+      nearby.stops[id] = { ...Object.fromEntries(keep.filter((k) => c[k] != null).map((k) => [k, c[k]])), base, town: t.town };
+    }
+  }
+  const newDataJs = `window.SITE=${JSON.stringify(nextSite)};\nwindow.CATALOG=${JSON.stringify(nextCatalog)};\nwindow.ROUTES=${JSON.stringify(routesForBrowser(routes))};\nwindow.NEARBY=${JSON.stringify(nearby)};\n`;
   await writeFile(join(ROOT, 'assets/data.js'), newDataJs);
 
   // --- logo / favicon from the town config
@@ -654,18 +670,20 @@ async function main() {
     const next = css.replace(/^:root\{[^}]*\}/, `:root{${vars}}`);
     if (next !== css) await writeFile(join(ROOT, 'assets/styles.css'), next);
   }
-  if (site.heroImage) {
-    const home = await read('index.html');
-    const next = home.replace(/(<section class="hero" style="background-image:url\(')[^']*('\))/, `$1${site.heroImage.replace(/^\//, '')}$2`);
-    if (next !== home) await writeFile(join(ROOT, 'index.html'), next);
-  }
 
   // --- versions for cache busting
   const v = async (p) => hash(await read(p));
   const versions = { data: hash(newDataJs), app: await v('assets/app.js'), track: await v('assets/track.js'), site: await v('assets/styles.css'), base: await v('assets/biz/base.css'), bizjs: await v('assets/biz/business.js'), routescss: await v('assets/routes.css'), routesjs: await v('assets/routes.js'), planner: await v('assets/planner.js') };
   for (const s of Object.keys(STYLES)) versions[s] = await v(`assets/biz/style-${s}.css`);
 
-  // --- pages
+  // --- town pages from templates/ (home, directory, events, things to do, My Day, advertise, sponsor)
+  const townPages = await renderPages(ROOT, { site, esc, frameHead, frameFoot, events: eventData, places: placeData, today, versions, warn });
+  for (const [file, html] of townPages) {
+    await mkdir(join(ROOT, file, '..'), { recursive: true });
+    await writeFile(join(ROOT, file), html);
+  }
+
+  // --- business pages
   for (const b of businesses) {
     await mkdir(join(ROOT, b.slug), { recursive: true });
     await writeFile(join(ROOT, b.slug, 'index.html'), businessPage(b, { site, root: '../', versions, all: sorted, events, routesOf }));
@@ -721,7 +739,7 @@ async function main() {
 
   // --- generated pages whose data file has gone
   for (const e of await readdir(ROOT, { withFileTypes: true })) {
-    if (!e.isDirectory() || businessIds.has(e.name) || e.name === 'routes') continue;
+    if (!e.isDirectory() || businessIds.has(e.name) || e.name === 'routes' || townPages.some(([f]) => f.startsWith(`${e.name}/`))) continue;
     const idx = join(ROOT, e.name, 'index.html');
     if (existsSync(idx) && (await readFile(idx, 'utf8')).includes(`content="${GENERATOR}"`)) warn(e.name, 'this page was built from a data file that no longer exists. Delete the folder if the business has gone.');
   }

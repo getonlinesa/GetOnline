@@ -1,0 +1,50 @@
+[
+ {
+  "id": "sample-place-kloof-viewpoint",
+  "name": "Sample Place: Kloof Viewpoint",
+  "type": "Attraction",
+  "address": "Sample address, Montagu",
+  "geo": {
+   "lat": -33.7842,
+   "lng": 20.1101
+  },
+  "image": "/assets/img/outdoors-1.svg",
+  "blurb": "SAMPLE text. A short climb to a view over the town and the cliffs."
+ },
+ {
+  "id": "sample-place-river-path",
+  "name": "Sample Place: River Path",
+  "type": "Attraction",
+  "address": "Sample address, Montagu",
+  "geo": {
+   "lat": -33.7901,
+   "lng": 20.1214
+  },
+  "image": "/assets/img/river-2.svg",
+  "blurb": "SAMPLE text. A flat, shady walk next to the river."
+ },
+ {
+  "id": "sample-place-old-town-house",
+  "name": "Sample Place: Old Town House",
+  "type": "Attraction",
+  "address": "Sample address, Montagu",
+  "geo": {
+   "lat": -33.7869,
+   "lng": 20.1189
+  },
+  "image": "/assets/img/history-3.svg",
+  "blurb": "SAMPLE text. A restored house with a small display of town history."
+ },
+ {
+  "id": "sample-place-orchard-walk",
+  "name": "Sample Place: Orchard Walk",
+  "type": "Attraction",
+  "address": "Sample address, Montagu",
+  "geo": {
+   "lat": -33.7935,
+   "lng": 20.1102
+  },
+  "image": "/assets/img/farm-3.svg",
+  "blurb": "SAMPLE text. A farm-road loop through the fruit orchards, prettiest in spring."
+ }
+]

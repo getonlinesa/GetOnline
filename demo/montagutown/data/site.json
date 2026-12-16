@@ -1,0 +1,214 @@
+{
+  "id": "montagu",
+  "town": "Montagu",
+  "siteName": "Visit Montagu",
+  "domain": "https://montagutown.co.za",
+  "region": "Western Cape",
+  "previewNoindex": true,
+  "sampleMode": true,
+  "centre": {
+    "lat": -33.787,
+    "lng": 20.1178
+  },
+  "paletteChoice": "kloof",
+  "palettes": {
+    "kloof": {
+      "label": "Kloof: deep teal, rust and ochre, like the cliffs at Cogmanskloof",
+      "palette": {
+        "primary": "#234a52",
+        "primaryDark": "#16343a",
+        "accent": "#9a4426",
+        "accentDark": "#6f2f19",
+        "highlight": "#e2a548",
+        "background": "#f8f5ef",
+        "surface": "#ffffff",
+        "ink": "#22211f",
+        "muted": "#5f5a52",
+        "sky": "#f2d7bd",
+        "mountain": "#a4664a",
+        "leaf": "#7d8f5a"
+      },
+      "art": {
+        "sky": "#f2d7bd",
+        "sun": "#e2a548",
+        "mountain": "#a4664a",
+        "ridge": "#3b2a24",
+        "field": "#7d8f5a",
+        "rows": "#234a52",
+        "accent": "#9a4426"
+      },
+      "logo": {
+        "background": "#234a52",
+        "mountain": "#ffffff",
+        "letterColour": "#e2a548"
+      },
+      "themeColour": "#234a52"
+    },
+    "fynbos": {
+      "label": "Fynbos: plum, sage and apricot, like the slopes in flower",
+      "palette": {
+        "primary": "#4a2f4f",
+        "primaryDark": "#321f36",
+        "accent": "#566f38",
+        "accentDark": "#3e5227",
+        "highlight": "#d99a55",
+        "background": "#faf6f1",
+        "surface": "#ffffff",
+        "ink": "#251f26",
+        "muted": "#615862",
+        "sky": "#ecd9c6",
+        "mountain": "#8c7a95",
+        "leaf": "#8a9a64"
+      },
+      "art": {
+        "sky": "#ecd9c6",
+        "sun": "#d99a55",
+        "mountain": "#8c7a95",
+        "ridge": "#2f2433",
+        "field": "#8a9a64",
+        "rows": "#4a2f4f",
+        "accent": "#8e3b5e"
+      },
+      "logo": {
+        "background": "#4a2f4f",
+        "mountain": "#ffffff",
+        "letterColour": "#d99a55"
+      },
+      "themeColour": "#4a2f4f"
+    }
+  },
+  "logo": {
+    "letter": "M",
+    "background": "#234a52",
+    "mountain": "#ffffff",
+    "letterColour": "#e2a548"
+  },
+  "themeColour": "#234a52",
+  "heroImage": "/assets/img/hero.svg",
+  "sponsor": {
+    "name": "[Sponsor]",
+    "logo": "/assets/img/sponsor.svg",
+    "page": "/sponsor/"
+  },
+  "whatsapp": "27727535744",
+  "whatsappDisplay": "072 753 5744",
+  "nav": [
+    {
+      "label": "Directory",
+      "href": "/directory/"
+    },
+    {
+      "label": "Events",
+      "href": "/events/"
+    },
+    {
+      "label": "Things to do",
+      "href": "/things-to-do/"
+    },
+    {
+      "label": "Routes",
+      "href": "/routes/"
+    },
+    {
+      "label": "My Day",
+      "href": "/my-day/"
+    },
+    {
+      "label": "Advertise",
+      "href": "/advertise/"
+    }
+  ],
+  "reservedSlugs": [
+    "directory",
+    "events",
+    "my-day",
+    "advertise",
+    "sponsor",
+    "things-to-do",
+    "assets",
+    "data",
+    "feeds",
+    "tools",
+    "stats",
+    "fonts",
+    "img",
+    "sitemap.xml",
+    "robots.txt",
+    "404",
+    "routes"
+  ],
+  "endpoints": {
+    "track": "",
+    "booking": "",
+    "turnstileSiteKey": ""
+  },
+  "upsell": {
+    "text": "Want a website and domain of your own? Get Online SA builds them in about 48 hours.",
+    "url": "https://getonlinesa.co.za"
+  },
+  "routes": {
+    "maxFeaturedStops": 2,
+    "stripCount": 5,
+    "order": [
+      "hot-springs-and-lovers-walk",
+      "montagu-old-town",
+      "route-62-to-robertson",
+      "tractor-trip-day"
+    ]
+  },
+  "nearby": [
+    {
+      "id": "robertson",
+      "town": "Robertson",
+      "siteName": "Visit Robertson",
+      "domain": "https://visitrobertson.co.za",
+      "folder": "../visitrobertson"
+    }
+  ],
+  "text": {
+    "homeTitle": "Visit Montagu: hot springs and kloof country on Route 62",
+    "homeDescription": "Visit Montagu on Route 62: places to eat, stay, shop and explore below the Langeberg cliffs, local events and a free day planner.",
+    "heroTitle": "Visit Montagu: hot springs and kloof country",
+    "heroIntro": "Through the Cogmanskloof tunnel to old streets, warm springs and red rock. Find where to eat, stay and play, then plan your day in a few taps.",
+    "about": [
+      "SAMPLE text. Montagu sits at the eastern end of Cogmanskloof, where Route 62 squeezes through the Langeberg and opens into a valley of orchards, vineyards and folded rock.",
+      "Walk the old streets, soak in the hot springs or head into the kloofs for a climb or a hike. This paragraph is placeholder copy to be replaced with the town's own story."
+    ],
+    "thingsDescription": "Hot springs, hiking and climbing, history and places to visit in and around Montagu.",
+    "thingsIntro": [
+      "SAMPLE text. Montagu is a Route 62 town on the far side of Cogmanskloof, known for its hot springs, its climbing cliffs and a centre full of old houses.",
+      "Plan a slow day in town or a busy one in the mountains. This paragraph is placeholder copy to be replaced with the town's own story."
+    ],
+    "thingsSections": [
+      {
+        "id": "springs",
+        "title": "Hot springs",
+        "image": "/assets/img/river-0.svg",
+        "paragraphs": [
+          "SAMPLE text. Warm water rises in the kloof just outside town. Spend a morning in the pools, or walk there along the river.",
+          "Check opening times and day-visitor rules before you go."
+        ],
+        "link": {
+          "label": "See things to do",
+          "href": "directory/?cat=Do"
+        }
+      },
+      {
+        "id": "outdoors",
+        "title": "Hiking and climbing",
+        "image": "/assets/img/outdoors-3.svg",
+        "paragraphs": [
+          "SAMPLE text. Trails climb into the Langeberg from the edge of town, and the folded sandstone cliffs draw climbers all year. Go with a guide if you are new to it."
+        ]
+      },
+      {
+        "id": "history",
+        "title": "History",
+        "image": "/assets/img/history-4.svg",
+        "paragraphs": [
+          "SAMPLE text. A short story of the town's older streets and buildings, and the people who shaped them. To be written with a local historian or the museum."
+        ]
+      }
+    ]
+  }
+}

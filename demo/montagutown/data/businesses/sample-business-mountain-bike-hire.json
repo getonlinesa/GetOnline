@@ -1,0 +1,43 @@
+{
+  "slug": "sample-business-mountain-bike-hire",
+  "name": "Sample Business: Mountain Bike Hire",
+  "category": "Do",
+  "tagline": "Bikes, maps and trail tips for every level.",
+  "about": "Sample text. Hire a bike for an hour or a day and ride the farm roads and kloof trails around town. Helmets and maps included. Replace this with the business's own words.",
+  "services": [
+    "Sample bike hire",
+    "Sample guided ride"
+  ],
+  "photos": [
+    "/assets/businesses/sample-business-mountain-bike-hire/placeholder-1.webp",
+    "/assets/businesses/sample-business-mountain-bike-hire/placeholder-2.webp",
+    "/assets/businesses/sample-business-mountain-bike-hire/placeholder-3.webp"
+  ],
+  "hours": {
+    "Mon-Fri": "08:00-17:00",
+    "Sat": "09:00-13:00",
+    "Sun": "Closed"
+  },
+  "phone": "+27000000000",
+  "whatsapp": "+27000000000",
+  "email": "sample@example.com",
+  "address": "Sample address, Montagu",
+  "geo": {
+    "lat": -33.7915,
+    "lng": 20.1145
+  },
+  "booking": {
+    "methods": [
+      "whatsapp"
+    ],
+    "type": "tickets",
+    "externalUrl": null
+  },
+  "featured": {
+    "active": false,
+    "until": null
+  },
+  "theme": {
+    "style": "playful"
+  }
+}

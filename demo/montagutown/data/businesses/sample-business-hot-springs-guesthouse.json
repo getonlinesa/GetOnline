@@ -1,0 +1,95 @@
+{
+  "slug": "sample-business-hot-springs-guesthouse",
+  "name": "Sample Business: Hot Springs Guesthouse",
+  "category": "Stay",
+  "tagline": "Quiet rooms on the road to the springs.",
+  "about": "Sample text. Five rooms in an old town house with a shady courtyard, a short drive from the hot springs and a walk from the historic centre. The hosts will point you to the best trails and the quietest pools. Replace this with the business's own words.",
+  "services": [
+    "Sample breakfast in the courtyard",
+    "Sample secure parking",
+    "Sample trail and climbing tips",
+    "Sample late check-in on request"
+  ],
+  "rooms": [
+    {
+      "name": "Sample Courtyard Room",
+      "note": "Queen bed, opens onto the courtyard",
+      "price": "from R1 050 per night"
+    },
+    {
+      "name": "Sample Mountain Room",
+      "note": "King bed, view of the cliffs",
+      "price": "from R1 400 per night"
+    },
+    {
+      "name": "Sample Garden Suite",
+      "note": "Sleeps four, kitchenette",
+      "price": "from R1 750 per night"
+    }
+  ],
+  "amenities": [
+    "Wi-Fi",
+    "Air conditioning",
+    "Pool",
+    "Braai area",
+    "Garden",
+    "Secure parking"
+  ],
+  "checkIn": "14:00",
+  "checkOut": "10:00",
+  "photos": [
+    "/assets/businesses/sample-business-hot-springs-guesthouse/placeholder-1.webp",
+    "/assets/businesses/sample-business-hot-springs-guesthouse/placeholder-2.webp",
+    "/assets/businesses/sample-business-hot-springs-guesthouse/placeholder-3.webp",
+    "/assets/businesses/sample-business-hot-springs-guesthouse/placeholder-4.webp"
+  ],
+  "hours": {
+    "Daily": "07:00-20:00"
+  },
+  "phone": "+27000000000",
+  "whatsapp": "+27000000000",
+  "email": "sample@example.com",
+  "address": "Sample street, Montagu",
+  "geo": {
+    "lat": -33.7852,
+    "lng": 20.1127
+  },
+  "website": "https://example.co.za",
+  "booking": {
+    "methods": [
+      "whatsapp",
+      "email"
+    ],
+    "type": "room",
+    "externalUrl": null
+  },
+  "featured": {
+    "active": false,
+    "until": null
+  },
+  "theme": {
+    "style": "elegant",
+    "palette": {
+      "primary": "#2e4a52",
+      "accent": "#a0713f",
+      "background": "#f8f5ef",
+      "text": "#262626"
+    },
+    "fonts": {
+      "heading": "Cormorant Garamond",
+      "body": "Inter"
+    },
+    "hero": "split",
+    "logo": null
+  },
+  "quote": "Soak in the springs, sleep in the quiet.",
+  "highlights": [
+    "Sample: five rooms",
+    "Sample: walk to the old town",
+    "Sample: breakfast included"
+  ],
+  "social": {
+    "facebook": "https://facebook.com/",
+    "instagram": null
+  }
+}

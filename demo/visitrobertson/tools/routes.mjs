@@ -51,7 +51,7 @@ export function validateRoute(r, file, { site, businesses, fail, warn }) {
     if (!s.type) warn(at, 'add a "type", e.g. "Wine estate" or "Viewpoint".');
     if (s.suggestedTime && !/^([01]\d|2[0-3]):[0-5]\d$/.test(s.suggestedTime)) fail(at, `suggestedTime must be like 09:30, not "${s.suggestedTime}".`);
     if (s.geo) { if (typeof s.geo.lat !== 'number' || typeof s.geo.lng !== 'number') fail(at, '"geo" needs numeric lat and lng.'); }
-    else if (!s.geoTodo) fail(at, 'no "geo". Add verified coordinates, or a "geoTodo" note saying what still needs checking. Don\'t guess.');
+    else if (!s.geoTodo && !s.businessSlug) fail(at, 'no "geo". Add verified coordinates (or a businessSlug whose page has them), or a "geoTodo" note saying what still needs checking. Don\'t guess.');
     if (s.businessSlug && !businesses.has(s.businessSlug)) fail(at, `businessSlug "${s.businessSlug}" has no file in data/businesses/.`);
     const id = stopId(s);
     if (seen.has(id)) fail(at, 'this stop is in the route twice.');
@@ -244,6 +244,12 @@ ${s.note ? `<p>${esc(s.note)}</p>` : ''}
   const tips = (r.tips || []).map((t) => `<aside class="rt-tip"><h2>${esc(t.title)}</h2><p>${esc(t.text)}</p>${(t.links || []).length ? `<ul>${t.links.map((l) => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a></li>`).join('')}</ul>` : ''}</aside>`).join('');
   const cross = (r.crossTown || []).map((x) => {
     const host = x.site.replace(/^https:\/\//, '').replace(/\/$/, '');
+    const near = (site.nearby || []).find((n) => n.town === x.town || (n.domain || '').replace(/\/$/, '') === x.site.replace(/\/$/, ''));
+    if (near && site.previewNoindex && near.folder) {
+      return `<aside class="rt-cross"><h2>This route goes into ${esc(x.town)}</h2>
+<p>${esc(near.siteName || x.town)} is built the same way as this site. Open the same plan there and keep adding stops.</p>
+<p><a class="btn btn-line" href="${root}${esc(near.folder.replace(/\/?$/, '/'))}my-day/${planHash(r)}" data-cross-town>Open this plan on ${esc(near.siteName || x.town)} (preview)</a></p></aside>`;
+    }
     return `<aside class="rt-cross"><h2>This route goes into ${esc(x.town)}</h2>
 <p>${esc(x.town)} is getting its own site at ${esc(host)}, built the same way as this one. It is not live yet. Once it is, this link opens the same plan there.</p>
 <p><a class="btn btn-line" href="${esc(x.site.replace(/\/$/, ''))}/my-day/${planHash(r)}" rel="noopener" data-cross-town>Open this plan on ${esc(host)} (coming soon)</a></p></aside>`;

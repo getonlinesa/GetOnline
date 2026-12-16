@@ -1,0 +1,87 @@
+{
+ "slug": "route-62-to-robertson",
+ "title": "Scenic Route 62: Montagu to Robertson",
+ "seoTitle": "Scenic Route 62 from Montagu to Robertson | Visit Montagu",
+ "intro": "Leave Montagu through Cogmanskloof, under Thomas Bain's 1877 tunnel and past the Fort Sidney ruins, then follow Route 62 west through Ashton to Robertson.",
+ "description": "A Route 62 drive west from Montagu through Cogmanskloof and its tunnel, past the Fort Sidney ruins, through Ashton to the Robertson Museum.",
+ "goodFor": [
+  "Road trippers",
+  "History",
+  "Photographers"
+ ],
+ "heroImage": {
+  "src": "/assets/routes/route-62-to-robertson/placeholder-hero.webp",
+  "alt": "Placeholder artwork of a road through the mountains",
+  "placeholder": true
+ },
+ "stops": [
+  {
+   "name": "Montagu",
+   "town": "Montagu",
+   "type": "Town",
+   "businessSlug": null,
+   "geo": {
+    "lat": -33.786994,
+    "lng": 20.117828
+   },
+   "note": "Historic Route 62 town at the eastern end of Cogmanskloof.",
+   "suggestedTime": "09:00",
+   "featured": false
+  },
+  {
+   "name": "Cogmanskloof Pass, tunnel and Fort Sidney ruins",
+   "town": "Between Montagu and Ashton",
+   "type": "Mountain pass",
+   "businessSlug": null,
+   "geo": {
+    "lat": -33.803032,
+    "lng": 20.09458
+   },
+   "note": "Thomas Bain's 1877 pass through the Langeberg, with a short road tunnel and the 1901 Fort Sidney ruins on the rock above. Park at the picnic spot to walk up.",
+   "suggestedTime": "09:30",
+   "featured": false
+  },
+  {
+   "name": "Ashton",
+   "town": "Ashton",
+   "type": "Town",
+   "businessSlug": null,
+   "geo": {
+    "lat": -33.833944,
+    "lng": 20.055337
+   },
+   "note": "Small valley town where Route 62 meets the R60.",
+   "suggestedTime": "10:30",
+   "featured": false
+  },
+  {
+   "name": "Robertson Museum",
+   "town": "Robertson",
+   "type": "Museum",
+   "businessSlug": null,
+   "geo": {
+    "lat": -33.800198,
+    "lng": 19.885723
+   },
+   "geoNote": "From the museum's map listing (50 Paul Kruger St). Check on Google Maps before going live.",
+   "note": "Local history museum on Paul Kruger Street in Robertson.",
+   "suggestedTime": "11:30",
+   "featured": false
+  }
+ ],
+ "featuredStops": {
+  "max": 2,
+  "entries": []
+ },
+ "tips": [],
+ "crossTown": [
+  {
+   "town": "Robertson",
+   "site": "https://visitrobertson.co.za"
+  }
+ ],
+ "sources": [
+  "https://capewinelands.net/en/routes/cogmanskloof/",
+  "https://montagu.org.za/information/cogmanskloof/"
+ ]
+}
