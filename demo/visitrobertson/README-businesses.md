@@ -140,6 +140,12 @@ The My Day plan format and `#plan=` links are the same on every town site, so a 
      My Day and Google Maps (by name) but is left off the schematic map.
    - `businessSlug`: if the stop has a business page, put its slug here. The stop then links to that page and the
      page shows "Part of the [route]". Stops without a page get the id `place-<name>` automatically.
+   - `photo` (optional): a real photo of the place, shown beside the stop. Put the original in
+     `data/route-photos/<route-slug>/` (e.g. `stop-cogmanskloof.jpg`), run `npm run images` in `tools/`, then add
+     `"photo": { "src": "/assets/routes/<route-slug>/stop-cogmanskloof.webp", "alt": "What the photo shows",
+     "credit": "Photographer name (licence)" }`. Only use photos you took, were given permission for, or that carry
+     a licence allowing reuse (e.g. CC BY on Wikimedia Commons, credited as the licence asks). Business stops use
+     the business page's first photo automatically. Stops with no photo show an empty "Photo coming soon" slot.
 4. **Featured stops (paid).** Set `"featured": true` on the stop and add it to `featuredStops.entries` with an end
    date: `{ "businessSlug": "sample-business-vineyard-bistro", "until": "2027-03-31" }`. At most 2 per route
    (`routes.maxFeaturedStops` in `data/site.json`). After the `until` date the stop disappears from the route, the

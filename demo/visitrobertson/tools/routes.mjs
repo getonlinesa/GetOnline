@@ -6,7 +6,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 
 const ROUTE_KEYS = new Set(['slug', 'title', 'seoTitle', 'intro', 'description', 'goodFor', 'heroImage', 'stops', 'featuredStops', 'tips', 'crossTown', 'sources', '$comment']);
-const STOP_KEYS = new Set(['name', 'town', 'type', 'businessSlug', 'geo', 'geoTodo', 'geoNote', 'note', 'suggestedTime', 'featured', 'days', '$comment']);
+const STOP_KEYS = new Set(['name', 'town', 'type', 'businessSlug', 'geo', 'geoTodo', 'geoNote', 'note', 'suggestedTime', 'featured', 'days', 'photo', '$comment']);
 
 export const slugify = (s) => String(s).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
 // Stops without a business page get a catalogue id of their own, the same in every route.
@@ -52,6 +52,12 @@ export function validateRoute(r, file, { site, businesses, fail, warn }) {
     if (s.suggestedTime && !/^([01]\d|2[0-3]):[0-5]\d$/.test(s.suggestedTime)) fail(at, `suggestedTime must be like 09:30, not "${s.suggestedTime}".`);
     if (s.geo) { if (typeof s.geo.lat !== 'number' || typeof s.geo.lng !== 'number') fail(at, '"geo" needs numeric lat and lng.'); }
     else if (!s.geoTodo && !s.businessSlug) fail(at, 'no "geo". Add verified coordinates (or a businessSlug whose page has them), or a "geoTodo" note saying what still needs checking. Don\'t guess.');
+    if (s.photo) {
+      if (!s.photo.src) fail(at, '"photo" needs "src", e.g. "/assets/routes/<route>/stop-montagu.webp".');
+      else if (!existsSync(join(site._root, s.photo.src.replace(/^\//, '')))) fail(at, `photo not found: ${s.photo.src}. Put the original in data/route-photos/${r.slug}/ and run npm run images in tools/.`);
+      if (!s.photo.alt) fail(at, '"photo" needs "alt" text describing the picture.');
+      if (!s.photo.credit) fail(at, '"photo" needs "credit" (who took it, and the licence if it is not yours). Only use photos you have the right to use.');
+    }
     if (s.businessSlug && !businesses.has(s.businessSlug)) fail(at, `businessSlug "${s.businessSlug}" has no file in data/businesses/.`);
     const id = stopId(s);
     if (seen.has(id)) fail(at, 'this stop is in the route twice.');
@@ -73,6 +79,21 @@ export function validateRoute(r, file, { site, businesses, fail, warn }) {
 }
 
 // Resolves featured expiry, ids, distance and time span. Expired featured stops are dropped.
+// The picture beside a stop: its own "photo", else the business page's first real photo, else an empty slot.
+function stopPhoto(s, b, site) {
+  if (s.photo?.src) {
+    const src = s.photo.src.replace(/^\//, '');
+    const small = src.replace(/\.webp$/, '-800.webp');
+    return { src: existsSync(join(site._root, small)) ? small : src, alt: s.photo.alt || '', credit: s.photo.credit || '' };
+  }
+  const first = b?._photos?.[0];
+  if (first && !/\.svg$/.test(first.src)) {
+    const src = first.src.replace(/^\//, '');
+    const small = src.replace(/\.webp$/, '-800.webp');
+    return { src: existsSync(join(site._root, small)) ? small : src, alt: '', credit: '', placeholder: first.placeholder };
+  }
+  return null;
+}
 export function prepareRoute(r, { site, businessBySlug }) {
   const entries = r.featuredStops?.entries || [];
   const stops = [];
@@ -81,7 +102,7 @@ export function prepareRoute(r, { site, businessBySlug }) {
     const until = e?.until || '';
     if (s.featured && until && until < site._today) continue;
     const b = s.businessSlug ? businessBySlug.get(s.businessSlug) : null;
-    stops.push({ ...s, id: stopId(s), until: s.featured ? until : '', business: b, geo: s.geo || (b?.geo ?? null) });
+    stops.push({ ...s, id: stopId(s), until: s.featured ? until : '', business: b, geo: s.geo || (b?.geo ?? null), _photo: stopPhoto(s, b, site) });
   }
   const geo = stops.every((s) => s.geo);
   let distance = 0;
@@ -238,7 +259,9 @@ ${s.featured || sample ? `<p class="rt-labels">${s.featured ? `<span class="rt-f
 ${s.note ? `<p>${esc(s.note)}</p>` : ''}
 <p class="rt-check">${s.days ? `<strong>${esc(s.days)}.</strong> ` : ''}Check times with the venue.</p>
 <div class="actions"><button type="button" class="btn btn-add" data-add="${esc(s.id)}" aria-pressed="false">Add to my day</button>${s.businessSlug ? `<a class="btn btn-line" href="${root}${s.businessSlug}/" data-route-stop="${s.businessSlug}">View page</a>` : ''}</div>
-</div></li>`;
+</div>
+${s._photo ? `<figure class="rt-stop-photo"><img src="${root}${esc(s._photo.src)}" alt="${esc(s._photo.alt)}" width="800" height="600" loading="lazy">${s._photo.credit ? `<figcaption>Photo: ${esc(s._photo.credit)}</figcaption>` : s._photo.placeholder ? '<figcaption>Placeholder photo</figcaption>' : ''}</figure>` : `<div class="rt-stop-photo is-empty" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Photo of ${name} coming soon</span></div>`}
+</li>`;
   }).join('\n');
 
   const tips = (r.tips || []).map((t) => `<aside class="rt-tip"><h2>${esc(t.title)}</h2><p>${esc(t.text)}</p>${(t.links || []).length ? `<ul>${t.links.map((l) => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a></li>`).join('')}</ul>` : ''}</aside>`).join('');
