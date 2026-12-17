@@ -1,0 +1,185 @@
+[
+ {
+  "id": "sample-riverside-carols",
+  "name": "Sample event: Riverside Carols",
+  "date": "2026-12-20",
+  "time": "19:00",
+  "endTime": "20:30",
+  "address": "Sample riverbank, Bonnievale",
+  "geo": {
+   "lat": -33.9337,
+   "lng": 20.1034
+  },
+  "blurb": "SAMPLE. Bring a blanket and a candle to the river for carols at sunset."
+ },
+ {
+  "id": "sample-new-year-river-paddle",
+  "name": "Sample event: New Year River Paddle",
+  "date": "2027-01-01",
+  "time": "09:00",
+  "endTime": "12:00",
+  "address": "Sample launch, Bonnievale",
+  "blurb": "SAMPLE. An easy group paddle down the Breede to start the year."
+ },
+ {
+  "id": "imp-bonnievale-market-2027-01",
+  "name": "Sample event: First Saturday Farmers Market",
+  "date": "2027-01-09",
+  "time": "09:00",
+  "endTime": "12:00",
+  "address": "Sample square, Bonnievale",
+  "geo": {
+   "lat": -33.9294,
+   "lng": 20.1011
+  },
+  "blurb": "SAMPLE imported event. Produce, bakes and crafts.",
+  "source": {
+   "name": "Sample town calendar",
+   "url": "/feeds/sample-calendar.ics"
+  }
+ },
+ {
+  "id": "imp-bonnievale-market-2027-02",
+  "name": "Sample event: First Saturday Farmers Market",
+  "date": "2027-02-06",
+  "time": "09:00",
+  "endTime": "12:00",
+  "address": "Sample square, Bonnievale",
+  "geo": {
+   "lat": -33.9294,
+   "lng": 20.1011
+  },
+  "blurb": "SAMPLE imported event. Produce, bakes and crafts.",
+  "source": {
+   "name": "Sample town calendar",
+   "url": "/feeds/sample-calendar.ics"
+  }
+ },
+ {
+  "id": "sample-wine-and-cheese-weekend",
+  "name": "Sample event: Wine and Cheese Weekend",
+  "date": "2027-02-27",
+  "endDate": "2027-02-28",
+  "time": "10:00",
+  "address": "Sample estates, Bonnievale",
+  "geo": {
+   "lat": -33.9289,
+   "lng": 20.0994
+  },
+  "blurb": "SAMPLE. Cellars and cheese makers pair their best for one weekend.",
+  "featured": true,
+  "image": "/assets/img/vineyard-3.svg"
+ },
+ {
+  "id": "imp-bonnievale-market-2027-03",
+  "name": "Sample event: First Saturday Farmers Market",
+  "date": "2027-03-06",
+  "time": "09:00",
+  "endTime": "12:00",
+  "address": "Sample square, Bonnievale",
+  "geo": {
+   "lat": -33.9294,
+   "lng": 20.1011
+  },
+  "blurb": "SAMPLE imported event. Produce, bakes and crafts.",
+  "source": {
+   "name": "Sample town calendar",
+   "url": "/feeds/sample-calendar.ics"
+  }
+ },
+ {
+  "id": "sample-harvest-festival",
+  "name": "Sample event: Harvest Festival",
+  "date": "2027-03-13",
+  "time": "10:00",
+  "endTime": "17:00",
+  "address": "Sample showgrounds, Bonnievale",
+  "blurb": "SAMPLE. Grape stomping, food stalls and live music."
+ },
+ {
+  "id": "imp-bonnievale-market-2027-04",
+  "name": "Sample event: First Saturday Farmers Market",
+  "date": "2027-04-03",
+  "time": "09:00",
+  "endTime": "12:00",
+  "address": "Sample square, Bonnievale",
+  "geo": {
+   "lat": -33.9294,
+   "lng": 20.1011
+  },
+  "blurb": "SAMPLE imported event. Produce, bakes and crafts.",
+  "source": {
+   "name": "Sample town calendar",
+   "url": "/feeds/sample-calendar.ics"
+  }
+ },
+ {
+  "id": "sample-fishing-day",
+  "name": "Sample event: Family Fishing Day",
+  "date": "2027-04-24",
+  "time": "07:00",
+  "endTime": "13:00",
+  "address": "Sample riverbank, Bonnievale",
+  "blurb": "SAMPLE. A relaxed day on the river bank for anglers of all ages."
+ },
+ {
+  "id": "imp-bonnievale-market-2027-05",
+  "name": "Sample event: First Saturday Farmers Market",
+  "date": "2027-05-01",
+  "time": "09:00",
+  "endTime": "12:00",
+  "address": "Sample square, Bonnievale",
+  "geo": {
+   "lat": -33.9294,
+   "lng": 20.1011
+  },
+  "blurb": "SAMPLE imported event. Produce, bakes and crafts.",
+  "source": {
+   "name": "Sample town calendar",
+   "url": "/feeds/sample-calendar.ics"
+  }
+ },
+ {
+  "id": "imp-bonnievale-market-2027-06",
+  "name": "Sample event: First Saturday Farmers Market",
+  "date": "2027-06-05",
+  "time": "09:00",
+  "endTime": "12:00",
+  "address": "Sample square, Bonnievale",
+  "geo": {
+   "lat": -33.9294,
+   "lng": 20.1011
+  },
+  "blurb": "SAMPLE imported event. Produce, bakes and crafts.",
+  "source": {
+   "name": "Sample town calendar",
+   "url": "/feeds/sample-calendar.ics"
+  }
+ },
+ {
+  "id": "sample-winter-cellar-evening",
+  "name": "Sample event: Winter Cellar Evening",
+  "date": "2027-06-26",
+  "time": "18:00",
+  "endTime": "21:00",
+  "address": "Sample cellar, Bonnievale",
+  "blurb": "SAMPLE. Red wines, cheese fondue and a fire in the cellar."
+ },
+ {
+  "id": "imp-bonnievale-market-2027-07",
+  "name": "Sample event: First Saturday Farmers Market",
+  "date": "2027-07-03",
+  "time": "09:00",
+  "endTime": "12:00",
+  "address": "Sample square, Bonnievale",
+  "geo": {
+   "lat": -33.9294,
+   "lng": 20.1011
+  },
+  "blurb": "SAMPLE imported event. Produce, bakes and crafts.",
+  "source": {
+   "name": "Sample town calendar",
+   "url": "/feeds/sample-calendar.ics"
+  }
+ }
+]

@@ -93,7 +93,7 @@ Only business or route, event, date and method are recorded: no personal data.
   (`endpoints.booking`, `endpoints.turnstileSiteKey`).
 
 ## Clone for another town (McGregor, Bonnievale, ...)
-Montagu (`demo/montagutown/`) was cloned this way. Every page comes from `templates/` plus the town's data files,
+Montagu (`demo/montagutown/`), McGregor (`demo/visitmcgregor/`) and Bonnievale (`demo/visitbonnievale/`) were cloned this way. Every page comes from `templates/` plus the town's data files,
 so a new town needs data, not HTML edits.
 1. **Copy the folder.** Copy `demo/montagutown/` to e.g. `demo/visitmcgregor/`. Delete the built output (the
    `sample-business-*/`, `routes/` and `feeds/` folders, `assets/businesses/`, `assets/routes/`) and the old
@@ -114,6 +114,9 @@ so a new town needs data, not HTML edits.
    `node tools/art.mjs` (recolours the artwork to the chosen palette), `cd tools && npm run images` (WebP photos),
    `node tools/build.mjs`. Then rebuild the neighbours so their Nearby towns links pick up the new town.
 5. **Add the town** to the loop in `.github/workflows/visit-towns-rebuild.yml`.
+6. **Keep business slugs unique across towns.** A shared `#plan=` link looks stops up by id, so two towns with the
+   same `sample-business-...` slug would open the wrong page. Real places on routes (`place-...`) may repeat: the same
+   place should have the same id everywhere.
 
 Keep `tools/`, `templates/` and the shared files in `assets/` (`app.js`, `planner.js`, `routes.js`, `track.js`,
 CSS) identical across towns: change them in one folder and copy them to the others. Don't copy `assets/img/`

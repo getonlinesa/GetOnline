@@ -1,0 +1,89 @@
+{
+ "slug": "sample-business-village-pottery",
+ "name": "Sample Business: Village Pottery Studio",
+ "category": "Shop",
+ "tagline": "Handmade pots, plates and mugs, thrown in the village.",
+ "about": "Sample text. A working studio where you can watch the potter at the wheel and buy straight from the shelves. Replace this with the business's own words.",
+ "services": [
+  "Sample studio visits",
+  "Sample handmade tableware",
+  "Sample commissions"
+ ],
+ "products": [
+  {
+   "name": "Sample coffee mug",
+   "note": "Small batches from the farm kitchen",
+   "price": "Sample price"
+  },
+  {
+   "name": "Sample serving bowl",
+   "note": "Sun-dried on the farm",
+   "price": "Sample price"
+  },
+  {
+   "name": "Sample dinner plate",
+   "note": "Baked every Thursday",
+   "price": "Sample price"
+  },
+  {
+   "name": "Sample gift box",
+   "note": "Mix and match, packed while you wait",
+   "price": "Sample price"
+  }
+ ],
+ "photos": [
+  "/assets/businesses/sample-business-village-pottery/placeholder-1.webp",
+  "/assets/businesses/sample-business-village-pottery/placeholder-2.webp",
+  "/assets/businesses/sample-business-village-pottery/placeholder-3.webp",
+  "/assets/businesses/sample-business-village-pottery/placeholder-4.webp"
+ ],
+ "hours": {
+  "Mon-Fri": "07:30-17:00",
+  "Sat": "08:00-15:00",
+  "Sun": "08:00-13:00"
+ },
+ "phone": "+27000000000",
+ "whatsapp": "+27000000000",
+ "email": "sample@example.com",
+ "address": "Sample address, McGregor",
+ "geo": {
+  "lat": -33.948,
+  "lng": 19.8289
+ },
+ "booking": {
+  "methods": [
+   "whatsapp"
+  ],
+  "type": "table",
+  "externalUrl": null
+ },
+ "featured": {
+  "active": false,
+  "until": null
+ },
+ "theme": {
+  "style": "rustic",
+  "palette": {
+   "primary": "#6b3a1f",
+   "accent": "#b8651c",
+   "background": "#f4ead8",
+   "text": "#2b2118"
+  },
+  "fonts": {
+   "heading": "Zilla Slab",
+   "body": "Nunito Sans"
+  },
+  "hero": "full",
+  "logo": null
+ },
+ "quote": "From the wheel to your table.",
+ "highlights": [
+  "Sample: watch the potter at work",
+  "Sample: one-off pieces",
+  "Sample: careful packing for the trip home"
+ ],
+ "social": {
+  "facebook": null,
+  "instagram": null
+ }
+}

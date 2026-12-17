@@ -1,0 +1,88 @@
+{
+ "slug": "village-market-and-heritage-walk",
+ "title": "McGregor village day: market, heritage walk and studios",
+ "seoTitle": "McGregor village day on foot | Visit McGregor",
+ "intro": "A Saturday on foot in the village. Start at the market on the church grounds, follow the heritage walk past the thatched cottages, then browse a pottery studio and a gallery around lunch.",
+ "description": "A walking Saturday in McGregor: the village market, the self-guided heritage walk past thatched cottages, a pottery studio, lunch and a gallery.",
+ "goodFor": [
+  "Walkers",
+  "Art lovers",
+  "History"
+ ],
+ "heroImage": {
+  "src": "/assets/routes/village-market-and-heritage-walk/placeholder-hero.webp",
+  "alt": "Placeholder artwork of thatched cottages below the mountains",
+  "placeholder": true
+ },
+ "stops": [
+  {
+   "businessSlug": null,
+   "featured": false,
+   "name": "McGregor Saturday Market",
+   "town": "McGregor",
+   "type": "Market",
+   "geo": null,
+   "geoTodo": "TODO: on the NG Kerk grounds, corner of Voortrekker and Church Streets. Look up on Google Maps.",
+   "note": "Makers, bakers and growers on the church grounds on Saturday mornings.",
+   "days": "Sat",
+   "suggestedTime": "09:00"
+  },
+  {
+   "businessSlug": null,
+   "featured": false,
+   "name": "A Walk in Old McGregor (self-guided heritage walk)",
+   "town": "McGregor",
+   "type": "Walk",
+   "geo": null,
+   "geoTodo": "TODO: starts at the McGregor Tourism office. Look up on Google Maps.",
+   "note": "A self-guided audio walk of about 2 km through the old village, starting at the tourism office.",
+   "suggestedTime": "10:15",
+   "photo": {
+    "src": "/assets/routes/village-market-and-heritage-walk/stop-thatch-cottage.webp",
+    "alt": "A long whitewashed cottage with a thatched roof and a stoep on Voortrekker Street, McGregor, in 1988",
+    "credit": "Janek Szymanowski, CC BY-SA 3.0",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:9_2_080_0002-317-Thatch_Cottage-44_Voortrekker_st-McGregor-s.jpg"
+   }
+  },
+  {
+   "businessSlug": "sample-business-village-pottery",
+   "featured": false,
+   "name": "Sample Business: Village Pottery Studio",
+   "town": "McGregor",
+   "type": "Pottery studio",
+   "geo": null,
+   "note": "SAMPLE stop: not a real business.",
+   "suggestedTime": "11:15"
+  },
+  {
+   "businessSlug": "sample-business-voortrekker-bistro",
+   "featured": false,
+   "name": "Sample Business: Voortrekker Bistro",
+   "town": "McGregor",
+   "type": "Restaurant",
+   "geo": null,
+   "note": "SAMPLE stop: not a real business.",
+   "suggestedTime": "12:30"
+  },
+  {
+   "businessSlug": "sample-business-gallery-on-voortrekker",
+   "featured": false,
+   "name": "Sample Business: Gallery on Voortrekker",
+   "town": "McGregor",
+   "type": "Art gallery",
+   "geo": null,
+   "note": "SAMPLE stop: not a real business.",
+   "suggestedTime": "14:00"
+  }
+ ],
+ "featuredStops": {
+  "max": 2,
+  "entries": []
+ },
+ "tips": [],
+ "sources": [
+  "https://capemarkets.co.za/markets/mcgregor-saturday-market/",
+  "https://tourismmcgregor.co.za/",
+  "https://sahistory.org.za/place/mcgregor-western-cape"
+ ]
+}

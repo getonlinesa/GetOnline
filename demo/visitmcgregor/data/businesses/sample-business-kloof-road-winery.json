@@ -1,0 +1,41 @@
+{
+ "slug": "sample-business-kloof-road-winery",
+ "name": "Sample Business: Kloof Road Winery",
+ "category": "Do",
+ "tagline": "Small-batch wines, tasted where they are made.",
+ "about": "Sample text. A family cellar on the valley road with tastings in the barrel room and a picnic lawn. Replace this with the business's own words.",
+ "services": [
+  "Sample wine tasting",
+  "Sample cellar tour",
+  "Sample picnic lawn"
+ ],
+ "photos": [
+  "/assets/businesses/sample-business-kloof-road-winery/placeholder-1.webp",
+  "/assets/businesses/sample-business-kloof-road-winery/placeholder-2.webp",
+  "/assets/businesses/sample-business-kloof-road-winery/placeholder-3.webp"
+ ],
+ "hours": {
+  "Mon-Fri": "08:00-17:00",
+  "Sat": "09:00-13:00",
+  "Sun": "Closed"
+ },
+ "phone": "+27000000000",
+ "whatsapp": "+27000000000",
+ "email": "sample@example.com",
+ "address": "Sample address, McGregor",
+ "geo": {
+  "lat": -33.9447,
+  "lng": 19.8289
+ },
+ "booking": {
+  "methods": [
+   "whatsapp"
+  ],
+  "type": "tickets",
+  "externalUrl": null
+ },
+ "featured": {
+  "active": false,
+  "until": null
+ }
+}

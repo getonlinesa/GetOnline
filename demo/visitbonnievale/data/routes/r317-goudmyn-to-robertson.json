@@ -1,0 +1,112 @@
+{
+ "slug": "r317-goudmyn-to-robertson",
+ "title": "R317 Goudmyn wine route: Bonnievale to Robertson",
+ "seoTitle": "R317 Goudmyn wine route to Robertson | Visit Bonnievale",
+ "intro": "Head west from Bonnievale on the R317 towards Robertson, past wine farms on both sides of the road. Stop at Van Loveren, cruise the Breede at Viljoensdrift, taste at Springfield and end in Robertson.",
+ "description": "The R317 Goudmyn wine route from Bonnievale to Robertson: Van Loveren, a Viljoensdrift river cruise, Springfield Estate and the Robertson Museum.",
+ "goodFor": [
+  "Road trippers",
+  "Food and wine"
+ ],
+ "heroImage": {
+  "src": "/assets/routes/r317-goudmyn-to-robertson/placeholder-hero.webp",
+  "alt": "Placeholder artwork of a road through vineyards",
+  "placeholder": true
+ },
+ "stops": [
+  {
+   "businessSlug": null,
+   "featured": false,
+   "name": "Bonnievale",
+   "town": "Bonnievale",
+   "type": "Town",
+   "geo": {
+    "lat": -33.9297,
+    "lng": 20.1014
+   },
+   "geoNote": "Town centre. Check on Google Maps before going live.",
+   "note": "Farming town on the Breede River, known for wine and cheese.",
+   "suggestedTime": "09:00",
+   "photo": {
+    "src": "/assets/routes/r317-goudmyn-to-robertson/stop-bonnievale.webp",
+    "alt": "The Bonnievale town sign on a stone wall behind rows of young vines",
+    "credit": "A3alb, CC BY-SA 3.0",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:NG_Church,_Bonnievale,_Western_Cape._Church_Street._c._1922_01.jpg"
+   }
+  },
+  {
+   "businessSlug": null,
+   "featured": false,
+   "name": "Van Loveren",
+   "town": "Between Bonnievale and Robertson",
+   "type": "Wine estate",
+   "geo": {
+    "lat": -33.875278,
+    "lng": 20.002616
+   },
+   "note": "Wine estate on the R317 with a garden, food pairings and the Fish Eagle Trail.",
+   "suggestedTime": "10:00"
+  },
+  {
+   "businessSlug": null,
+   "featured": false,
+   "name": "Viljoensdrift river cruise (Uncle Ben 2)",
+   "town": "Between Bonnievale and Robertson",
+   "type": "River cruise",
+   "geo": {
+    "lat": -33.868853,
+    "lng": 19.986217
+   },
+   "note": "Picnic cruise on the Breede River. Book ahead and arrive early.",
+   "suggestedTime": "11:30"
+  },
+  {
+   "businessSlug": null,
+   "featured": false,
+   "name": "Springfield Estate",
+   "town": "Robertson",
+   "type": "Wine estate",
+   "geo": {
+    "lat": -33.836953,
+    "lng": 19.915706
+   },
+   "note": "Wine estate on the R317, with olives served at the tasting.",
+   "suggestedTime": "14:00"
+  },
+  {
+   "businessSlug": null,
+   "featured": false,
+   "name": "Robertson Museum",
+   "town": "Robertson",
+   "type": "Museum",
+   "geo": {
+    "lat": -33.800198,
+    "lng": 19.885723
+   },
+   "geoNote": "From the museum's map listing (50 Paul Kruger St). Check on Google Maps before going live.",
+   "note": "Local history museum on Paul Kruger Street in Robertson.",
+   "suggestedTime": "15:30",
+   "photo": {
+    "src": "/assets/routes/r317-goudmyn-to-robertson/stop-robertson-museum.webp",
+    "alt": "Druid's Lodge, the thatched 1860 house of the Robertson Museum, under flowering jacarandas on a street corner",
+    "credit": "A3alb, CC BY-SA 4.0",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Druid's_Lodge,_Robertson_Museum._Built_in_1860._06.jpg"
+   }
+  }
+ ],
+ "featuredStops": {
+  "max": 2,
+  "entries": []
+ },
+ "tips": [],
+ "crossTown": [
+  {
+   "town": "Robertson",
+   "site": "https://visitrobertson.co.za"
+  }
+ ],
+ "sources": [
+  "https://www.robertsonr62.com/r317",
+  "https://www.robertsonr62.com/bonnievale"
+ ]
+}

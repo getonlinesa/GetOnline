@@ -1,0 +1,94 @@
+{
+ "slug": "sample-business-river-cottages",
+ "name": "Sample Business: River Cottages",
+ "category": "Stay",
+ "tagline": "Cottages on the bank of the Breede.",
+ "about": "Sample text. Three cottages on a farm beside the river, with a jetty, canoes and vineyard views. Replace this with the business's own words.",
+ "services": [
+  "Sample river jetty",
+  "Sample canoes for guests",
+  "Sample breakfast baskets"
+ ],
+ "rooms": [
+  {
+   "name": "Sample Willow Cottage",
+   "note": "Queen bed, stoep over the river",
+   "price": "Sample price"
+  },
+  {
+   "name": "Sample Vineyard Cottage",
+   "note": "King bed, view over the vines",
+   "price": "Sample price"
+  },
+  {
+   "name": "Sample Family Cottage",
+   "note": "Sleeps four, kitchenette",
+   "price": "Sample price"
+  }
+ ],
+ "amenities": [
+  "Wi-Fi",
+  "Air conditioning",
+  "Pool",
+  "Braai area",
+  "Garden",
+  "Secure parking"
+ ],
+ "checkIn": "14:00",
+ "checkOut": "10:00",
+ "photos": [
+  "/assets/businesses/sample-business-river-cottages/placeholder-1.webp",
+  "/assets/businesses/sample-business-river-cottages/placeholder-2.webp",
+  "/assets/businesses/sample-business-river-cottages/placeholder-3.webp",
+  "/assets/businesses/sample-business-river-cottages/placeholder-4.webp"
+ ],
+ "hours": {
+  "Daily": "07:00-20:00"
+ },
+ "phone": "+27000000000",
+ "whatsapp": "+27000000000",
+ "email": "sample@example.com",
+ "address": "Sample address, Bonnievale",
+ "geo": {
+  "lat": -33.9291,
+  "lng": 20.1001
+ },
+ "website": "https://example.co.za",
+ "booking": {
+  "methods": [
+   "whatsapp",
+   "email"
+  ],
+  "type": "room",
+  "externalUrl": null
+ },
+ "featured": {
+  "active": true,
+  "until": "2027-03-31"
+ },
+ "theme": {
+  "style": "elegant",
+  "palette": {
+   "primary": "#2e4a52",
+   "accent": "#a0713f",
+   "background": "#f8f5ef",
+   "text": "#262626"
+  },
+  "fonts": {
+   "heading": "Cormorant Garamond",
+   "body": "Inter"
+  },
+  "hero": "split",
+  "logo": null
+ },
+ "quote": "Fall asleep to the river, wake up to the vines.",
+ "highlights": [
+  "Sample: three river cottages",
+  "Sample: canoes for guests",
+  "Sample: breakfast baskets"
+ ],
+ "social": {
+  "facebook": "https://facebook.com/",
+  "instagram": null
+ }
+}

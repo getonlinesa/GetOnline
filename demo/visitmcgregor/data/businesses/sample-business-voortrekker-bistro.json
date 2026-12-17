@@ -1,0 +1,41 @@
+{
+ "slug": "sample-business-voortrekker-bistro",
+ "name": "Sample Business: Voortrekker Bistro",
+ "category": "Eat",
+ "tagline": "Slow lunches and country suppers in the village.",
+ "about": "Sample text. A small bistro with a short seasonal menu built around valley produce and local wine. Replace this with the business's own words.",
+ "services": [
+  "Sample seasonal lunch",
+  "Sample Friday supper",
+  "Sample local wine list"
+ ],
+ "photos": [
+  "/assets/businesses/sample-business-voortrekker-bistro/placeholder-1.webp",
+  "/assets/businesses/sample-business-voortrekker-bistro/placeholder-2.webp",
+  "/assets/businesses/sample-business-voortrekker-bistro/placeholder-3.webp"
+ ],
+ "hours": {
+  "Mon": "Closed",
+  "Tue-Sat": "08:30-21:00",
+  "Sun": "09:00-15:00"
+ },
+ "phone": "+27000000000",
+ "whatsapp": "+27000000000",
+ "email": "sample@example.com",
+ "address": "Sample address, McGregor",
+ "geo": {
+  "lat": -33.9469,
+  "lng": 19.8276
+ },
+ "booking": {
+  "methods": [
+   "whatsapp"
+  ],
+  "type": "table",
+  "externalUrl": null
+ },
+ "featured": {
+  "active": false,
+  "until": null
+ }
+}

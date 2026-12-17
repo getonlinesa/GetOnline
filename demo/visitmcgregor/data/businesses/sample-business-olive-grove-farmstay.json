@@ -1,0 +1,39 @@
+{
+ "slug": "sample-business-olive-grove-farmstay",
+ "name": "Sample Business: Olive Grove Farmstay",
+ "category": "Stay",
+ "tagline": "Self-catering cottages on a working farm outside the village.",
+ "about": "Sample text. Simple cottages among olive trees and vineyards, with braai areas and dark night skies. Replace this with the business's own words.",
+ "services": [
+  "Sample self-catering",
+  "Sample braai area",
+  "Sample farm walks"
+ ],
+ "photos": [
+  "/assets/businesses/sample-business-olive-grove-farmstay/placeholder-1.webp",
+  "/assets/businesses/sample-business-olive-grove-farmstay/placeholder-2.webp",
+  "/assets/businesses/sample-business-olive-grove-farmstay/placeholder-3.webp"
+ ],
+ "hours": {
+  "Daily": "07:00-20:00"
+ },
+ "phone": "+27000000000",
+ "whatsapp": "+27000000000",
+ "email": "sample@example.com",
+ "address": "Sample address, McGregor",
+ "geo": {
+  "lat": -33.9447,
+  "lng": 19.8276
+ },
+ "booking": {
+  "methods": [
+   "whatsapp"
+  ],
+  "type": "room",
+  "externalUrl": null
+ },
+ "featured": {
+  "active": true,
+  "until": "2027-03-31"
+ }
+}

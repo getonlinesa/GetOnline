@@ -1,0 +1,58 @@
+{
+ "slug": "breede-river-day",
+ "title": "A day on the Breede River",
+ "seoTitle": "Breede River day: cruise, kayak, picnic | Visit Bonnievale",
+ "intro": "Spend the day on the water: a morning river cruise, a picnic on the bank and an afternoon paddle on a calm stretch of the Breede.",
+ "description": "A river day in Bonnievale: a Breede River cruise, a picnic on the bank and an afternoon kayak.",
+ "goodFor": [
+  "Families",
+  "Outdoors",
+  "Kids"
+ ],
+ "heroImage": {
+  "src": "/assets/routes/breede-river-day/placeholder-hero.webp",
+  "alt": "Placeholder artwork of a boat on a river between vineyards",
+  "placeholder": true
+ },
+ "stops": [
+  {
+   "businessSlug": "sample-business-breede-river-cruises",
+   "featured": false,
+   "name": "Sample Business: Breede River Cruises",
+   "town": "Bonnievale",
+   "type": "River cruise",
+   "geo": null,
+   "note": "SAMPLE stop: not a real business.",
+   "suggestedTime": "10:00"
+  },
+  {
+   "businessSlug": "sample-business-riverside-deli",
+   "featured": false,
+   "name": "Sample Business: Riverside Deli (picnic basket)",
+   "town": "Bonnievale",
+   "type": "Picnic by the river",
+   "geo": null,
+   "note": "SAMPLE stop: not a real business. Collect a picnic basket and find a shady spot on the river bank.",
+   "suggestedTime": "12:30"
+  },
+  {
+   "businessSlug": "sample-business-river-kayak-hire",
+   "featured": false,
+   "name": "Sample Business: River Kayak Hire",
+   "town": "Bonnievale",
+   "type": "Kayak hire",
+   "geo": null,
+   "note": "SAMPLE stop: not a real business.",
+   "suggestedTime": "14:30"
+  }
+ ],
+ "featuredStops": {
+  "max": 2,
+  "entries": []
+ },
+ "tips": [],
+ "sources": [
+  "https://www.robertsonr62.com/bonnievale",
+  "https://www.sa-venues.com/attractionswc/bonnievale.php"
+ ]
+}

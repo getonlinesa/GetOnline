@@ -1,0 +1,65 @@
+{
+ "slug": "donkeys-and-nature",
+ "title": "Donkeys and nature: Eseltjiesrus and Vrolijkheid",
+ "seoTitle": "Donkey sanctuary and nature reserve day | Visit McGregor",
+ "intro": "An easy outdoor day on the road between Robertson and McGregor. Meet the rescued donkeys at Eseltjiesrus, walk the trail at Vrolijkheid Nature Reserve, then finish with tea in the village.",
+ "description": "An outdoor day near McGregor: Eseltjiesrus Donkey Sanctuary, a walk in Vrolijkheid Nature Reserve and tea in the village.",
+ "goodFor": [
+  "Families",
+  "Kids",
+  "Birders"
+ ],
+ "heroImage": {
+  "src": "/assets/routes/donkeys-and-nature/placeholder-hero.webp",
+  "alt": "Placeholder artwork of a donkey in a field below the mountains",
+  "placeholder": true
+ },
+ "stops": [
+  {
+   "businessSlug": null,
+   "featured": false,
+   "name": "Eseltjiesrus Donkey Sanctuary",
+   "town": "Between Robertson and McGregor",
+   "type": "Animal sanctuary",
+   "geo": {
+    "lat": -33.925792,
+    "lng": 19.8662
+   },
+   "note": "A sanctuary for rescued donkeys, with a coffee shop and a bookshop.",
+   "days": "Thu–Sun",
+   "suggestedTime": "10:00"
+  },
+  {
+   "businessSlug": null,
+   "featured": false,
+   "name": "Vrolijkheid Nature Reserve",
+   "town": "Near McGregor",
+   "type": "Nature reserve",
+   "geo": {
+    "lat": -33.916722,
+    "lng": 19.878272
+   },
+   "note": "A reserve about 5 km outside the village with an easy 8 km trail and good birding.",
+   "suggestedTime": "11:30"
+  },
+  {
+   "businessSlug": "sample-business-village-tearoom",
+   "featured": false,
+   "name": "Sample Business: Village Tearoom",
+   "town": "McGregor",
+   "type": "Coffee shop",
+   "geo": null,
+   "note": "SAMPLE stop: not a real business.",
+   "suggestedTime": "14:00"
+  }
+ ],
+ "featuredStops": {
+  "max": 2,
+  "entries": []
+ },
+ "tips": [],
+ "sources": [
+  "https://www.robertsonr62.com/mcgregor",
+  "https://tourismmcgregor.co.za/"
+ ]
+}

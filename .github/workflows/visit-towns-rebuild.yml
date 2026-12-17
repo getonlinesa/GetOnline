@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['demo/visitrobertson/data/**', 'demo/montagutown/data/**']
+    paths: ['demo/visitrobertson/data/**', 'demo/montagutown/data/**', 'demo/visitmcgregor/data/**', 'demo/visitbonnievale/data/**']
 permissions:
   contents: write
 concurrency: visit-towns-rebuild
@@ -24,7 +24,7 @@ jobs:
         # Two passes: each town reads its neighbours' built catalogue for the Nearby towns links.
         run: |
           for pass in 1 2; do
-            for town in demo/montagutown demo/visitrobertson; do node "$town/tools/build.mjs"; done
+            for town in demo/montagutown demo/visitrobertson demo/visitmcgregor demo/visitbonnievale; do node "$town/tools/build.mjs"; done
           done
       - name: Commit if anything changed
         run: |

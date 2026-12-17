@@ -1,0 +1,85 @@
+{
+ "slug": "sample-business-breede-river-cruises",
+ "name": "Sample Business: Breede River Cruises",
+ "category": "Do",
+ "tagline": "Slow cruises on the Breede, with a picnic on board.",
+ "about": "Sample text. A flat-bottomed boat takes small groups up the river past willows and vineyards, with a picnic on board. Replace this with the business's own words.",
+ "services": [
+  "Sample morning cruise",
+  "Sample sunset cruise",
+  "Sample picnic on board"
+ ],
+ "experiences": [
+  {
+   "name": "Sample Morning Cruise",
+   "note": "Two hours on easy rock, all gear included",
+   "price": "Sample price"
+  },
+  {
+   "name": "Sample Sunset Cruise",
+   "note": "For people who have climbed before",
+   "price": "Sample price"
+  },
+  {
+   "name": "Sample Family Cruise",
+   "note": "Ages 8 and up, with a parent",
+   "price": "Sample price"
+  }
+ ],
+ "photos": [
+  "/assets/businesses/sample-business-breede-river-cruises/placeholder-1.webp",
+  "/assets/businesses/sample-business-breede-river-cruises/placeholder-2.webp",
+  "/assets/businesses/sample-business-breede-river-cruises/placeholder-3.webp",
+  "/assets/businesses/sample-business-breede-river-cruises/placeholder-4.webp"
+ ],
+ "hours": {
+  "Daily": "08:00-18:00"
+ },
+ "phone": "+27000000000",
+ "whatsapp": "+27000000000",
+ "email": "sample@example.com",
+ "address": "Sample address, Bonnievale",
+ "geo": {
+  "lat": -33.928,
+  "lng": 20.1014
+ },
+ "booking": {
+  "methods": [
+   "whatsapp",
+   "external"
+  ],
+  "type": "tickets",
+  "externalUrl": "https://example.com/book",
+  "referralParam": "ref",
+  "referralCode": "visitbonnievale"
+ },
+ "featured": {
+  "active": true,
+  "until": "2027-03-31"
+ },
+ "theme": {
+  "style": "bold",
+  "palette": {
+   "primary": "#0d4f5c",
+   "accent": "#f08a24",
+   "background": "#f6f3ec",
+   "text": "#14212b"
+  },
+  "fonts": {
+   "heading": "Anton",
+   "body": "Barlow"
+  },
+  "hero": "collage",
+  "logo": null
+ },
+ "quote": "The Breede at river pace.",
+ "highlights": [
+  "Sample: small groups",
+  "Sample: picnic on board",
+  "Sample: birding on the banks"
+ ],
+ "social": {
+  "facebook": null,
+  "instagram": "https://instagram.com/"
+ }
+}

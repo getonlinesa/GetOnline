@@ -1,0 +1,9 @@
+<!--page {"out": "directory/index.html", "root": "../", "current": "/directory/", "title": "Business directory: eat, stay, shop and do in {{town}} | {{siteName}}", "description": "Find places to eat, stay, shop and explore in {{town}}, plus local services. Search the directory and add places to your day.", "bodyClass": "", "css": [], "js": []} -->
+<main id="main">
+<section class="page-head"><div class="wrap"><h1>{{town}} business directory</h1><p>Places to eat, stay, shop and explore, and the local services that keep the town running.</p></div></section>
+<section class="wrap section"><div class="filters"><label class="search"><span class="sr">Search the directory</span><input type="search" id="search" placeholder="Search by name or keyword"></label>
+<div class="chips" role="group" aria-label="Category"><button type="button" class="chip" data-filter="All" aria-pressed="true">All</button><button type="button" class="chip" data-filter="Eat" aria-pressed="false">Eat</button><button type="button" class="chip" data-filter="Stay" aria-pressed="false">Stay</button><button type="button" class="chip" data-filter="Shop" aria-pressed="false">Shop</button><button type="button" class="chip" data-filter="Do" aria-pressed="false">Do</button><button type="button" class="chip" data-filter="Services" aria-pressed="false">Services</button></div></div>
+<p class="result-count" role="status"></p><h2 class="sr">Listings</h2><div class="grid" id="listings"><!--biz:all--><!--/biz:all--></div>
+<p class="empty" id="no-results" hidden>Nothing matches. Try another word or category.</p>
+<div class="cta slim"><p><strong>Own a business in {{town}}?</strong> Get listed for free or stand out as a featured listing.</p><a class="btn btn-gold" href="{{root}}advertise/">Advertise with us</a></div></section>
+</main>

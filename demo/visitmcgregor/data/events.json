@@ -1,0 +1,185 @@
+[
+ {
+  "id": "sample-village-christmas-market",
+  "name": "Sample event: Village Christmas Market",
+  "date": "2026-12-19",
+  "time": "16:00",
+  "endTime": "20:00",
+  "address": "Sample venue, McGregor",
+  "geo": {
+   "lat": -33.946,
+   "lng": 19.8291
+  },
+  "blurb": "SAMPLE. Gifts from village makers, festive bakes and carols at dusk."
+ },
+ {
+  "id": "sample-new-year-heritage-stroll",
+  "name": "Sample event: New Year Heritage Stroll",
+  "date": "2027-01-02",
+  "time": "08:00",
+  "endTime": "10:00",
+  "address": "Sample meeting point, McGregor",
+  "blurb": "SAMPLE. A guided morning walk past the old cottages and gardens."
+ },
+ {
+  "id": "imp-mcgregor-market-2027-01",
+  "name": "Sample event: Saturday Craft Market",
+  "date": "2027-01-09",
+  "time": "09:00",
+  "endTime": "12:00",
+  "address": "Sample square, McGregor",
+  "geo": {
+   "lat": -33.9461,
+   "lng": 19.8286
+  },
+  "blurb": "SAMPLE imported event. Produce, bakes and crafts.",
+  "source": {
+   "name": "Sample town calendar",
+   "url": "/feeds/sample-calendar.ics"
+  }
+ },
+ {
+  "id": "imp-mcgregor-market-2027-02",
+  "name": "Sample event: Saturday Craft Market",
+  "date": "2027-02-06",
+  "time": "09:00",
+  "endTime": "12:00",
+  "address": "Sample square, McGregor",
+  "geo": {
+   "lat": -33.9461,
+   "lng": 19.8286
+  },
+  "blurb": "SAMPLE imported event. Produce, bakes and crafts.",
+  "source": {
+   "name": "Sample town calendar",
+   "url": "/feeds/sample-calendar.ics"
+  }
+ },
+ {
+  "id": "sample-open-studios-weekend",
+  "name": "Sample event: Open Studios Weekend",
+  "date": "2027-02-13",
+  "endDate": "2027-02-14",
+  "time": "10:00",
+  "address": "Sample studios, McGregor",
+  "geo": {
+   "lat": -33.947,
+   "lng": 19.83
+  },
+  "blurb": "SAMPLE. Village artists and potters open their studios to visitors.",
+  "featured": true,
+  "image": "/assets/img/shop-2.svg"
+ },
+ {
+  "id": "imp-mcgregor-market-2027-03",
+  "name": "Sample event: Saturday Craft Market",
+  "date": "2027-03-06",
+  "time": "09:00",
+  "endTime": "12:00",
+  "address": "Sample square, McGregor",
+  "geo": {
+   "lat": -33.9461,
+   "lng": 19.8286
+  },
+  "blurb": "SAMPLE imported event. Produce, bakes and crafts.",
+  "source": {
+   "name": "Sample town calendar",
+   "url": "/feeds/sample-calendar.ics"
+  }
+ },
+ {
+  "id": "sample-mountain-trail-day",
+  "name": "Sample event: Mountain Trail Day",
+  "date": "2027-03-20",
+  "time": "07:00",
+  "endTime": "13:00",
+  "address": "Sample trailhead, McGregor",
+  "blurb": "SAMPLE. Short and long walks into the hills, with a farm breakfast after."
+ },
+ {
+  "id": "imp-mcgregor-market-2027-04",
+  "name": "Sample event: Saturday Craft Market",
+  "date": "2027-04-03",
+  "time": "09:00",
+  "endTime": "12:00",
+  "address": "Sample square, McGregor",
+  "geo": {
+   "lat": -33.9461,
+   "lng": 19.8286
+  },
+  "blurb": "SAMPLE imported event. Produce, bakes and crafts.",
+  "source": {
+   "name": "Sample town calendar",
+   "url": "/feeds/sample-calendar.ics"
+  }
+ },
+ {
+  "id": "sample-harvest-supper",
+  "name": "Sample event: Harvest Supper",
+  "date": "2027-04-10",
+  "time": "18:30",
+  "endTime": "22:00",
+  "address": "Sample farm, McGregor",
+  "blurb": "SAMPLE. A long-table supper with wines and olives from the valley."
+ },
+ {
+  "id": "imp-mcgregor-market-2027-05",
+  "name": "Sample event: Saturday Craft Market",
+  "date": "2027-05-01",
+  "time": "09:00",
+  "endTime": "12:00",
+  "address": "Sample square, McGregor",
+  "geo": {
+   "lat": -33.9461,
+   "lng": 19.8286
+  },
+  "blurb": "SAMPLE imported event. Produce, bakes and crafts.",
+  "source": {
+   "name": "Sample town calendar",
+   "url": "/feeds/sample-calendar.ics"
+  }
+ },
+ {
+  "id": "imp-mcgregor-market-2027-06",
+  "name": "Sample event: Saturday Craft Market",
+  "date": "2027-06-05",
+  "time": "09:00",
+  "endTime": "12:00",
+  "address": "Sample square, McGregor",
+  "geo": {
+   "lat": -33.9461,
+   "lng": 19.8286
+  },
+  "blurb": "SAMPLE imported event. Produce, bakes and crafts.",
+  "source": {
+   "name": "Sample town calendar",
+   "url": "/feeds/sample-calendar.ics"
+  }
+ },
+ {
+  "id": "sample-winter-poetry-evening",
+  "name": "Sample event: Winter Poetry Evening",
+  "date": "2027-06-12",
+  "time": "18:00",
+  "endTime": "20:30",
+  "address": "Sample hall, McGregor",
+  "blurb": "SAMPLE. Readings by the fire, with soup and local wine."
+ },
+ {
+  "id": "imp-mcgregor-market-2027-07",
+  "name": "Sample event: Saturday Craft Market",
+  "date": "2027-07-03",
+  "time": "09:00",
+  "endTime": "12:00",
+  "address": "Sample square, McGregor",
+  "geo": {
+   "lat": -33.9461,
+   "lng": 19.8286
+  },
+  "blurb": "SAMPLE imported event. Produce, bakes and crafts.",
+  "source": {
+   "name": "Sample town calendar",
+   "url": "/feeds/sample-calendar.ics"
+  }
+ }
+]
