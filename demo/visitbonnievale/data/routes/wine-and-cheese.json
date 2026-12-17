@@ -9,9 +9,11 @@
   "Couples"
  ],
  "heroImage": {
-  "src": "/assets/routes/wine-and-cheese/placeholder-hero.webp",
-  "alt": "Placeholder artwork of vineyards on a river below the mountains",
-  "placeholder": true
+  "src": "/assets/routes/wine-and-cheese/hero.webp",
+  "alt": "Vineyard rows near Bonnievale with the mountains behind",
+  "credit": "Azwi, CC BY-SA 3.0",
+  "creditUrl": "https://commons.wikimedia.org/wiki/File:Weltervrede_vineyards_-_panoramio.jpg",
+  "placeholder": false
  },
  "stops": [
   {

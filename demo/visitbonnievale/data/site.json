@@ -196,7 +196,7 @@
    {
     "id": "wine",
     "title": "Wine and cheese",
-    "image": "/assets/img/vineyard-2.svg",
+    "image": "/assets/routes/wine-and-cheese/hero-800.webp",
     "paragraphs": [
      "SAMPLE text. Estates and co-operative cellars sit on both sides of the river, and Bonnievale is home to cheese makers large and small. Pair the two in one easy day.",
      "Check tasting times with each venue before you go."
@@ -204,23 +204,32 @@
     "link": {
      "label": "See things to do",
      "href": "directory/?cat=Do"
-    }
+    },
+    "alt": "Vineyard rows near Bonnievale",
+    "credit": "Azwi, CC BY-SA 3.0",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Weltervrede_vineyards_-_panoramio.jpg"
    },
    {
     "id": "river",
     "title": "On the Breede River",
-    "image": "/assets/img/river-0.svg",
+    "image": "/assets/routes/breede-river-day/hero-800.webp",
     "paragraphs": [
      "SAMPLE text. The Breede is slow and wide here. Take a river cruise, hire a kayak or a canoe, or find a shady bank for a picnic and a fishing rod."
-    ]
+    ],
+    "alt": "A canoe on the Breede River at Bonnievale",
+    "credit": "Carosaun, CC BY-SA 4.0",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:On_the_Breede_River_in_Bonnievale.jpg"
    },
    {
     "id": "route",
     "title": "The R317 to Robertson",
-    "image": "/assets/img/vineyard-4.svg",
+    "image": "/assets/routes/r317-goudmyn-to-robertson/hero-800.webp",
     "paragraphs": [
      "SAMPLE text. The R317 runs west from Bonnievale to Robertson through vineyards and past well-known cellars. It makes an easy half-day drive with a stop or two along the way."
-    ]
+    ],
+    "alt": "Vineyards and the river beside the road to Bonnievale",
+    "credit": "Danie van der Merwe, CC BY 2.0",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Road_ashton_bonnievale.jpg"
    }
   ]
  }

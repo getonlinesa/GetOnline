@@ -9,9 +9,11 @@
   "Food and wine"
  ],
  "heroImage": {
-  "src": "/assets/routes/r317-goudmyn-to-robertson/placeholder-hero.webp",
-  "alt": "Placeholder artwork of a road through vineyards",
-  "placeholder": true
+  "src": "/assets/routes/r317-goudmyn-to-robertson/hero.webp",
+  "alt": "Vineyards and the Breede River seen from the road between Ashton and Bonnievale",
+  "credit": "Danie van der Merwe, CC BY 2.0",
+  "creditUrl": "https://commons.wikimedia.org/wiki/File:Road_ashton_bonnievale.jpg",
+  "placeholder": false
  },
  "stops": [
   {

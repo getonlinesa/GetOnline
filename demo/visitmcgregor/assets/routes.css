@@ -34,6 +34,7 @@
 .rt-hero-img{margin:0;position:relative;border-radius:18px;overflow:hidden;box-shadow:0 2px 14px #0000001a}
 .rt-hero-img img{width:100%;aspect-ratio:16/10;object-fit:cover}
 .rt-hero-img figcaption,.rt-card-img+figcaption{position:absolute;right:.6rem;bottom:.6rem;background:#000000b3;color:#fff;font-size:.75rem;padding:.15rem .5rem;border-radius:6px}
+.rt-hero-img figcaption a{color:#fff}
 .rt-kicker{margin:0 0 .3rem;color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.8rem}
 .rt-intro{font-size:1.08rem;max-width:60ch}
 .rt-hero .rt-tags{margin-bottom:.7rem}

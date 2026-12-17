@@ -717,7 +717,7 @@ async function main() {
     await writeFile(join(ROOT, file), html.replace(re, `$1${list.map((b, i) => card(b, root, { eager: name === 'all' && i === 0 })).join('')}$2`));
   }
   const strips = [
-    ['index.html', 'strip', `<div class="rt-strip">${routes.slice(0, site.routes?.stripCount ?? 5).map((r) => routeCard(r, '', { esc, viewButton: false })).join('')}</div>`],
+    ['index.html', 'strip', `<div class="rt-strip">${routes.slice(0, site.routes?.stripCount ?? 5).map((r) => routeCard(r, '', { esc, viewOnly: true })).join('')}</div>`],
     ['my-day/index.html', 'start', `<div class="rt-strip rt-strip--compact">${routes.map((r) => routeCard(r, '../', { esc, compact: true })).join('')}</div>`],
   ];
   for (const [file, name, html] of strips) {

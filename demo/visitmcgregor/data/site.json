@@ -196,7 +196,7 @@
    {
     "id": "village",
     "title": "Village, art and the market",
-    "image": "/assets/img/history-4.svg",
+    "image": "/assets/routes/village-market-and-heritage-walk/stop-dr-church-800.webp",
     "paragraphs": [
      "SAMPLE text. Follow the self-guided heritage walk past the old cottages, then browse the galleries and pottery studios along the main road. On Saturday mornings makers, bakers and growers set up on the church grounds on the corner of Voortrekker and Church Streets.",
      "Check market times with McGregor Tourism before you go."
@@ -204,16 +204,22 @@
     "link": {
      "label": "Browse shops and galleries",
      "href": "directory/?cat=Shop"
-    }
+    },
+    "alt": "The white gabled Dutch Reformed Church in McGregor",
+    "credit": "A3alb, CC BY-SA 3.0",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Dutch_Reformed_Church,_McGregor._Corner_of_Church_and_Voortrekker_Streets._01.JPG"
    },
    {
     "id": "nature",
     "title": "Donkeys, reserves and hikes",
-    "image": "/assets/img/outdoors-3.svg",
+    "image": "/assets/routes/donkeys-and-nature/hero-800.webp",
     "paragraphs": [
      "SAMPLE text. Eseltjiesrus Donkey Sanctuary sits on the road in from Robertson. Vrolijkheid Nature Reserve has an easy trail for birders, the Kleinberg walk starts near the village, and the Boesmanskloof trail crosses the mountains to Greyton for experienced hikers.",
      "Check opening days and trail permits with the venue before you go."
-    ]
+    ],
+    "alt": "McGregor village among trees, with the mountains beyond",
+    "credit": "Dplanet::, CC BY 2.0",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:McGregor_South_Africa.jpg"
    },
    {
     "id": "wine",

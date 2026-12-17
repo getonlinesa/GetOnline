@@ -10,9 +10,11 @@
   "Birders"
  ],
  "heroImage": {
-  "src": "/assets/routes/donkeys-and-nature/placeholder-hero.webp",
-  "alt": "Placeholder artwork of a donkey in a field below the mountains",
-  "placeholder": true
+  "src": "/assets/routes/donkeys-and-nature/hero.webp",
+  "alt": "McGregor village among trees, seen across the veld with the mountains beyond",
+  "credit": "Dplanet::, CC BY 2.0",
+  "creditUrl": "https://commons.wikimedia.org/wiki/File:McGregor_South_Africa.jpg",
+  "placeholder": false
  },
  "stops": [
   {

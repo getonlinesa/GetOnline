@@ -10,9 +10,11 @@
   "Kids"
  ],
  "heroImage": {
-  "src": "/assets/routes/breede-river-day/placeholder-hero.webp",
-  "alt": "Placeholder artwork of a boat on a river between vineyards",
-  "placeholder": true
+  "src": "/assets/routes/breede-river-day/hero.webp",
+  "alt": "A canoe on a calm stretch of the Breede River at Bonnievale, with willows and poplars on the bank",
+  "credit": "Carosaun, CC BY-SA 4.0",
+  "creditUrl": "https://commons.wikimedia.org/wiki/File:On_the_Breede_River_in_Bonnievale.jpg",
+  "placeholder": false
  },
  "stops": [
   {
