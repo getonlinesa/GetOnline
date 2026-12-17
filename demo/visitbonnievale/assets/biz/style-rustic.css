@@ -1,0 +1,33 @@
+/* Rustic: farm stalls, farms, wine estates. Paper grain, slab serif, stitched cards, chalkboard hours, price-tag lists. */
+.bz--rustic{background-color:var(--bg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");--r:6px}
+.bz--rustic h1{font-weight:700;letter-spacing:-.01em;font-size:clamp(2.4rem,8vw,4.6rem)}
+.bz--rustic h2{font-weight:700;flex-direction:column;align-items:flex-start;gap:.35rem}
+.bz--rustic h2::after{content:"";width:120px;height:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10'%3E%3Cpath d='M2 6c10-5 18 3 28-1s18-4 28 0 18 4 28-1 18-3 32 1' fill='none' stroke='%23a3562a' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat;opacity:.9}
+.bz--rustic .bz-cat{color:var(--on-p);background:var(--p);padding:.35rem .7rem;border-radius:3px;transform:rotate(-1.5deg);box-shadow:2px 2px 0 #0003}
+.bz--rustic .bz-tagline{font-style:italic;font-size:clamp(1.15rem,2.8vw,1.5rem)}
+.bz--rustic .bz-highlights li{border-radius:3px;border:1.5px dashed #fffb;font-weight:700}
+.bz--rustic .bz-act{border-radius:6px;font-weight:800}
+.bz--rustic .bz-act.act-book{box-shadow:3px 3px 0 color-mix(in srgb,var(--tx) 70%,transparent)}
+.bz--rustic .bz-btn{border-radius:6px}
+.bz--rustic .bz-about .bz-sec-in{max-width:none;display:grid;gap:1.5rem}
+@media(min-width:860px){.bz--rustic .bz-about .bz-sec-in{grid-template-columns:1fr 1.3fr;align-items:start}.bz--rustic .bz-about h2{grid-column:1/-1}}
+.bz--rustic .bz-quote{position:relative;background:var(--p);color:var(--on-p);padding:1.75rem 1.5rem 1.5rem 3.2rem;font-size:1.45rem;clip-path:polygon(0 4%,4% 0,12% 3%,22% 0,35% 2%,48% 0,62% 3%,75% 0,88% 2%,100% 0,98% 50%,100% 100%,85% 97%,70% 100%,52% 97%,36% 100%,20% 97%,6% 100%,0 96%,2% 50%)}
+.bz--rustic .bz-quote::before{content:"“";position:absolute;left:.8rem;top:.2rem;font-size:4rem;line-height:1;color:var(--a)}
+.bz--rustic .bz-sec.bz-offer,.bz--rustic .bz-sec.bz-services{background:#fffaf0cc;border-radius:6px;padding:clamp(1.25rem,4vw,2.25rem);outline:2px dashed color-mix(in srgb,var(--p) 40%,transparent);outline-offset:-10px;box-shadow:0 2px 0 #0000000d,0 10px 30px -18px #0004}
+.bz--rustic .bz-sec-in{max-width:none}
+.bz--rustic .bz-item{border:0;align-items:baseline;padding:.55rem 0}
+.bz--rustic .bz-item>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .6rem}
+.bz--rustic .bz-item h3{font-size:1.15rem}
+.bz--rustic .bz-item p{flex-basis:100%;font-style:italic}
+.bz--rustic .bz-item::after{content:"";order:1;flex:1;border-bottom:2px dotted color-mix(in srgb,var(--tx) 35%,transparent);margin:0 .4rem;min-width:2rem;align-self:center}
+.bz--rustic .bz-item{display:grid;grid-template-columns:auto 1fr auto}
+.bz--rustic .bz-item::after{grid-column:2;grid-row:1}
+.bz--rustic .bz-price{grid-column:3;grid-row:1;background:var(--a);color:var(--on-a);padding:.15rem .6rem .15rem .9rem;clip-path:polygon(12px 0,100% 0,100% 100%,12px 100%,0 50%);font-size:.95rem}
+.bz--rustic .bz-item>div{grid-column:1;grid-row:1}
+.bz--rustic .bz-hours{background:#2d2b27;color:#f3efe6;border:10px solid #7a5534;border-radius:4px;box-shadow:inset 0 0 40px #0008}
+.bz--rustic .bz-hours h2{color:#fff;font-family:var(--fh)}
+.bz--rustic .bz-hours h2::after{filter:brightness(2)}
+.bz--rustic .bz-hours th,.bz--rustic .bz-hours td{border-color:#ffffff26;font-family:var(--fh);font-size:1.05rem}
+.bz--rustic .bz-contact{background:#fffaf0cc;outline:2px dashed color-mix(in srgb,var(--p) 40%,transparent);outline-offset:-8px}
+.bz--rustic .bz-map{border:6px solid #fff;box-shadow:0 8px 24px -10px #0006;transform:rotate(-.4deg)}
+@media(max-width:600px){.bz--rustic .bz-item::after{display:none}.bz--rustic .bz-item{grid-template-columns:1fr auto;gap:.75rem}.bz--rustic .bz-price{grid-column:2}}

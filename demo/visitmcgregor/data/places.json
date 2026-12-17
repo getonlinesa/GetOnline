@@ -1,0 +1,50 @@
+[
+ {
+  "id": "sample-place-church-square",
+  "name": "Sample Place: Church Square",
+  "type": "Attraction",
+  "address": "Sample address, McGregor",
+  "geo": {
+   "lat": -33.9462,
+   "lng": 19.829
+  },
+  "image": "/assets/img/history-3.svg",
+  "blurb": "SAMPLE text. A shady square in the middle of the village."
+ },
+ {
+  "id": "sample-place-hillside-lookout",
+  "name": "Sample Place: Hillside Lookout",
+  "type": "Attraction",
+  "address": "Sample address, McGregor",
+  "geo": {
+   "lat": -33.9524,
+   "lng": 19.8329
+  },
+  "image": "/assets/img/outdoors-1.svg",
+  "blurb": "SAMPLE text. A short climb to a view over the rooftops and the vineyards."
+ },
+ {
+  "id": "sample-place-water-furrow-walk",
+  "name": "Sample Place: Water Furrow Walk",
+  "type": "Attraction",
+  "address": "Sample address, McGregor",
+  "geo": {
+   "lat": -33.9444,
+   "lng": 19.8269
+  },
+  "image": "/assets/img/river-2.svg",
+  "blurb": "SAMPLE text. A flat walk beside the old village water furrows."
+ },
+ {
+  "id": "sample-place-olive-grove-loop",
+  "name": "Sample Place: Olive Grove Loop",
+  "type": "Attraction",
+  "address": "Sample address, McGregor",
+  "geo": {
+   "lat": -33.9384,
+   "lng": 19.8349
+  },
+  "image": "/assets/img/farm-3.svg",
+  "blurb": "SAMPLE text. A farm-road loop through olive groves, prettiest in the late afternoon."
+ }
+]

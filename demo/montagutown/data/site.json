@@ -163,6 +163,20 @@
       "siteName": "Visit Robertson",
       "domain": "https://visitrobertson.co.za",
       "folder": "../visitrobertson"
+    },
+    {
+      "id": "mcgregor",
+      "town": "McGregor",
+      "siteName": "Visit McGregor",
+      "domain": "https://visitmcgregor.co.za",
+      "folder": "../visitmcgregor"
+    },
+    {
+      "id": "bonnievale",
+      "town": "Bonnievale",
+      "siteName": "Visit Bonnievale",
+      "domain": "https://visitbonnievale.co.za",
+      "folder": "../visitbonnievale"
     }
   ],
   "text": {

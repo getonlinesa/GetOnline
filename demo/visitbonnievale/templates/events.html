@@ -1,0 +1,22 @@
+<!--page {"out": "events/index.html", "root": "../", "current": "/events/", "title": "Events in {{town}} | {{siteName}}", "description": "What is on in {{town}}: markets, festivals and community events. Add events to your day or submit your own.", "bodyClass": "", "css": [], "js": []} -->
+<main id="main">
+<section class="page-head"><div class="wrap"><h1>Events in {{town}}</h1><p>Markets, festivals and community happenings. Imported calendars are refreshed on a schedule.</p></div></section>
+<section class="wrap section">
+<div class="featured-events"><!--events:featured--><!--/events:featured--></div>
+<aside class="sponsor-banner" aria-label="Town sponsor"><a href="{{root}}sponsor/"><img src="{{root}}assets/img/sponsor.svg" alt="{{sponsor}} logo" width="180" height="60" loading="lazy"></a><p>Events brought to you by {{sponsor}}</p><a class="more" href="{{root}}sponsor/">About our sponsor</a></aside>
+<h2>Calendar</h2><div class="calendar" id="calendar" hidden></div>
+<div class="chips" role="group" aria-label="Show"><button type="button" class="chip" data-source-filter="all" aria-pressed="true">All events</button><button type="button" class="chip" data-source-filter="local" aria-pressed="false">Added locally</button><button type="button" class="chip" data-source-filter="imported" aria-pressed="false">Imported</button></div>
+<p class="day-filter" hidden></p>
+<!--events:months--><!--/events:months--><p class="empty" id="no-events" hidden>No events to show for this selection.</p>
+</section>
+<section class="section band" id="submit"><div class="wrap narrow"><h2>Submit your event</h2><p>Send us the details and we will check them before they appear. Want it highlighted? Ask about <a href="{{root}}advertise/">event promotion</a>.</p>
+<form class="form" data-form="event" data-subject="Event submission">
+<label>Event name<input name="Event name" required maxlength="100"></label>
+<div class="two-col"><label>Date<input type="date" name="Date" required></label><label>Start time<input type="time" name="Start time"></label></div>
+<label>Venue<input name="Venue" required maxlength="120"></label>
+<label>Short description<textarea name="Description" rows="4" required maxlength="500"></textarea></label>
+<label>Link (optional)<input type="url" name="Link" placeholder="https://"></label>
+<div class="two-col"><label>Your name<input name="Your name" required autocomplete="name"></label><label>Your phone<input type="tel" name="Phone" required autocomplete="tel"></label></div>
+<label class="check"><input type="checkbox" name="Promote" value="Yes"> I am interested in event promotion</label>
+<button class="btn btn-gold">Send event</button><p class="form-status" role="status"></p></form></div></section>
+</main>

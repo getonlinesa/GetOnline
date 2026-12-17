@@ -1,0 +1,41 @@
+{
+ "slug": "sample-business-hillside-cellar",
+ "name": "Sample Business: Hillside Cellar",
+ "category": "Do",
+ "tagline": "Wines from the slopes above the valley.",
+ "about": "Sample text. A small cellar on the hillside with tastings on the stoep and views across the valley. Replace this with the business's own words.",
+ "services": [
+  "Sample wine tasting",
+  "Sample platters",
+  "Sample vineyard walk"
+ ],
+ "photos": [
+  "/assets/businesses/sample-business-hillside-cellar/placeholder-1.webp",
+  "/assets/businesses/sample-business-hillside-cellar/placeholder-2.webp",
+  "/assets/businesses/sample-business-hillside-cellar/placeholder-3.webp"
+ ],
+ "hours": {
+  "Mon-Fri": "08:00-17:00",
+  "Sat": "09:00-13:00",
+  "Sun": "Closed"
+ },
+ "phone": "+27000000000",
+ "whatsapp": "+27000000000",
+ "email": "sample@example.com",
+ "address": "Sample address, Bonnievale",
+ "geo": {
+  "lat": -33.9291,
+  "lng": 20.1027
+ },
+ "booking": {
+  "methods": [
+   "whatsapp"
+  ],
+  "type": "tickets",
+  "externalUrl": null
+ },
+ "featured": {
+  "active": false,
+  "until": null
+ }
+}

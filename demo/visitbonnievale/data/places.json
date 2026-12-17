@@ -1,0 +1,50 @@
+[
+ {
+  "id": "sample-place-river-picnic-lawn",
+  "name": "Sample Place: River Picnic Lawn",
+  "type": "Attraction",
+  "address": "Sample address, Bonnievale",
+  "geo": {
+   "lat": -33.9337,
+   "lng": 20.1044
+  },
+  "image": "/assets/img/river-2.svg",
+  "blurb": "SAMPLE text. Willow shade and a grassy bank on the Breede."
+ },
+ {
+  "id": "sample-place-vineyard-lookout",
+  "name": "Sample Place: Vineyard Lookout",
+  "type": "Attraction",
+  "address": "Sample address, Bonnievale",
+  "geo": {
+   "lat": -33.9237,
+   "lng": 20.0974
+  },
+  "image": "/assets/img/outdoors-1.svg",
+  "blurb": "SAMPLE text. A view over the vineyards to both mountain ranges."
+ },
+ {
+  "id": "sample-place-canal-walk",
+  "name": "Sample Place: Canal Walk",
+  "type": "Attraction",
+  "address": "Sample address, Bonnievale",
+  "geo": {
+   "lat": -33.9287,
+   "lng": 20.1054
+  },
+  "image": "/assets/img/river-0.svg",
+  "blurb": "SAMPLE text. A flat path along one of the old irrigation canals."
+ },
+ {
+  "id": "sample-place-heritage-corner",
+  "name": "Sample Place: Heritage Corner",
+  "type": "Attraction",
+  "address": "Sample address, Bonnievale",
+  "geo": {
+   "lat": -33.9292,
+   "lng": 20.1006
+  },
+  "image": "/assets/img/history-3.svg",
+  "blurb": "SAMPLE text. A few of the town's older buildings on one short street."
+ }
+]

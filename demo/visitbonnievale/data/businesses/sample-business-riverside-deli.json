@@ -1,0 +1,41 @@
+{
+ "slug": "sample-business-riverside-deli",
+ "name": "Sample Business: Riverside Deli",
+ "category": "Eat",
+ "tagline": "Lunch boards, picnic baskets and local cheese.",
+ "about": "Sample text. A deli and lunch spot with cheese boards, fresh bread and picnic baskets to take to the river. Replace this with the business's own words.",
+ "services": [
+  "Sample lunch boards",
+  "Sample picnic baskets",
+  "Sample local cheese"
+ ],
+ "photos": [
+  "/assets/businesses/sample-business-riverside-deli/placeholder-1.webp",
+  "/assets/businesses/sample-business-riverside-deli/placeholder-2.webp",
+  "/assets/businesses/sample-business-riverside-deli/placeholder-3.webp"
+ ],
+ "hours": {
+  "Mon": "Closed",
+  "Tue-Sat": "08:30-21:00",
+  "Sun": "09:00-15:00"
+ },
+ "phone": "+27000000000",
+ "whatsapp": "+27000000000",
+ "email": "sample@example.com",
+ "address": "Sample address, Bonnievale",
+ "geo": {
+  "lat": -33.9313,
+  "lng": 20.1001
+ },
+ "booking": {
+  "methods": [
+   "whatsapp"
+  ],
+  "type": "table",
+  "externalUrl": null
+ },
+ "featured": {
+  "active": true,
+  "until": "2027-03-31"
+ }
+}

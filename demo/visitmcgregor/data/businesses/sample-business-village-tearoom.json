@@ -1,0 +1,41 @@
+{
+ "slug": "sample-business-village-tearoom",
+ "name": "Sample Business: Village Tearoom",
+ "category": "Eat",
+ "tagline": "Scones, coffee and a shady stoep on the main road.",
+ "about": "Sample text. A tearoom in an old cottage, with home baking, light lunches and tables under the trees. Replace this with the business's own words.",
+ "services": [
+  "Sample breakfast",
+  "Sample cake of the day",
+  "Sample light lunches"
+ ],
+ "photos": [
+  "/assets/businesses/sample-business-village-tearoom/placeholder-1.webp",
+  "/assets/businesses/sample-business-village-tearoom/placeholder-2.webp",
+  "/assets/businesses/sample-business-village-tearoom/placeholder-3.webp"
+ ],
+ "hours": {
+  "Mon-Fri": "08:00-17:00",
+  "Sat": "09:00-13:00",
+  "Sun": "Closed"
+ },
+ "phone": "+27000000000",
+ "whatsapp": "+27000000000",
+ "email": "sample@example.com",
+ "address": "Sample address, McGregor",
+ "geo": {
+  "lat": -33.948,
+  "lng": 19.8276
+ },
+ "booking": {
+  "methods": [
+   "whatsapp"
+  ],
+  "type": "table",
+  "externalUrl": null
+ },
+ "featured": {
+  "active": true,
+  "until": "2027-03-31"
+ }
+}

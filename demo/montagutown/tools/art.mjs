@@ -28,7 +28,7 @@ async function files(dir) {
   const out = [];
   for (const e of await readdir(dir)) {
     const p = join(dir, e);
-    if ((await stat(p)).isDirectory()) out.push(...await files(p));
+    if ((await stat(p)).isDirectory()) { if (e !== 'stops') out.push(...await files(p)); }
     else if (e.endsWith('.svg') && !['favicon.svg'].includes(e)) out.push(p);
   }
   return out;

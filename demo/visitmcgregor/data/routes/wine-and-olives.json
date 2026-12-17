@@ -1,0 +1,59 @@
+{
+ "slug": "wine-and-olives",
+ "title": "McGregor wine and olives",
+ "seoTitle": "McGregor wine and olives day | Visit McGregor",
+ "intro": "A slow farm day around the village: a small-batch winery, a farm visit and lunch at Rhebokskraal Olive Estate, then a sunset tasting with a mountain view.",
+ "description": "A wine and olive day near McGregor: a small cellar, a farm visit at Rhebokskraal Olive Estate and a tasting with a view.",
+ "goodFor": [
+  "Food and wine",
+  "Couples"
+ ],
+ "heroImage": {
+  "src": "/assets/routes/wine-and-olives/placeholder-hero.webp",
+  "alt": "Placeholder artwork of olive trees and vines below the mountains",
+  "placeholder": true
+ },
+ "stops": [
+  {
+   "businessSlug": "sample-business-kloof-road-winery",
+   "featured": false,
+   "name": "Sample Business: Kloof Road Winery",
+   "town": "McGregor",
+   "type": "Winery",
+   "geo": null,
+   "note": "SAMPLE stop: not a real business.",
+   "suggestedTime": "10:00"
+  },
+  {
+   "businessSlug": null,
+   "featured": false,
+   "name": "Rhebokskraal Olive Estate",
+   "town": "McGregor",
+   "type": "Olive farm",
+   "geo": null,
+   "geoTodo": "TODO: olive estate near McGregor. Look up on Google Maps.",
+   "note": "An olive farm with grove walks, olive tastings and farm meals. Visits by appointment.",
+   "days": "Mon–Sat, by appointment",
+   "suggestedTime": "11:30"
+  },
+  {
+   "businessSlug": "sample-business-mountain-view-cellar",
+   "featured": false,
+   "name": "Sample Business: Mountain View Cellar",
+   "town": "McGregor",
+   "type": "Winery",
+   "geo": null,
+   "note": "SAMPLE stop: not a real business.",
+   "suggestedTime": "15:00"
+  }
+ ],
+ "featuredStops": {
+  "max": 2,
+  "entries": []
+ },
+ "tips": [],
+ "sources": [
+  "https://tourismmcgregor.co.za/listing/rhebokskraal-olive-estate-tour/",
+  "https://tourismmcgregor.co.za/"
+ ]
+}

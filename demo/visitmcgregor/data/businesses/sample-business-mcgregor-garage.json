@@ -1,0 +1,41 @@
+{
+ "slug": "sample-business-mcgregor-garage",
+ "name": "Sample Business: Valley Road Garage",
+ "category": "Services",
+ "tagline": "Tyres, batteries and quick repairs.",
+ "about": "Sample text. A small garage for tyres, batteries and quick fixes before the drive home. Replace this with the business's own words.",
+ "services": [
+  "Sample tyre repairs",
+  "Sample batteries",
+  "Sample services"
+ ],
+ "photos": [
+  "/assets/businesses/sample-business-mcgregor-garage/placeholder-1.webp",
+  "/assets/businesses/sample-business-mcgregor-garage/placeholder-2.webp",
+  "/assets/businesses/sample-business-mcgregor-garage/placeholder-3.webp"
+ ],
+ "hours": {
+  "Mon-Fri": "08:00-17:00",
+  "Sat": "09:00-13:00",
+  "Sun": "Closed"
+ },
+ "phone": "+27000000000",
+ "whatsapp": "+27000000000",
+ "email": "sample@example.com",
+ "address": "Sample address, McGregor",
+ "geo": {
+  "lat": -33.9447,
+  "lng": 19.8302
+ },
+ "booking": {
+  "methods": [
+   "whatsapp"
+  ],
+  "type": "appointment",
+  "externalUrl": null
+ },
+ "featured": {
+  "active": false,
+  "until": null
+ }
+}

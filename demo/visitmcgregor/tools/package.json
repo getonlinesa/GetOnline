@@ -1,0 +1,14 @@
+{
+  "name": "visit-town-tools",
+  "private": true,
+  "type": "module",
+  "description": "Build tools for the Visit <Town> sites. The build has no dependencies; sharp is only needed to convert photos.",
+  "scripts": {
+    "images": "node images.mjs",
+    "build": "node build.mjs",
+    "check": "node build.mjs --check"
+  },
+  "devDependencies": {
+    "sharp": "^0.34.0"
+  }
+}

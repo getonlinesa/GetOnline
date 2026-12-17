@@ -1,0 +1,236 @@
+{
+ "id": "bonnievale",
+ "town": "Bonnievale",
+ "siteName": "Visit Bonnievale",
+ "domain": "https://visitbonnievale.co.za",
+ "region": "Western Cape",
+ "previewNoindex": true,
+ "sampleMode": true,
+ "centre": {
+  "lat": -33.9297,
+  "lng": 20.1014
+ },
+ "paletteChoice": "river",
+ "palettes": {
+  "river": {
+   "label": "Breede River: river blue, vine green and cheese yellow",
+   "palette": {
+    "primary": "#2d5068",
+    "primaryDark": "#1d3647",
+    "accent": "#62702c",
+    "accentDark": "#46511e",
+    "highlight": "#e6c158",
+    "background": "#f6f6f1",
+    "surface": "#ffffff",
+    "ink": "#1e2328",
+    "muted": "#58606a",
+    "sky": "#e6e3cf",
+    "mountain": "#7f97a6",
+    "leaf": "#7f9a4c"
+   },
+   "art": {
+    "sky": "#e6e3cf",
+    "sun": "#e6c158",
+    "mountain": "#7f97a6",
+    "ridge": "#24333e",
+    "field": "#7f9a4c",
+    "rows": "#2d5068",
+    "accent": "#62702c"
+   },
+   "logo": {
+    "background": "#2d5068",
+    "mountain": "#ffffff",
+    "letterColour": "#e6c158"
+   },
+   "themeColour": "#2d5068"
+  },
+  "harvest": {
+   "label": "Harvest: olive, copper and wheat, like the farmland after picking",
+   "palette": {
+    "primary": "#4d5228",
+    "primaryDark": "#35391b",
+    "accent": "#a8692b",
+    "accentDark": "#7a4c1e",
+    "highlight": "#e8cf86",
+    "background": "#faf7ef",
+    "surface": "#ffffff",
+    "ink": "#25241b",
+    "muted": "#625f50",
+    "sky": "#f0e2c2",
+    "mountain": "#a08f74",
+    "leaf": "#8c9850"
+   },
+   "art": {
+    "sky": "#f0e2c2",
+    "sun": "#e8cf86",
+    "mountain": "#a08f74",
+    "ridge": "#33321f",
+    "field": "#8c9850",
+    "rows": "#4d5228",
+    "accent": "#a8692b"
+   },
+   "logo": {
+    "background": "#4d5228",
+    "mountain": "#ffffff",
+    "letterColour": "#e8cf86"
+   },
+   "themeColour": "#4d5228"
+  }
+ },
+ "logo": {
+  "letter": "B",
+  "background": "#2d5068",
+  "mountain": "#ffffff",
+  "letterColour": "#e6c158"
+ },
+ "themeColour": "#2d5068",
+ "heroImage": "/assets/img/hero.svg",
+ "sponsor": {
+  "name": "[Sponsor]",
+  "logo": "/assets/img/sponsor.svg",
+  "page": "/sponsor/"
+ },
+ "whatsapp": "27727535744",
+ "whatsappDisplay": "072 753 5744",
+ "nav": [
+  {
+   "label": "Routes",
+   "href": "/routes/"
+  },
+  {
+   "label": "Directory",
+   "href": "/directory/"
+  },
+  {
+   "label": "Events",
+   "href": "/events/"
+  },
+  {
+   "label": "Things to do",
+   "href": "/things-to-do/"
+  },
+  {
+   "label": "My Day",
+   "href": "/my-day/"
+  },
+  {
+   "label": "Advertise",
+   "href": "/advertise/"
+  }
+ ],
+ "reservedSlugs": [
+  "directory",
+  "events",
+  "my-day",
+  "advertise",
+  "sponsor",
+  "things-to-do",
+  "assets",
+  "data",
+  "feeds",
+  "tools",
+  "stats",
+  "fonts",
+  "img",
+  "sitemap.xml",
+  "robots.txt",
+  "404",
+  "routes"
+ ],
+ "endpoints": {
+  "track": "",
+  "booking": "",
+  "turnstileSiteKey": ""
+ },
+ "upsell": {
+  "text": "Want a website and domain of your own? Get Online SA builds them in about 48 hours.",
+  "url": "https://getonlinesa.co.za"
+ },
+ "routes": {
+  "maxFeaturedStops": 2,
+  "stripCount": 5,
+  "order": [
+   "wine-and-cheese",
+   "breede-river-day",
+   "r317-goudmyn-to-robertson"
+  ]
+ },
+ "nearby": [
+  {
+   "id": "robertson",
+   "town": "Robertson",
+   "siteName": "Visit Robertson",
+   "domain": "https://visitrobertson.co.za",
+   "folder": "../visitrobertson"
+  },
+  {
+   "id": "montagu",
+   "town": "Montagu",
+   "siteName": "Visit Montagu",
+   "domain": "https://montagutown.co.za",
+   "folder": "../montagutown"
+  },
+  {
+   "id": "mcgregor",
+   "town": "McGregor",
+   "siteName": "Visit McGregor",
+   "domain": "https://visitmcgregor.co.za",
+   "folder": "../visitmcgregor"
+  }
+ ],
+ "text": {
+  "homeTitle": "Visit Bonnievale: wine, cheese and the Breede River",
+  "homeDescription": "Visit Bonnievale on the Breede River: wine estates, cheese, river cruises and kayaking between the Langeberg and Riviersonderend. Plan your day free.",
+  "heroTitle": "Visit Bonnievale: wine, cheese and the river",
+  "heroIntro": "Vineyards and green farmland along the Breede, with mountains on both sides. Find where to taste, stay and paddle, then plan your day in a few taps.",
+  "about": [
+   "SAMPLE text. Bonnievale is a farming town on the Breede River, set between the Langeberg to the north and the Riviersonderend mountains to the south. River water and a web of canals keep the valley green through the dry Karoo-edge summers.",
+   "Wine estates and cellars line the river roads, the town is known for its cheese, and the river itself is for cruising, paddling and fishing. This paragraph is placeholder copy to be replaced with the town's own story."
+  ],
+  "thingsDescription": "Wine estates, cheese, river cruises, kayaking and fishing on the Breede River in and around Bonnievale.",
+  "thingsIntro": [
+   "SAMPLE text. A Bonnievale day usually swings between the cellars and the river: a tasting in the morning, a picnic or a cruise in the afternoon, and a cheese stop on the way home.",
+   "The R317 links the town to Robertson through a string of wine farms. This paragraph is placeholder copy to be replaced with the town's own story."
+  ],
+  "thingsSections": [
+   {
+    "id": "wine",
+    "title": "Wine and cheese",
+    "image": "/assets/routes/wine-and-cheese/hero-800.webp",
+    "paragraphs": [
+     "SAMPLE text. Estates and co-operative cellars sit on both sides of the river, and Bonnievale is home to cheese makers large and small. Pair the two in one easy day.",
+     "Check tasting times with each venue before you go."
+    ],
+    "link": {
+     "label": "See things to do",
+     "href": "directory/?cat=Do"
+    },
+    "alt": "Vineyard rows near Bonnievale",
+    "credit": "Azwi, CC BY-SA 3.0",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Weltervrede_vineyards_-_panoramio.jpg"
+   },
+   {
+    "id": "river",
+    "title": "On the Breede River",
+    "image": "/assets/routes/breede-river-day/hero-800.webp",
+    "paragraphs": [
+     "SAMPLE text. The Breede is slow and wide here. Take a river cruise, hire a kayak or a canoe, or find a shady bank for a picnic and a fishing rod."
+    ],
+    "alt": "A canoe on the Breede River at Bonnievale",
+    "credit": "Carosaun, CC BY-SA 4.0",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:On_the_Breede_River_in_Bonnievale.jpg"
+   },
+   {
+    "id": "route",
+    "title": "The R317 to Robertson",
+    "image": "/assets/routes/r317-goudmyn-to-robertson/hero-800.webp",
+    "paragraphs": [
+     "SAMPLE text. The R317 runs west from Bonnievale to Robertson through vineyards and past well-known cellars. It makes an easy half-day drive with a stop or two along the way."
+    ],
+    "alt": "Vineyards and the river beside the road to Bonnievale",
+    "credit": "Danie van der Merwe, CC BY 2.0",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Road_ashton_bonnievale.jpg"
+   }
+  ]
+ }
+}

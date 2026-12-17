@@ -93,7 +93,7 @@ Only business or route, event, date and method are recorded: no personal data.
   (`endpoints.booking`, `endpoints.turnstileSiteKey`).
 
 ## Clone for another town (McGregor, Bonnievale, ...)
-Montagu (`demo/montagutown/`) was cloned this way. Every page comes from `templates/` plus the town's data files,
+Montagu (`demo/montagutown/`), McGregor (`demo/visitmcgregor/`) and Bonnievale (`demo/visitbonnievale/`) were cloned this way. Every page comes from `templates/` plus the town's data files,
 so a new town needs data, not HTML edits.
 1. **Copy the folder.** Copy `demo/montagutown/` to e.g. `demo/visitmcgregor/`. Delete the built output (the
    `sample-business-*/`, `routes/` and `feeds/` folders, `assets/businesses/`, `assets/routes/`) and the old
@@ -114,6 +114,9 @@ so a new town needs data, not HTML edits.
    `node tools/art.mjs` (recolours the artwork to the chosen palette), `cd tools && npm run images` (WebP photos),
    `node tools/build.mjs`. Then rebuild the neighbours so their Nearby towns links pick up the new town.
 5. **Add the town** to the loop in `.github/workflows/visit-towns-rebuild.yml`.
+6. **Keep business slugs unique across towns.** A shared `#plan=` link looks stops up by id, so two towns with the
+   same `sample-business-...` slug would open the wrong page. Real places on routes (`place-...`) may repeat: the same
+   place should have the same id everywhere.
 
 Keep `tools/`, `templates/` and the shared files in `assets/` (`app.js`, `planner.js`, `routes.js`, `track.js`,
 CSS) identical across towns: change them in one folder and copy them to the others. Don't copy `assets/img/`
@@ -140,6 +143,12 @@ The My Day plan format and `#plan=` links are the same on every town site, so a 
      My Day and Google Maps (by name) but is left off the schematic map.
    - `businessSlug`: if the stop has a business page, put its slug here. The stop then links to that page and the
      page shows "Part of the [route]". Stops without a page get the id `place-<name>` automatically.
+   - `photo` (optional): a real photo of the place, shown beside the stop. Put the original in
+     `data/route-photos/<route-slug>/` (e.g. `stop-cogmanskloof.jpg`), run `npm run images` in `tools/`, then add
+     `"photo": { "src": "/assets/routes/<route-slug>/stop-cogmanskloof.webp", "alt": "What the photo shows",
+     "credit": "Photographer name (licence)" }`. Only use photos you took, were given permission for, or that carry
+     a licence allowing reuse (e.g. CC BY on Wikimedia Commons, credited as the licence asks). Business stops use
+     the business page's first photo automatically. Stops with no photo show an empty "Photo coming soon" slot.
 4. **Featured stops (paid).** Set `"featured": true` on the stop and add it to `featuredStops.entries` with an end
    date: `{ "businessSlug": "sample-business-vineyard-bistro", "until": "2027-03-31" }`. At most 2 per route
    (`routes.maxFeaturedStops` in `data/site.json`). After the `until` date the stop disappears from the route, the

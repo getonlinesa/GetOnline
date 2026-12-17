@@ -34,6 +34,7 @@
 .rt-hero-img{margin:0;position:relative;border-radius:18px;overflow:hidden;box-shadow:0 2px 14px #0000001a}
 .rt-hero-img img{width:100%;aspect-ratio:16/10;object-fit:cover}
 .rt-hero-img figcaption,.rt-card-img+figcaption{position:absolute;right:.6rem;bottom:.6rem;background:#000000b3;color:#fff;font-size:.75rem;padding:.15rem .5rem;border-radius:6px}
+.rt-hero-img figcaption a{color:#fff}
 .rt-kicker{margin:0 0 .3rem;color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.8rem}
 .rt-intro{font-size:1.08rem;max-width:60ch}
 .rt-hero .rt-tags{margin-bottom:.7rem}
@@ -67,6 +68,13 @@
 .rt-check{font-size:.88rem;background:color-mix(in srgb,var(--sky) 30%,#fff);border-radius:8px;padding:.35rem .6rem}
 .rt-stop .actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.4rem}
 .rt-stop .btn{padding:.45rem .85rem;font-size:.86rem;min-height:40px}
+.rt-list{container-type:inline-size}
+.rt-stop-photo{grid-column:2;margin:0;position:relative}
+.rt-stop-photo img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:12px;background:color-mix(in srgb,var(--sky) 45%,#fff)}
+.rt-stop-photo figcaption{color:var(--muted);font-size:.72rem;line-height:1.3;margin-top:.3rem}
+.rt-stop-photo figcaption a{color:inherit}
+.rt-stop-photo.is-empty{border-radius:12px;background:color-mix(in srgb,var(--sky) 45%,#fff);display:grid;place-content:center;justify-items:center;gap:.4rem;color:var(--muted);font-size:.85rem;text-align:center;padding:1rem;border:2px dashed color-mix(in srgb,var(--muted) 35%,transparent);aspect-ratio:auto;min-height:7rem}
+@container (min-width:520px){.rt-stop{grid-template-columns:2.4rem 1fr 36%}.rt-stop-photo{grid-column:3;grid-row:1;align-self:start}}
 
 .rt-map{margin:0 0 1.25rem}
 .rt-map svg{width:100%;height:auto;display:block;border-radius:16px;box-shadow:0 2px 14px #00000014}
@@ -107,3 +115,17 @@
 @media(max-width:600px){.book-list .fine{text-align:left}}
 .routes-start{padding-bottom:0}
 
+
+/* Stop pictures that flip from the illustration to the real photo */
+.rt-flip-card{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;perspective:900px;aspect-ratio:4/3;border-radius:12px}
+.rt-flip-card:focus-visible{outline:3px solid var(--highlight);outline-offset:3px}
+.rt-flip-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;overflow:hidden;transition:transform .6s cubic-bezier(.3,.7,.3,1)}
+.rt-flip-card{position:relative}
+.rt-flip-face img{height:100%}
+.rt-flip-back{transform:rotateY(180deg)}
+.rt-flip-hint{position:absolute;right:.5rem;bottom:.5rem;display:grid;place-items:center;width:2.1rem;height:2.1rem;background:#000000a6;color:#fff;border-radius:50%}
+@media(hover:hover){.rt-flip-card:hover .rt-flip-front{transform:rotateY(-180deg)}.rt-flip-card:hover .rt-flip-back{transform:rotateY(0)}}
+.rt-flip-card[aria-pressed=true] .rt-flip-front{transform:rotateY(-180deg)}
+.rt-flip-card[aria-pressed=true] .rt-flip-back{transform:rotateY(0)}
+@media(hover:hover){.rt-flip-card[aria-pressed=true]:hover .rt-flip-front{transform:rotateY(0)}.rt-flip-card[aria-pressed=true]:hover .rt-flip-back{transform:rotateY(180deg)}}
+@media(prefers-reduced-motion:reduce){.rt-flip-face{transition:opacity .3s;transform:none!important}.rt-flip-back{opacity:0}.rt-flip-card[aria-pressed=true] .rt-flip-back{opacity:1}@media(hover:hover){.rt-flip-card:hover .rt-flip-back{opacity:1}}}

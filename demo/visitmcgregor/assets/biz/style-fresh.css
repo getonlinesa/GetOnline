@@ -1,0 +1,27 @@
+/* Fresh: cafés, bakeries, delis, boutiques. Light and bright, soft rounded shapes, blobs and wavy dividers. */
+.bz--fresh{--r:28px;background:radial-gradient(60rem 30rem at 110% -10%,color-mix(in srgb,var(--a) 22%,transparent),transparent 70%),radial-gradient(50rem 30rem at -20% 10%,color-mix(in srgb,var(--p) 10%,transparent),transparent 70%),var(--bg)}
+.bz--fresh h1{font-weight:800;letter-spacing:-.02em}
+.bz--fresh h2{font-weight:800;letter-spacing:-.01em}
+.bz--fresh h2 .ic{background:color-mix(in srgb,var(--a) 30%,var(--bg));border-radius:50%;padding:.3rem;width:1.6em;height:1.6em}
+.bz--fresh .bz-cat{background:color-mix(in srgb,var(--a) 25%,var(--bg));color:var(--p);padding:.4rem .9rem;border-radius:99px;letter-spacing:.08em}
+.bz--fresh .bz-highlights li{background:#fff;border:0;box-shadow:0 4px 14px -6px #0003}
+.bz--fresh .bz-track{border-radius:var(--r)}
+.bz--fresh.hero--logo .bz-gallery{margin-top:.5rem}
+.bz--fresh .bz-act{border-width:0;background:#fff;box-shadow:0 4px 14px -6px #0004}
+.bz--fresh .bz-act.act-book{background:var(--p);color:var(--on-p)}
+@media(max-width:759px){.bz--fresh .bz-act{box-shadow:none;background:none}.bz--fresh .bz-actions{border-radius:22px 22px 0 0}}
+.bz--fresh .bz-body>*{position:relative}
+.bz--fresh .bz-about{text-align:center}
+.bz--fresh .bz-about .bz-sec-in{margin:auto}
+.bz--fresh .bz-about h2{justify-content:center}
+.bz--fresh .bz-lede{margin-inline:auto}
+.bz--fresh .bz-quote{display:inline-block;background:var(--a);color:var(--on-a);padding:1.1rem 1.6rem;border-radius:48% 52% 45% 55%/60% 55% 45% 40%;font-size:1.3rem;transform:rotate(-1.5deg)}
+.bz--fresh .bz-offer,.bz--fresh .bz-services{background:#fff;border-radius:36px;padding:clamp(1.5rem,4vw,2.5rem);box-shadow:0 18px 40px -28px #0005}
+.bz--fresh .bz-offer::before{content:"";position:absolute;width:120px;height:120px;right:-30px;top:-40px;background:var(--a);opacity:.35;border-radius:62% 38% 55% 45%/45% 55% 45% 55%;z-index:-1}
+.bz--fresh .bz-sec-in{max-width:none}
+.bz--fresh .bz-item{border-bottom:2px dashed color-mix(in srgb,var(--a) 45%,transparent)}
+.bz--fresh .bz-price{background:color-mix(in srgb,var(--a) 28%,#fff);padding:.15rem .7rem;border-radius:99px}
+.bz--fresh .bz-ticks li{background:color-mix(in srgb,var(--p) 6%,#fff);padding:.7rem .9rem;border-radius:18px}
+.bz--fresh .bz-card{background:#fff;box-shadow:0 18px 40px -28px #0005}
+.bz--fresh .bz-info::before{content:"";position:absolute;left:-1rem;right:-1rem;top:-1.6rem;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 16'%3E%3Cpath d='M0 8q10-8 20 0t20 0' fill='none' stroke='%23e0a039' stroke-width='3'/%3E%3C/svg%3E") repeat-x/40px 16px;opacity:.7}
+.bz--fresh .bz-map{border-radius:var(--r)}

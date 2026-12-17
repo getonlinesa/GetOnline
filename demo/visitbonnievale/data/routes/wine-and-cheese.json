@@ -1,0 +1,69 @@
+{
+ "slug": "wine-and-cheese",
+ "title": "Bonnievale wine and cheese",
+ "seoTitle": "Bonnievale wine and cheese day | Visit Bonnievale",
+ "intro": "Taste your way through the valley: a wine estate on the river road, a cheese tasting, a deli lunch and an afternoon cellar with a view.",
+ "description": "A wine and cheese day in Bonnievale: a riverside estate, a cheese tasting, a deli lunch and a hillside cellar.",
+ "goodFor": [
+  "Food and wine",
+  "Couples"
+ ],
+ "heroImage": {
+  "src": "/assets/routes/wine-and-cheese/hero.webp",
+  "alt": "Vineyard rows near Bonnievale with the mountains behind",
+  "credit": "Azwi, CC BY-SA 3.0",
+  "creditUrl": "https://commons.wikimedia.org/wiki/File:Weltervrede_vineyards_-_panoramio.jpg",
+  "placeholder": false
+ },
+ "stops": [
+  {
+   "businessSlug": "sample-business-riverside-wine-estate",
+   "featured": false,
+   "name": "Sample Business: Riverside Wine Estate",
+   "town": "Bonnievale",
+   "type": "Wine estate",
+   "geo": null,
+   "note": "SAMPLE stop: not a real business.",
+   "suggestedTime": "10:00"
+  },
+  {
+   "businessSlug": "sample-business-cheese-tasting-room",
+   "featured": false,
+   "name": "Sample Business: Cheese Tasting Room",
+   "town": "Bonnievale",
+   "type": "Cheese shop",
+   "geo": null,
+   "note": "SAMPLE stop: not a real business.",
+   "suggestedTime": "11:30"
+  },
+  {
+   "businessSlug": "sample-business-riverside-deli",
+   "featured": false,
+   "name": "Sample Business: Riverside Deli",
+   "town": "Bonnievale",
+   "type": "Deli",
+   "geo": null,
+   "note": "SAMPLE stop: not a real business.",
+   "suggestedTime": "12:30"
+  },
+  {
+   "businessSlug": "sample-business-hillside-cellar",
+   "featured": false,
+   "name": "Sample Business: Hillside Cellar",
+   "town": "Bonnievale",
+   "type": "Winery",
+   "geo": null,
+   "note": "SAMPLE stop: not a real business.",
+   "suggestedTime": "14:30"
+  }
+ ],
+ "featuredStops": {
+  "max": 2,
+  "entries": []
+ },
+ "tips": [],
+ "sources": [
+  "https://www.robertsonr62.com/bonnievale",
+  "https://www.sa-venues.com/attractionswc/bonnievale.php"
+ ]
+}

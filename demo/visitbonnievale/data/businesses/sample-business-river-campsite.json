@@ -1,0 +1,39 @@
+{
+ "slug": "sample-business-river-campsite",
+ "name": "Sample Business: River Campsite",
+ "category": "Stay",
+ "tagline": "Shady camping on the Breede.",
+ "about": "Sample text. Grassy sites under the trees beside the river, with a slipway for canoes. Replace this with the business's own words.",
+ "services": [
+  "Sample camp sites",
+  "Sample slipway",
+  "Sample ablutions"
+ ],
+ "photos": [
+  "/assets/businesses/sample-business-river-campsite/placeholder-1.webp",
+  "/assets/businesses/sample-business-river-campsite/placeholder-2.webp",
+  "/assets/businesses/sample-business-river-campsite/placeholder-3.webp"
+ ],
+ "hours": {
+  "Daily": "07:00-20:00"
+ },
+ "phone": "+27000000000",
+ "whatsapp": "+27000000000",
+ "email": "sample@example.com",
+ "address": "Sample address, Bonnievale",
+ "geo": {
+  "lat": -33.9313,
+  "lng": 20.1014
+ },
+ "booking": {
+  "methods": [
+   "whatsapp"
+  ],
+  "type": "room",
+  "externalUrl": null
+ },
+ "featured": {
+  "active": false,
+  "until": null
+ }
+}

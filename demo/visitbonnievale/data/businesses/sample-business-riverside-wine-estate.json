@@ -1,0 +1,41 @@
+{
+ "slug": "sample-business-riverside-wine-estate",
+ "name": "Sample Business: Riverside Wine Estate",
+ "category": "Do",
+ "tagline": "Tastings among the vines on the river road.",
+ "about": "Sample text. A family estate with a tasting room overlooking the vineyards and the river. Replace this with the business's own words.",
+ "services": [
+  "Sample wine tasting",
+  "Sample cellar tour",
+  "Sample cheese pairing"
+ ],
+ "photos": [
+  "/assets/businesses/sample-business-riverside-wine-estate/placeholder-1.webp",
+  "/assets/businesses/sample-business-riverside-wine-estate/placeholder-2.webp",
+  "/assets/businesses/sample-business-riverside-wine-estate/placeholder-3.webp"
+ ],
+ "hours": {
+  "Mon-Fri": "08:00-17:00",
+  "Sat": "09:00-13:00",
+  "Sun": "Closed"
+ },
+ "phone": "+27000000000",
+ "whatsapp": "+27000000000",
+ "email": "sample@example.com",
+ "address": "Sample address, Bonnievale",
+ "geo": {
+  "lat": -33.9302,
+  "lng": 20.1027
+ },
+ "booking": {
+  "methods": [
+   "whatsapp"
+  ],
+  "type": "tickets",
+  "externalUrl": null
+ },
+ "featured": {
+  "active": true,
+  "until": "2027-03-31"
+ }
+}

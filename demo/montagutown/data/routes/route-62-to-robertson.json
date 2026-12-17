@@ -16,7 +16,7 @@
  },
  "stops": [
   {
-   "name": "Montagu",
+   "name": "Montagu", "photo": {"src": "/assets/routes/route-62-to-robertson/stop-montagu.webp", "alt": "Whitewashed Victorian houses on the main road in Montagu, with the mountains behind", "credit": "Chris Eason, CC BY 2.0", "creditUrl": "https://commons.wikimedia.org/wiki/File:Montagu_architecture.jpg"},
    "town": "Montagu",
    "type": "Town",
    "businessSlug": null,
@@ -29,7 +29,7 @@
    "featured": false
   },
   {
-   "name": "Cogmanskloof Pass, tunnel and Fort Sidney ruins",
+   "name": "Cogmanskloof Pass, tunnel and Fort Sidney ruins", "photo": {"src": "/assets/routes/route-62-to-robertson/stop-cogmanskloof-tunnel.webp", "alt": "The Cogmanskloof road tunnel through red rock, with the Fort Sidney ruins on the cliff above", "credit": "Col André Kritzinger, CC BY-SA 3.0", "creditUrl": "https://commons.wikimedia.org/wiki/File:Cogmanskloof_Tunnel,_Montagu.jpg"},
    "town": "Between Montagu and Ashton",
    "type": "Mountain pass",
    "businessSlug": null,
@@ -42,7 +42,7 @@
    "featured": false
   },
   {
-   "name": "Ashton",
+   "name": "Ashton", "photo": {"src": "/assets/routes/route-62-to-robertson/stop-ashton.webp", "alt": "A restored black steam locomotive on display beside the main street in Ashton", "credit": "South African Tourism, CC BY 2.0", "creditUrl": "https://commons.wikimedia.org/wiki/File:Locomotive_-_Ashton_-_Western_Cape,_South_Africa_(3880731745).jpg"},
    "town": "Ashton",
    "type": "Town",
    "businessSlug": null,
@@ -55,7 +55,7 @@
    "featured": false
   },
   {
-   "name": "Robertson Museum",
+   "name": "Robertson Museum", "photo": {"src": "/assets/routes/route-62-to-robertson/stop-robertson-museum.webp", "alt": "Druid's Lodge, the thatched 1860 house of the Robertson Museum, under flowering jacarandas on a street corner", "credit": "A3alb, CC BY-SA 4.0", "creditUrl": "https://commons.wikimedia.org/wiki/File:Druid's_Lodge,_Robertson_Museum._Built_in_1860._06.jpg"},
    "town": "Robertson",
    "type": "Museum",
    "businessSlug": null,
