@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Visit Montagu//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:imp-montagu-market-2027-06@montagutown.co.za
+DTSTAMP:20261221T000000Z
+DTSTART:20270605T063000Z
+DTEND:20270605T103000Z
+SUMMARY:Sample event: First Saturday Market
+LOCATION:Sample square\, Montagu
+DESCRIPTION:SAMPLE imported event. Farm produce\, preserves\, bakes and cr
+ afts.\nhttps://montagutown.co.za/events/imp-montagu-market-2027-06/
+URL:https://montagutown.co.za/events/imp-montagu-market-2027-06/
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Visit Montagu//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:sample-kloof-climbing-weekend@montagutown.co.za
+DTSTAMP:20261221T000000Z
+DTSTART:20270320T060000Z
+DTEND:20270321T080000Z
+SUMMARY:Sample event: Kloof Climbing Weekend
+LOCATION:Sample crag\, Montagu
+DESCRIPTION:SAMPLE. Guided climbs for beginners\, talks and a film evening
+ .\nhttps://montagutown.co.za/events/sample-kloof-climbing-weekend/
+URL:https://montagutown.co.za/events/sample-kloof-climbing-weekend/
+END:VEVENT
+END:VCALENDAR

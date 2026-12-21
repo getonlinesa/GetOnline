@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Visit McGregor//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:sample-open-studios-weekend@visitmcgregor.co.za
+DTSTAMP:20261221T000000Z
+DTSTART:20270213T080000Z
+DTEND:20270214T100000Z
+SUMMARY:Sample event: Open Studios Weekend
+LOCATION:Sample studios\, McGregor
+DESCRIPTION:SAMPLE. Village artists and potters open their studios to visi
+ tors.\nhttps://visitmcgregor.co.za/events/sample-open-studios-weekend/
+URL:https://visitmcgregor.co.za/events/sample-open-studios-weekend/
+END:VEVENT
+END:VCALENDAR

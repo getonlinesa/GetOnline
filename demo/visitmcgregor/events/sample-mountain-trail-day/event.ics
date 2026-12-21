@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Visit McGregor//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:sample-mountain-trail-day@visitmcgregor.co.za
+DTSTAMP:20261221T000000Z
+DTSTART:20270320T050000Z
+DTEND:20270320T110000Z
+SUMMARY:Sample event: Mountain Trail Day
+LOCATION:Sample trailhead\, McGregor
+DESCRIPTION:SAMPLE. Short and long walks into the hills\, with a farm brea
+ kfast after.\nhttps://visitmcgregor.co.za/events/sample-mountain-trail-da
+ y/
+URL:https://visitmcgregor.co.za/events/sample-mountain-trail-day/
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Visit McGregor//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:imp-mcgregor-market-2027-04@visitmcgregor.co.za
+DTSTAMP:20261221T000000Z
+DTSTART:20270403T070000Z
+DTEND:20270403T100000Z
+SUMMARY:Sample event: Saturday Craft Market
+LOCATION:Sample square\, McGregor
+DESCRIPTION:SAMPLE imported event. Produce\, bakes and crafts.\nhttps://vi
+ sitmcgregor.co.za/events/imp-mcgregor-market-2027-04/
+URL:https://visitmcgregor.co.za/events/imp-mcgregor-market-2027-04/
+END:VEVENT
+END:VCALENDAR

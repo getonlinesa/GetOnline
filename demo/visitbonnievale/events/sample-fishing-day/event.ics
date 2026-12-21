@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Visit Bonnievale//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:sample-fishing-day@visitbonnievale.co.za
+DTSTAMP:20261221T000000Z
+DTSTART:20270424T050000Z
+DTEND:20270424T110000Z
+SUMMARY:Sample event: Family Fishing Day
+LOCATION:Sample riverbank\, Bonnievale
+DESCRIPTION:SAMPLE. A relaxed day on the river bank for anglers of all age
+ s.\nhttps://visitbonnievale.co.za/events/sample-fishing-day/
+URL:https://visitbonnievale.co.za/events/sample-fishing-day/
+END:VEVENT
+END:VCALENDAR

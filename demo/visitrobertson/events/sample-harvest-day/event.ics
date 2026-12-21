@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Visit Robertson//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:sample-harvest-day@visitrobertson.co.za
+DTSTAMP:20261221T000000Z
+DTSTART:20270306T070000Z
+DTEND:20270306T130000Z
+SUMMARY:Sample event: Harvest Day on the Farm
+LOCATION:Sample farm\, Robertson
+DESCRIPTION:SAMPLE. Grape picking\, stomping and a long table lunch.\nhttp
+ s://visitrobertson.co.za/events/sample-harvest-day/
+URL:https://visitrobertson.co.za/events/sample-harvest-day/
+END:VEVENT
+END:VCALENDAR

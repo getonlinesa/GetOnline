@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Visit McGregor//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:sample-weekly-quiz-night@visitmcgregor.co.za
+DTSTAMP:20261221T000000Z
+DTSTART:20261224T170000Z
+DTEND:20261224T193000Z
+RRULE:FREQ=WEEKLY;BYDAY=TH
+SUMMARY:Sample event: Weekly quiz night
+LOCATION:Sample pub\, McGregor
+DESCRIPTION:SAMPLE weekly special. Teams of up to six\, pub grub specials 
+ and a prize for the winners.\nhttps://visitmcgregor.co.za/events/sample-w
+ eekly-quiz-night/
+URL:https://visitmcgregor.co.za/events/sample-weekly-quiz-night/
+END:VEVENT
+END:VCALENDAR

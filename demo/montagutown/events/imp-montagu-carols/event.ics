@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Visit Montagu//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:imp-montagu-carols@montagutown.co.za
+DTSTAMP:20261221T000000Z
+DTSTART:20261222T170000Z
+DTEND:20261222T183000Z
+SUMMARY:Sample event: Carols on the Square
+LOCATION:Sample square\, Montagu
+DESCRIPTION:SAMPLE imported event. Bring a candle and a camping chair.\nht
+ tps://montagutown.co.za/events/imp-montagu-carols/
+URL:https://montagutown.co.za/events/imp-montagu-carols/
+END:VEVENT
+END:VCALENDAR

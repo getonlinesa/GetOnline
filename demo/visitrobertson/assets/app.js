@@ -1,4 +1,4 @@
-// Shared behaviour: My Day storage, counter, add buttons, filters, calendar and forms.
+// Shared behaviour: My Day storage, counter, add buttons, filters, calendar, event filters and forms.
 (() => {
   const SITE = window.SITE;
   const CATALOG = window.CATALOG;
@@ -125,6 +125,15 @@
     cards.forEach((c) => grid.appendChild(c));
   });
 
+  // ---------- town picker (header "Towns" button) ----------
+  const picker = $('#town-picker');
+  if (picker) {
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('[data-towns]')) { if (picker.showModal) picker.showModal(); else picker.setAttribute('open', ''); }
+      if (e.target.closest('[data-close-towns]') || e.target === picker) { if (picker.close) picker.close(); else picker.removeAttribute('open'); }
+    });
+  }
+
   // ---------- menu ----------
   const menuButton = $('.menu-btn');
   menuButton.addEventListener('click', () => {
@@ -168,14 +177,27 @@
     apply();
   }
 
-  // ---------- events calendar ----------
+  // ---------- events: calendar, week strip and filters ----------
+  // Filters combine: source (local/imported), type of event, Free, This weekend, and one picked day.
+  // type, free, weekend and day are kept in the address (?type=food&free=1) so a filtered list can be shared.
   const calendar = $('#calendar');
   if (calendar) {
     const events = Object.values(CATALOG).filter((c) => c.type === 'Event' && c.endDate >= today);
+    const params = new URLSearchParams(location.search);
     let source = 'all';
-    let day = '';
-    let month = today.slice(0, 7);
-    const matches = (c) => source === 'all' || (source === 'imported') === Boolean(c.source);
+    let type = $(`[data-type-filter="${CSS.escape(params.get('type') || '')}"]`) ? params.get('type') || '' : '';
+    let free = params.get('free') === '1';
+    let weekend = params.get('weekend') === '1';
+    let day = /^\d{4}-\d{2}-\d{2}$/.test(params.get('day') || '') && params.get('day') >= today ? params.get('day') : '';
+    let month = (day || today).slice(0, 7);
+    const addDays = (date, n) => { const x = new Date(`${date}T00:00:00Z`); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
+    // This weekend: Friday to Sunday of this week (from today if it is already the weekend).
+    const dow = new Date(`${today}T00:00:00Z`).getUTCDay();
+    const wkStart = dow === 0 ? today : dow >= 5 ? today : addDays(today, 5 - dow);
+    const wkEnd = dow === 0 ? today : addDays(today, (7 - dow) % 7);
+    const overlaps = (c, from, to) => c.date <= to && c.endDate >= from;
+    const matches = (c) => (source === 'all' || (source === 'imported') === Boolean(c.source))
+      && (!type || c.cat === type) && (!free || c.free) && (!weekend || overlaps(c, wkStart, wkEnd));
     const on = (date) => events.filter((c) => matches(c) && c.date <= date && c.endDate >= date);
     const shiftMonth = (value, by) => {
       const d = new Date(`${value}-01T00:00:00Z`);
@@ -183,7 +205,21 @@
       return d.toISOString().slice(0, 7);
     };
     const last = events.reduce((m, c) => (c.endDate.slice(0, 7) > m ? c.endDate.slice(0, 7) : m), month);
+    const week = $('#week');
 
+    function drawWeek() {
+      if (!week) return;
+      let html = '';
+      for (let i = 0; i < 7; i++) {
+        const date = addDays(today, i);
+        const x = new Date(`${date}T00:00:00Z`);
+        const n = on(date).length;
+        const label = i === 0 ? 'Today' : x.toLocaleDateString('en-ZA', { weekday: 'short', timeZone: 'UTC' });
+        html += `<button type="button" class="wk${date === day ? ' is-picked' : ''}${n ? ' has-event' : ''}" data-day="${date}" aria-pressed="${date === day}" aria-label="${esc(x.toLocaleDateString('en-ZA', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }))}: ${n} event(s)"><small>${label}</small><strong>${x.getUTCDate()}</strong><i>${n || ''}</i></button>`;
+      }
+      week.innerHTML = html;
+      week.hidden = false;
+    }
     function draw() {
       const first = new Date(`${month}-01T00:00:00Z`);
       const title = first.toLocaleDateString('en-ZA', { month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -200,6 +236,7 @@
       }
       calendar.innerHTML = `<div class="cal-head"><button type="button" data-move="-1" aria-label="Previous month"${month <= today.slice(0, 7) ? ' disabled' : ''}>‹</button><strong>${title}</strong><button type="button" data-move="1" aria-label="Next month"${month >= last ? ' disabled' : ''}>›</button></div>
 <div class="cal-grid">${['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].map((d) => `<b>${d}</b>`).join('')}${cells}</div>`;
+      drawWeek();
     }
     function filter() {
       let shown = 0;
@@ -211,25 +248,82 @@
       });
       $$('.month').forEach((m) => { m.hidden = !$('.event:not([hidden])', m); });
       $('#no-events').hidden = shown > 0;
+      const count = $('.result-count');
+      if (count) count.textContent = `${shown} ${shown === 1 ? 'event' : 'events'}${weekend ? ' this weekend' : ''}`;
       const note = $('.day-filter');
       note.hidden = !day;
       if (day) note.innerHTML = `Showing ${esc(new Date(`${day}T00:00:00Z`).toLocaleDateString('en-ZA', { dateStyle: 'long', timeZone: 'UTC' }))}. <button type="button" class="link-btn" data-day="">Show all dates</button>`;
+      $$('[data-type-filter]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.typeFilter === type));
+      $$('[data-toggle]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.toggle === 'free' ? free : weekend));
+      const next = new URLSearchParams();
+      if (type) next.set('type', type);
+      if (free) next.set('free', '1');
+      if (weekend) next.set('weekend', '1');
+      if (day) next.set('day', day);
+      history.replaceState(null, '', next.size ? `?${next}${location.hash}` : location.pathname + location.hash);
     }
     document.addEventListener('click', (e) => {
       const move = e.target.closest('[data-move]');
       const pick = e.target.closest('[data-day]');
       const src = e.target.closest('[data-source-filter]');
+      const kind = e.target.closest('[data-type-filter]');
+      const toggle = e.target.closest('[data-toggle]');
+      const clear = e.target.closest('[data-clear-filters]');
       if (move) month = shiftMonth(month, Number(move.dataset.move));
-      if (pick) day = pick.dataset.day === day ? '' : pick.dataset.day;
+      if (pick) {
+        day = pick.dataset.day === day ? '' : pick.dataset.day;
+        if (day) { month = day.slice(0, 7); weekend = false; }
+      }
       if (src) {
         source = src.dataset.sourceFilter;
         $$('[data-source-filter]').forEach((b) => b.setAttribute('aria-pressed', b === src));
       }
-      if (move || pick || src) { draw(); filter(); }
+      if (kind) type = kind.dataset.typeFilter;
+      if (toggle?.dataset.toggle === 'free') free = !free;
+      if (toggle?.dataset.toggle === 'weekend') { weekend = !weekend; if (weekend) day = ''; }
+      if (clear) {
+        source = 'all'; type = ''; free = false; weekend = false; day = '';
+        $$('[data-source-filter]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.sourceFilter === 'all'));
+      }
+      if (move || pick || src || kind || toggle || clear) { draw(); filter(); }
     });
     calendar.hidden = false;
     draw();
     filter();
+  }
+
+  // ---------- app: offline copy and "Add to home screen" ----------
+  // sw.js sits at the site root, so it covers every page of this town site (and nothing else on the domain).
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register(`${ROOT}sw.js`, { scope: ROOT }).catch(() => {});
+  const install = $('[data-install]');
+  if (install) {
+    const standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+    const LATER = 'install-later';
+    const snoozed = () => { try { return Number(localStorage.getItem(LATER) || 0) > Date.now(); } catch { return false; } };
+    const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const android = /android/i.test(navigator.userAgent);
+    let prompt = null;
+    const help = (text) => { const p = $('.install-help', install); p.textContent = text; p.hidden = false; };
+    // Chrome, Edge and Samsung Internet offer their own install prompt; Safari on iPhone and iPad needs the Share menu.
+    window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); prompt = e; });
+    window.addEventListener('appinstalled', () => { install.hidden = true; prompt = null; toast(`${SITE.siteName} is on your home screen`); });
+    if (!standalone && !snoozed()) install.hidden = false;
+    $('[data-install-go]', install).addEventListener('click', async () => {
+      if (prompt) {
+        prompt.prompt();
+        const { outcome } = await prompt.userChoice.catch(() => ({}));
+        prompt = null;
+        if (outcome === 'accepted') install.hidden = true;
+        return;
+      }
+      if (ios) help('On iPhone or iPad: tap the Share button (the square with an arrow), then "Add to Home Screen". In Chrome on iPhone, the Share button is in the address bar.');
+      else if (android) help('Open your browser menu (the three dots) and tap "Add to home screen" or "Install app".');
+      else help('Look for the install icon at the right of the address bar, or open your browser menu and choose "Install" or "Add to home screen". On a phone it works best.');
+    });
+    $('[data-install-later]', install).addEventListener('click', () => {
+      try { localStorage.setItem(LATER, String(Date.now() + 30 * 86400000)); } catch { /* storage blocked */ }
+      install.hidden = true;
+    });
   }
 
   // ---------- forms ----------
@@ -240,6 +334,8 @@
       const status = $('.form-status', form);
       const data = new FormData(form);
       data.set('Subject', `${form.dataset.subject}: ${SITE.siteName}`);
+      // The terms box is required (the browser will not send the form unticked); record when it was accepted.
+      if (data.get('Terms accepted') === 'Yes') data.set('Terms accepted', `Yes, ${new Date().toLocaleString('en-ZA', { timeZone: 'Africa/Johannesburg', dateStyle: 'medium', timeStyle: 'short' })} (SA time)`);
       if (SITE.formEndpoint) {
         status.textContent = 'Sending…';
         try {

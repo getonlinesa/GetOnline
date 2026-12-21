@@ -10,7 +10,9 @@
    "lat": -33.946,
    "lng": 19.8291
   },
-  "blurb": "SAMPLE. Gifts from village makers, festive bakes and carols at dusk."
+  "blurb": "SAMPLE. Gifts from village makers, festive bakes and carols at dusk.",
+  "category": "markets",
+  "free": true
  },
  {
   "id": "sample-new-year-heritage-stroll",
@@ -19,7 +21,9 @@
   "time": "08:00",
   "endTime": "10:00",
   "address": "Sample meeting point, McGregor",
-  "blurb": "SAMPLE. A guided morning walk past the old cottages and gardens."
+  "blurb": "SAMPLE. A guided morning walk past the old cottages and gardens.",
+  "category": "sport",
+  "free": true
  },
  {
   "id": "imp-mcgregor-market-2027-01",
@@ -36,7 +40,9 @@
   "source": {
    "name": "Sample town calendar",
    "url": "/feeds/sample-calendar.ics"
-  }
+  },
+  "category": "markets",
+  "free": true
  },
  {
   "id": "imp-mcgregor-market-2027-02",
@@ -53,7 +59,9 @@
   "source": {
    "name": "Sample town calendar",
    "url": "/feeds/sample-calendar.ics"
-  }
+  },
+  "category": "markets",
+  "free": true
  },
  {
   "id": "sample-open-studios-weekend",
@@ -68,7 +76,9 @@
   },
   "blurb": "SAMPLE. Village artists and potters open their studios to visitors.",
   "featured": true,
-  "image": "/assets/img/shop-2.svg"
+  "image": "/assets/img/shop-2.svg",
+  "category": "markets",
+  "free": true
  },
  {
   "id": "imp-mcgregor-market-2027-03",
@@ -85,7 +95,9 @@
   "source": {
    "name": "Sample town calendar",
    "url": "/feeds/sample-calendar.ics"
-  }
+  },
+  "category": "markets",
+  "free": true
  },
  {
   "id": "sample-mountain-trail-day",
@@ -94,7 +106,9 @@
   "time": "07:00",
   "endTime": "13:00",
   "address": "Sample trailhead, McGregor",
-  "blurb": "SAMPLE. Short and long walks into the hills, with a farm breakfast after."
+  "blurb": "SAMPLE. Short and long walks into the hills, with a farm breakfast after.",
+  "category": "sport",
+  "price": "R80 (sample price)"
  },
  {
   "id": "imp-mcgregor-market-2027-04",
@@ -111,7 +125,9 @@
   "source": {
    "name": "Sample town calendar",
    "url": "/feeds/sample-calendar.ics"
-  }
+  },
+  "category": "markets",
+  "free": true
  },
  {
   "id": "sample-harvest-supper",
@@ -120,7 +136,9 @@
   "time": "18:30",
   "endTime": "22:00",
   "address": "Sample farm, McGregor",
-  "blurb": "SAMPLE. A long-table supper with wines and olives from the valley."
+  "blurb": "SAMPLE. A long-table supper with wines and olives from the valley.",
+  "category": "food",
+  "price": "R150 (sample price)"
  },
  {
   "id": "imp-mcgregor-market-2027-05",
@@ -137,7 +155,9 @@
   "source": {
    "name": "Sample town calendar",
    "url": "/feeds/sample-calendar.ics"
-  }
+  },
+  "category": "markets",
+  "free": true
  },
  {
   "id": "imp-mcgregor-market-2027-06",
@@ -154,7 +174,9 @@
   "source": {
    "name": "Sample town calendar",
    "url": "/feeds/sample-calendar.ics"
-  }
+  },
+  "category": "markets",
+  "free": true
  },
  {
   "id": "sample-winter-poetry-evening",
@@ -163,7 +185,9 @@
   "time": "18:00",
   "endTime": "20:30",
   "address": "Sample hall, McGregor",
-  "blurb": "SAMPLE. Readings by the fire, with soup and local wine."
+  "blurb": "SAMPLE. Readings by the fire, with soup and local wine.",
+  "category": "music",
+  "price": "R50, kids free (sample price)"
  },
  {
   "id": "imp-mcgregor-market-2027-07",
@@ -180,6 +204,20 @@
   "source": {
    "name": "Sample town calendar",
    "url": "/feeds/sample-calendar.ics"
-  }
+  },
+  "category": "markets",
+  "free": true
+ },
+ {
+  "id": "sample-weekly-quiz-night",
+  "name": "Sample event: Weekly quiz night",
+  "date": "2026-12-01",
+  "time": "19:00",
+  "endTime": "21:30",
+  "repeat": "weekly:thu",
+  "address": "Sample pub, McGregor",
+  "blurb": "SAMPLE weekly special. Teams of up to six, pub grub specials and a prize for the winners.",
+  "category": "food",
+  "free": true
  }
 ]

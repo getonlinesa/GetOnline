@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Visit Robertson//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:imp-67c5e8196b5b@visitrobertson.co.za
+DTSTAMP:20261221T000000Z
+DTSTART:20270206T070000Z
+DTEND:20270206T110000Z
+SUMMARY:Sample event: Monthly Saturday Market
+LOCATION:Sample square\, Robertson
+DESCRIPTION:SAMPLE imported event. Fresh produce\, bakes and crafts.\nhttp
+ s://visitrobertson.co.za/events/imp-67c5e8196b5b/
+URL:https://visitrobertson.co.za/events/imp-67c5e8196b5b/
+END:VEVENT
+END:VCALENDAR

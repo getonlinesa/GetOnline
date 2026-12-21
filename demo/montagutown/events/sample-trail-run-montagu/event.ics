@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Visit Montagu//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:sample-trail-run-montagu@montagutown.co.za
+DTSTAMP:20261221T000000Z
+DTSTART:20270515T050000Z
+DTEND:20270515T100000Z
+SUMMARY:Sample event: Langeberg Trail Run
+LOCATION:Sample start point\, Montagu
+DESCRIPTION:SAMPLE. 10 km and 21 km routes into the mountains.\nhttps://mo
+ ntagutown.co.za/events/sample-trail-run-montagu/
+URL:https://montagutown.co.za/events/sample-trail-run-montagu/
+END:VEVENT
+END:VCALENDAR

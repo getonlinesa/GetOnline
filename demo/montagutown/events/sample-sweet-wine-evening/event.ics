@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Visit Montagu//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:sample-sweet-wine-evening@montagutown.co.za
+DTSTAMP:20261221T000000Z
+DTSTART:20270619T160000Z
+DTEND:20270619T190000Z
+SUMMARY:Sample event: Sweet Wine Evening
+LOCATION:Sample tasting room\, Montagu
+DESCRIPTION:SAMPLE. A winter tasting of the valley's sweet wines by the fi
+ re.\nhttps://montagutown.co.za/events/sample-sweet-wine-evening/
+URL:https://montagutown.co.za/events/sample-sweet-wine-evening/
+END:VEVENT
+END:VCALENDAR

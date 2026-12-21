@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Visit Robertson//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:imp-8a8f34704bd2@visitrobertson.co.za
+DTSTAMP:20261221T000000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:Sample event: Community Open Day
+LOCATION:Sample grounds\, Robertson
+DESCRIPTION:SAMPLE imported event. A fun day for the whole family.\nhttps:
+ //visitrobertson.co.za/events/imp-8a8f34704bd2/
+URL:https://visitrobertson.co.za/events/imp-8a8f34704bd2/
+END:VEVENT
+END:VCALENDAR

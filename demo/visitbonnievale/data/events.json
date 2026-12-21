@@ -10,7 +10,9 @@
    "lat": -33.9337,
    "lng": 20.1034
   },
-  "blurb": "SAMPLE. Bring a blanket and a candle to the river for carols at sunset."
+  "blurb": "SAMPLE. Bring a blanket and a candle to the river for carols at sunset.",
+  "category": "music",
+  "free": true
  },
  {
   "id": "sample-new-year-river-paddle",
@@ -19,7 +21,9 @@
   "time": "09:00",
   "endTime": "12:00",
   "address": "Sample launch, Bonnievale",
-  "blurb": "SAMPLE. An easy group paddle down the Breede to start the year."
+  "blurb": "SAMPLE. An easy group paddle down the Breede to start the year.",
+  "category": "sport",
+  "price": "R80 (sample price)"
  },
  {
   "id": "imp-bonnievale-market-2027-01",
@@ -36,7 +40,9 @@
   "source": {
    "name": "Sample town calendar",
    "url": "/feeds/sample-calendar.ics"
-  }
+  },
+  "category": "markets",
+  "free": true
  },
  {
   "id": "imp-bonnievale-market-2027-02",
@@ -53,7 +59,9 @@
   "source": {
    "name": "Sample town calendar",
    "url": "/feeds/sample-calendar.ics"
-  }
+  },
+  "category": "markets",
+  "free": true
  },
  {
   "id": "sample-wine-and-cheese-weekend",
@@ -68,7 +76,9 @@
   },
   "blurb": "SAMPLE. Cellars and cheese makers pair their best for one weekend.",
   "featured": true,
-  "image": "/assets/img/vineyard-3.svg"
+  "image": "/assets/img/vineyard-3.svg",
+  "category": "wine",
+  "price": "R150 (sample price)"
  },
  {
   "id": "imp-bonnievale-market-2027-03",
@@ -85,7 +95,9 @@
   "source": {
    "name": "Sample town calendar",
    "url": "/feeds/sample-calendar.ics"
-  }
+  },
+  "category": "markets",
+  "free": true
  },
  {
   "id": "sample-harvest-festival",
@@ -94,7 +106,9 @@
   "time": "10:00",
   "endTime": "17:00",
   "address": "Sample showgrounds, Bonnievale",
-  "blurb": "SAMPLE. Grape stomping, food stalls and live music."
+  "blurb": "SAMPLE. Grape stomping, food stalls and live music.",
+  "category": "markets",
+  "price": "R50, kids free (sample price)"
  },
  {
   "id": "imp-bonnievale-market-2027-04",
@@ -111,7 +125,9 @@
   "source": {
    "name": "Sample town calendar",
    "url": "/feeds/sample-calendar.ics"
-  }
+  },
+  "category": "markets",
+  "free": true
  },
  {
   "id": "sample-fishing-day",
@@ -120,7 +136,9 @@
   "time": "07:00",
   "endTime": "13:00",
   "address": "Sample riverbank, Bonnievale",
-  "blurb": "SAMPLE. A relaxed day on the river bank for anglers of all ages."
+  "blurb": "SAMPLE. A relaxed day on the river bank for anglers of all ages.",
+  "category": "sport",
+  "price": "R80 (sample price)"
  },
  {
   "id": "imp-bonnievale-market-2027-05",
@@ -137,7 +155,9 @@
   "source": {
    "name": "Sample town calendar",
    "url": "/feeds/sample-calendar.ics"
-  }
+  },
+  "category": "markets",
+  "free": true
  },
  {
   "id": "imp-bonnievale-market-2027-06",
@@ -154,7 +174,9 @@
   "source": {
    "name": "Sample town calendar",
    "url": "/feeds/sample-calendar.ics"
-  }
+  },
+  "category": "markets",
+  "free": true
  },
  {
   "id": "sample-winter-cellar-evening",
@@ -163,7 +185,9 @@
   "time": "18:00",
   "endTime": "21:00",
   "address": "Sample cellar, Bonnievale",
-  "blurb": "SAMPLE. Red wines, cheese fondue and a fire in the cellar."
+  "blurb": "SAMPLE. Red wines, cheese fondue and a fire in the cellar.",
+  "category": "wine",
+  "price": "R150 (sample price)"
  },
  {
   "id": "imp-bonnievale-market-2027-07",
@@ -180,6 +204,20 @@
   "source": {
    "name": "Sample town calendar",
    "url": "/feeds/sample-calendar.ics"
-  }
+  },
+  "category": "markets",
+  "free": true
+ },
+ {
+  "id": "sample-weekly-quiz-night",
+  "name": "Sample event: Weekly quiz night",
+  "date": "2026-12-01",
+  "time": "19:00",
+  "endTime": "21:30",
+  "repeat": "weekly:fri",
+  "address": "Sample pub, Bonnievale",
+  "blurb": "SAMPLE weekly special. Teams of up to six, pub grub specials and a prize for the winners.",
+  "category": "food",
+  "free": true
  }
 ]

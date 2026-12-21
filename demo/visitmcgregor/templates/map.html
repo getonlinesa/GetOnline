@@ -1,0 +1,13 @@
+<!--page {"out": "map/index.html", "root": "../", "current": "/map/", "title": "Map of {{town}}: places to eat, stay, shop and do | {{siteName}}", "description": "Every listed place in {{town}} on one map. Filter by category, see what is open now and get directions.", "bodyClass": "map-page", "css": [], "js": ["map"], "leaflet": true} -->
+<main id="main">
+<section class="page-head"><div class="wrap"><h1>Map of {{town}}</h1><p>Every listed place and upcoming event on one map. Tap a pin for opening hours and directions.</p></div></section>
+<section class="wrap section">
+<div class="filters map-filters"><label class="search"><span class="sr">Search the map</span><input type="search" id="map-search" placeholder="Search places"></label>
+<div class="chips" role="group" aria-label="Category" id="map-cats"></div>
+<div class="chips" role="group" aria-label="Open now"><button type="button" class="chip" id="map-open" aria-pressed="false">Open now</button><button type="button" class="chip" id="map-near" aria-pressed="false">Near me</button></div></div>
+<div id="map" class="town-map" role="region" aria-label="Map of {{town}}"><p class="map-loading">Loading the map…</p></div>
+<p class="result-count" id="map-count" role="status"></p>
+<h2 class="sr">Places on the map</h2><ol class="map-list" id="map-list"></ol>
+<div class="cta slim"><p><strong>Not on the map yet?</strong> Your listing is free and includes a pin.</p><a class="btn btn-gold" href="{{root}}list-your-business/">List your business free</a></div>
+</section>
+</main>

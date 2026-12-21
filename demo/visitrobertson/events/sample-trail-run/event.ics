@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Visit Robertson//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:sample-trail-run@visitrobertson.co.za
+DTSTAMP:20261221T000000Z
+DTSTART:20270515T053000Z
+DTEND:20270515T100000Z
+SUMMARY:Sample event: Mountain Trail Run
+LOCATION:Sample start point\, Robertson
+DESCRIPTION:SAMPLE. Short and long routes through the foothills.\nhttps://
+ visitrobertson.co.za/events/sample-trail-run/
+URL:https://visitrobertson.co.za/events/sample-trail-run/
+END:VEVENT
+END:VCALENDAR
