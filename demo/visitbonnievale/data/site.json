@@ -38,11 +38,11 @@
     "accent": "#62702c"
    },
    "logo": {
-    "background": "#2d5068",
+    "background": "#2C4359",
     "mountain": "#ffffff",
     "letterColour": "#e6c158"
    },
-   "themeColour": "#2d5068"
+   "themeColour": "#2C4359"
   },
   "harvest": {
    "label": "Harvest: olive, copper and wheat, like the farmland after picking",
@@ -79,11 +79,11 @@
  },
  "logo": {
   "letter": "B",
-  "background": "#2d5068",
+  "background": "#2C4359",
   "mountain": "#ffffff",
   "letterColour": "#e6c158"
  },
- "themeColour": "#2d5068",
+ "themeColour": "#2C4359",
  "heroImage": "/assets/img/hero.svg",
  "sponsor": {
   "name": "[Sponsor]",

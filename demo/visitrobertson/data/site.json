@@ -7,11 +7,11 @@
   "sampleMode": true,
   "logo": {
     "letter": "R",
-    "background": "#7a1f3d",
+    "background": "#6B1D36",
     "mountain": "#ffffff",
     "letterColour": "#d9a441"
   },
-  "themeColour": "#7a1f3d",
+  "themeColour": "#6B1D36",
   "sponsor": {
     "name": "[Sponsor]",
     "logo": "/assets/img/sponsor.svg",

@@ -38,11 +38,11 @@
         "accent": "#9a4426"
       },
       "logo": {
-        "background": "#234a52",
+        "background": "#C4831D",
         "mountain": "#ffffff",
-        "letterColour": "#e2a548"
+        "letterColour": "#ffffff"
       },
-      "themeColour": "#234a52"
+      "themeColour": "#C4831D"
     },
     "fynbos": {
       "label": "Fynbos: plum, sage and apricot, like the slopes in flower",
@@ -79,11 +79,11 @@
   },
   "logo": {
     "letter": "M",
-    "background": "#234a52",
+    "background": "#C4831D",
     "mountain": "#ffffff",
-    "letterColour": "#e2a548"
+    "letterColour": "#ffffff"
   },
-  "themeColour": "#234a52",
+  "themeColour": "#C4831D",
   "heroImage": "/assets/img/hero.svg",
   "sponsor": {
     "name": "[Sponsor]",

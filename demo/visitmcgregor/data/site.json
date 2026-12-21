@@ -38,11 +38,11 @@
     "accent": "#8a6538"
    },
    "logo": {
-    "background": "#3b4a5c",
+    "background": "#2D6A4F",
     "mountain": "#ffffff",
-    "letterColour": "#dcb565"
+    "letterColour": "#fff6d8"
    },
-   "themeColour": "#3b4a5c"
+   "themeColour": "#2D6A4F"
   },
   "garden": {
    "label": "Garden: cocoa, sage and apricot, like the village gardens in late afternoon",
@@ -79,11 +79,11 @@
  },
  "logo": {
   "letter": "MG",
-  "background": "#3b4a5c",
+  "background": "#2D6A4F",
   "mountain": "#ffffff",
-  "letterColour": "#dcb565"
+  "letterColour": "#fff6d8"
  },
- "themeColour": "#3b4a5c",
+ "themeColour": "#2D6A4F",
  "heroImage": "/assets/img/hero.svg",
  "sponsor": {
   "name": "[Sponsor]",
