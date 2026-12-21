@@ -26,9 +26,16 @@
   const items = Object.entries(CATALOG)
     .filter(([, c]) => c.lat != null && c.lng != null && (c.type !== 'Event' || c.endDate >= today))
     .map(([id, c]) => ({ id, c, group: groupOf(c), open: isOpen(c) }));
-  // One pin per weekly event series: keep its next date only.
+  // One pin per event: a weekly series, or the same event repeated on other dates at the same place, shows its next date only.
+  items.sort((a, b) => (a.c.date || '').localeCompare(b.c.date || ''));
   const seen = new Set();
-  const list = items.filter((it) => { if (it.group !== 'Event') return true; const k = it.c.url; if (seen.has(k)) return false; seen.add(k); return true; });
+  const list = items.filter((it) => {
+    if (it.group !== 'Event') return true;
+    const keys = [it.c.url, `${it.c.name}|${it.c.lat},${it.c.lng}`];
+    if (keys.some((k) => seen.has(k))) return false;
+    keys.forEach((k) => seen.add(k));
+    return true;
+  });
 
   let group = new URLSearchParams(location.search).get('cat') || '';
   let openOnly = false;
