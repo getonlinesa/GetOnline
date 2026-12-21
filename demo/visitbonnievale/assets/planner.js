@@ -1,6 +1,6 @@
 // The My Day planner page.
 (() => {
-  const { load, save, details, lookup, link, newStop, toast, esc, today, $, $$, mapsUrl, LIMIT, NEARBY } = window.MyDay;
+  const { load, save, details, lookup, link, townBase, newStop, toast, esc, today, $, $$, mapsUrl, LIMIT, NEARBY } = window.MyDay;
   const SITE = window.SITE;
   const CATALOG = window.CATALOG;
   const ROOT = document.body.dataset.root;
@@ -93,7 +93,7 @@ ${stops.length ? `<p><strong>Google Maps route${stops.length > LIMIT ? ` (first 
     if (!box || !NEARBY.towns.length) return;
     box.hidden = false;
     const hash = current().length ? planHash() : '';
-    $('#nearby-links').innerHTML = NEARBY.towns.map((t) => `<a class="btn btn-line" href="${esc((/^https?:/.test(t.base) ? t.base : ROOT + t.base) + 'my-day/' + hash)}">${esc(t.siteName)}${hash ? ': take my day' : ''}</a>`).join('');
+    $('#nearby-links').innerHTML = NEARBY.towns.map((t) => `<a class="btn btn-line" href="${esc(townBase(t) + 'my-day/' + hash)}">${esc(t.siteName)}${hash ? ': take my day' : ''}</a>`).join('');
   }
 
   // ---------- Book my whole day ----------

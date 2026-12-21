@@ -281,10 +281,12 @@ ${stopPhotoHtml(s, name, root)}
   const cross = (r.crossTown || []).map((x) => {
     const host = x.site.replace(/^https:\/\//, '').replace(/\/$/, '');
     const near = (site.nearby || []).find((n) => n.town === x.town || (n.domain || '').replace(/\/$/, '') === x.site.replace(/\/$/, ''));
-    if (near && site.previewNoindex && near.folder) {
+    if (near) {
+      const domain = (near.domain || x.site).replace(/\/$/, '');
+      const folder = near.folder ? ` data-folder-href="${root}${esc(near.folder.replace(/\/?$/, '/'))}my-day/${planHash(r)}"` : '';
       return `<aside class="rt-cross"><h2>This route goes into ${esc(x.town)}</h2>
 <p>${esc(near.siteName || x.town)} is built the same way as this site. Open the same plan there and keep adding stops.</p>
-<p><a class="btn btn-line" href="${root}${esc(near.folder.replace(/\/?$/, '/'))}my-day/${planHash(r)}" data-cross-town>Open this plan on ${esc(near.siteName || x.town)} (preview)</a></p></aside>`;
+<p><a class="btn btn-line" href="${esc(domain)}/my-day/${planHash(r)}"${folder} data-cross-town>Open this plan on ${esc(near.siteName || x.town)}</a></p></aside>`;
     }
     return `<aside class="rt-cross"><h2>This route goes into ${esc(x.town)}</h2>
 <p>${esc(x.town)} is getting its own site at ${esc(host)}, built the same way as this one. It is not live yet. Once it is, this link opens the same plan there.</p>

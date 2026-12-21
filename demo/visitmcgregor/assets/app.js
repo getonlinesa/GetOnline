@@ -30,7 +30,15 @@
   const NEARBY = window.NEARBY || { towns: [], stops: {} };
   const lookup = (id) => (Object.hasOwn(CATALOG, id) ? CATALOG[id] : Object.hasOwn(NEARBY.stops, id) ? NEARBY.stops[id] : null);
   const details = (stop) => lookup(stop.id) || stop.snap || null;
-  const link = (d) => (d.base && !/^https?:/.test(d.base) ? ROOT + d.base : d.base || ROOT) + d.url;
+  // On the getonlinesa.co.za/demo/<town>/ previews the towns sit in folders side by side; on their own domains
+  // (Cloudflare Pages) they link by domain. Built pages carry both; this picks one.
+  const ON_DEMO = /\/demo\/[^/]+\//.test(location.pathname);
+  const townBase = (t) => (ON_DEMO && t.folder ? ROOT + t.folder : t.base && !/^https?:/.test(t.base) ? ROOT + t.base : t.base || ROOT);
+  const link = (d) => townBase(d) + d.url;
+  if (ON_DEMO) {
+    $$('a[data-folder-href]').forEach((a) => { a.href = a.dataset.folderHref; });
+    $$('img[data-folder-src]').forEach((img) => { img.src = img.dataset.folderSrc; });
+  }
   const newStop = (id, time) => {
     const c = lookup(id);
     return { id, time: time ?? c.time ?? '', snap: c };
@@ -76,7 +84,7 @@
     return `https://www.google.com/maps/dir/?${params}`;
   }
 
-  window.MyDay = { load, save, details, lookup, link, newStop, toast, esc, today, $, $$, mapsUrl, place, LIMIT, NEARBY };
+  window.MyDay = { load, save, details, lookup, link, townBase, newStop, toast, esc, today, $, $$, mapsUrl, place, LIMIT, NEARBY };
 
   document.addEventListener('click', (e) => {
     const add = e.target.closest('[data-add]');
