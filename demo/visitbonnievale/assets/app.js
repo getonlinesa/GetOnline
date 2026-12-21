@@ -283,6 +283,40 @@
     filter();
   }
 
+  // ---------- app: offline copy and "Add to home screen" ----------
+  // sw.js sits at the site root, so it covers every page of this town site (and nothing else on the domain).
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register(`${ROOT}sw.js`, { scope: ROOT }).catch(() => {});
+  const install = $('[data-install]');
+  if (install) {
+    const standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+    const LATER = 'install-later';
+    const snoozed = () => { try { return Number(localStorage.getItem(LATER) || 0) > Date.now(); } catch { return false; } };
+    const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const android = /android/i.test(navigator.userAgent);
+    let prompt = null;
+    const help = (text) => { const p = $('.install-help', install); p.textContent = text; p.hidden = false; };
+    // Chrome, Edge and Samsung Internet offer their own install prompt; Safari on iPhone and iPad needs the Share menu.
+    window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); prompt = e; });
+    window.addEventListener('appinstalled', () => { install.hidden = true; prompt = null; toast(`${SITE.siteName} is on your home screen`); });
+    if (!standalone && !snoozed()) install.hidden = false;
+    $('[data-install-go]', install).addEventListener('click', async () => {
+      if (prompt) {
+        prompt.prompt();
+        const { outcome } = await prompt.userChoice.catch(() => ({}));
+        prompt = null;
+        if (outcome === 'accepted') install.hidden = true;
+        return;
+      }
+      if (ios) help('On iPhone or iPad: tap the Share button (the square with an arrow), then "Add to Home Screen". In Chrome on iPhone, the Share button is in the address bar.');
+      else if (android) help('Open your browser menu (the three dots) and tap "Add to home screen" or "Install app".');
+      else help('Look for the install icon at the right of the address bar, or open your browser menu and choose "Install" or "Add to home screen". On a phone it works best.');
+    });
+    $('[data-install-later]', install).addEventListener('click', () => {
+      try { localStorage.setItem(LATER, String(Date.now() + 30 * 86400000)); } catch { /* storage blocked */ }
+      install.hidden = true;
+    });
+  }
+
   // ---------- forms ----------
   // With contact.formEndpoint set, forms are posted there. Without it, the details open in WhatsApp.
   $$('form[data-form]').forEach((form) => {

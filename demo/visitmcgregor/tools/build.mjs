@@ -22,7 +22,7 @@ const GENERATOR = 'visit-town business build';
 // Hand-made pages that link the shared CSS and JS; the build keeps their ?v= cache-busting numbers current.
 const HAND_MADE = ['index.html', 'directory/index.html', 'events/index.html', 'things-to-do/index.html', 'my-day/index.html', 'advertise/index.html', 'sponsor/index.html'];
 // Site pages that no business slug may use, on top of data/site.json "reservedSlugs".
-const BUILT_IN_SLUGS = ['list-your-business', 'terms', 'privacy', 'contact', 'map'];
+const BUILT_IN_SLUGS = ['list-your-business', 'terms', 'privacy', 'contact', 'map', 'manifest.webmanifest', 'sw.js'];
 
 // ---------------------------------------------------------------- helpers
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -290,6 +290,9 @@ function frameHead(site, { title, description, canonical, root, extraHead = '', 
 ${site.previewNoindex ? '<meta name="robots" content="noindex,nofollow">\n' : ''}<link rel="canonical" href="${esc(canonical)}">
 <meta name="theme-color" content="${esc(site.themeColour)}">
 <link rel="icon" href="${root}assets/img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="${root}manifest.webmanifest">
+<link rel="apple-touch-icon" href="${root}assets/img/icon-180.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="${esc(site.siteName)}">
 ${extraHead}
 </head>
 <body class="${bodyClass}" data-root="${root}"${bodyAttrs}>
@@ -691,6 +694,19 @@ async function main() {
   // --- logo / favicon from the town config
   const L = site.logo;
   await writeFile(join(ROOT, 'assets/img/favicon.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="${L.background}"/><path d="M6 50l18-24 10 12 9-15 15 27z" fill="${L.mountain}"/><text x="32" y="22" font-family="Georgia,serif" font-size="19" font-weight="700" fill="${L.letterColour}" text-anchor="middle">${esc(L.letter)}</text></svg>`);
+
+  // --- web app manifest ("Add to home screen"); icons come from tools/icons.mjs
+  const ICONS = [['icon-192.png', 192, 'any'], ['icon-512.png', 512, 'any'], ['icon-maskable-512.png', 512, 'maskable']];
+  for (const [f] of [...ICONS, ['icon-180.png']]) if (!existsSync(join(ROOT, 'assets/img', f))) warn(`assets/img/${f}`, 'missing: run "npm run icons" in tools/ so the site can be added to a home screen.');
+  const manifest = {
+    id: './', name: site.siteName, short_name: site.siteName.length > 12 ? site.town : site.siteName,
+    description: site.text?.homeDescription || `Places, events and routes in ${site.town}.`,
+    lang: 'en-ZA', start_url: './', scope: './', display: 'standalone', orientation: 'portrait',
+    background_color: site.palette?.background || '#ffffff', theme_color: site.themeColour,
+    icons: [...ICONS.map(([f, n, purpose]) => ({ src: `assets/img/${f}`, sizes: `${n}x${n}`, type: 'image/png', purpose })), { src: 'assets/img/favicon.svg', sizes: 'any', type: 'image/svg+xml' }],
+    shortcuts: [['Events', 'events/'], ['Map', 'map/'], ['My Day', 'my-day/']].map(([name, url]) => ({ name, url })),
+  };
+  await writeFile(join(ROOT, 'manifest.webmanifest'), `${JSON.stringify(manifest, null, 1)}\n`);
 
   // --- town look from the config: palette in styles.css, home hero artwork
   if (site.palette) {

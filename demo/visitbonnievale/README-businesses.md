@@ -203,3 +203,11 @@ and completed by the owner before the site goes live. `email` in `data/site.json
 self-hosted in `assets/vendor/leaflet/`, BSD licence). "Open now" uses the businesses' `hours`. If the site gets
 heavy traffic, switch the tile address in `assets/map.js` to a paid tile service, as OpenStreetMap's own tiles
 are meant for light use.
+
+### Add to home screen (installable app)
+The build writes `manifest.webmanifest` from `data/site.json` (name, colours, shortcuts to Events, Map and My Day).
+`sw.js` (shared, at the town folder root) keeps an offline copy of pages a visitor has opened. The home page and
+My Day show an "Add to home screen" card: on Chrome, Edge and Samsung Internet it opens the browser's own install
+prompt; on iPhone and iPad it explains the Share, "Add to Home Screen" steps. "Not now" hides it for 30 days.
+The app icons (`assets/img/icon-*.png`) are made from the town logo: after changing logo colours run
+`npm install` once and `npm run icons` in `tools/`, then build again.
