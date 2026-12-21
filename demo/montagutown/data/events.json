@@ -10,7 +10,9 @@
    "lat": -33.7872,
    "lng": 20.1183
   },
-  "blurb": "SAMPLE. Food stalls, local wine and live music on a warm evening."
+  "blurb": "SAMPLE. Food stalls, local wine and live music on a warm evening.",
+  "category": "markets",
+  "free": true
  },
  {
   "id": "imp-montagu-carols",
@@ -23,7 +25,9 @@
   "source": {
    "name": "Sample town calendar",
    "url": "/feeds/sample-calendar.ics"
-  }
+  },
+  "category": "music",
+  "free": true
  },
  {
   "id": "imp-montagu-market-2027-01",
@@ -40,7 +44,9 @@
   "source": {
    "name": "Sample town calendar",
    "url": "/feeds/sample-calendar.ics"
-  }
+  },
+  "category": "markets",
+  "free": true
  },
  {
   "id": "imp-montagu-market-2027-02",
@@ -57,7 +63,9 @@
   "source": {
    "name": "Sample town calendar",
    "url": "/feeds/sample-calendar.ics"
-  }
+  },
+  "category": "markets",
+  "free": true
  },
  {
   "id": "imp-montagu-market-2027-03",
@@ -74,7 +82,9 @@
   "source": {
    "name": "Sample town calendar",
    "url": "/feeds/sample-calendar.ics"
-  }
+  },
+  "category": "markets",
+  "free": true
  },
  {
   "id": "sample-kloof-climbing-weekend",
@@ -89,7 +99,9 @@
   },
   "blurb": "SAMPLE. Guided climbs for beginners, talks and a film evening.",
   "featured": true,
-  "image": "/assets/img/outdoors-2.svg"
+  "image": "/assets/img/outdoors-2.svg",
+  "category": "sport",
+  "price": "R80 (sample price)"
  },
  {
   "id": "imp-montagu-market-2027-04",
@@ -106,7 +118,9 @@
   "source": {
    "name": "Sample town calendar",
    "url": "/feeds/sample-calendar.ics"
-  }
+  },
+  "category": "markets",
+  "free": true
  },
  {
   "id": "imp-montagu-market-2027-05",
@@ -123,7 +137,9 @@
   "source": {
    "name": "Sample town calendar",
    "url": "/feeds/sample-calendar.ics"
-  }
+  },
+  "category": "markets",
+  "free": true
  },
  {
   "id": "sample-trail-run-montagu",
@@ -132,7 +148,9 @@
   "time": "07:00",
   "endTime": "12:00",
   "address": "Sample start point, Montagu",
-  "blurb": "SAMPLE. 10 km and 21 km routes into the mountains."
+  "blurb": "SAMPLE. 10 km and 21 km routes into the mountains.",
+  "category": "sport",
+  "price": "R150 (sample price)"
  },
  {
   "id": "imp-montagu-market-2027-06",
@@ -149,7 +167,9 @@
   "source": {
    "name": "Sample town calendar",
    "url": "/feeds/sample-calendar.ics"
-  }
+  },
+  "category": "markets",
+  "free": true
  },
  {
   "id": "sample-sweet-wine-evening",
@@ -158,7 +178,9 @@
   "time": "18:00",
   "endTime": "21:00",
   "address": "Sample tasting room, Montagu",
-  "blurb": "SAMPLE. A winter tasting of the valley's sweet wines by the fire."
+  "blurb": "SAMPLE. A winter tasting of the valley's sweet wines by the fire.",
+  "category": "wine",
+  "price": "R50, kids free (sample price)"
  },
  {
   "id": "imp-montagu-market-2027-07",
@@ -175,7 +197,9 @@
   "source": {
    "name": "Sample town calendar",
    "url": "/feeds/sample-calendar.ics"
-  }
+  },
+  "category": "markets",
+  "free": true
  },
  {
   "id": "imp-montagu-market-2027-08",
@@ -192,7 +216,9 @@
   "source": {
    "name": "Sample town calendar",
    "url": "/feeds/sample-calendar.ics"
-  }
+  },
+  "category": "markets",
+  "free": true
  },
  {
   "id": "imp-montagu-market-2027-09",
@@ -209,7 +235,9 @@
   "source": {
    "name": "Sample town calendar",
    "url": "/feeds/sample-calendar.ics"
-  }
+  },
+  "category": "markets",
+  "free": true
  },
  {
   "id": "imp-montagu-blossom-day",
@@ -220,7 +248,9 @@
   "source": {
    "name": "Sample town calendar",
    "url": "/feeds/sample-calendar.ics"
-  }
+  },
+  "category": "markets",
+  "free": true
  },
  {
   "id": "sample-heritage-street-walk",
@@ -229,7 +259,9 @@
   "time": "10:00",
   "endTime": "12:00",
   "address": "Sample meeting point, Montagu",
-  "blurb": "SAMPLE. A guided walk past the town's old houses on Heritage Day."
+  "blurb": "SAMPLE. A guided walk past the town's old houses on Heritage Day.",
+  "category": "sport",
+  "free": true
  },
  {
   "id": "imp-montagu-market-2027-10",
@@ -246,7 +278,9 @@
   "source": {
    "name": "Sample town calendar",
    "url": "/feeds/sample-calendar.ics"
-  }
+  },
+  "category": "markets",
+  "free": true
  },
  {
   "id": "imp-montagu-market-2027-11",
@@ -263,7 +297,9 @@
   "source": {
    "name": "Sample town calendar",
    "url": "/feeds/sample-calendar.ics"
-  }
+  },
+  "category": "markets",
+  "free": true
  },
  {
   "id": "imp-montagu-market-2027-12",
@@ -280,6 +316,20 @@
   "source": {
    "name": "Sample town calendar",
    "url": "/feeds/sample-calendar.ics"
-  }
+  },
+  "category": "markets",
+  "free": true
+ },
+ {
+  "id": "sample-weekly-quiz-night",
+  "name": "Sample event: Weekly quiz night",
+  "date": "2026-12-01",
+  "time": "19:00",
+  "endTime": "21:30",
+  "repeat": "weekly:wed",
+  "address": "Sample pub, Montagu",
+  "blurb": "SAMPLE weekly special. Teams of up to six, pub grub specials and a prize for the winners.",
+  "category": "food",
+  "free": true
  }
 ]

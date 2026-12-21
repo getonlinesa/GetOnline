@@ -170,3 +170,36 @@ The only format change is new catalogue ids for places without a business page (
 the same id characters, so existing saved days and `#plan=YYYY-MM-DD~id@HHMM,id` links keep working unchanged, and
 old links simply never contain place ids. Distance on a route card is the straight-line distance between stops and is
 only shown when every stop has a verified pin; the time span comes from the suggested times.
+
+## Events, free listings, forms and the map
+
+### Events (`data/events.json`)
+Each event can also have: `category` (`markets`, `music`, `food`, `wine`, `sport`, `community`; drives the
+"Type of event" filter), `free: true` or `price` (e.g. `"R80"`), `phone` (Call button), `link` (https only,
+"Event website" button), `image`, and `repeat` for weekly specials (`"weekly:tue"`, optional `until` date).
+A weekly event is shown on every matching day for the next 8 weeks and has one page.
+Every upcoming event gets its own page at `events/<id>/` with Add to my day, an `event.ics` calendar file,
+a Google Calendar link, WhatsApp share, Call, Directions, "Report a problem" and "More this week".
+Pages of events that have passed are removed by the next build.
+
+### Events page filters
+Type of event, Free, This weekend, a 7-day strip and the month calendar. The filters are kept in the address
+(`/events/?type=food&free=1`) so a filtered list can be shared.
+
+### Free listings and forms
+`/list-your-business/` is the free listing form. `/advertise/` keeps featured listing, event promotion and the town
+sponsor as paid extras. Every form that sends details (free listing, event, advertising enquiry, newsletter,
+booking request) has a required "I accept the Terms of use and Privacy policy" tick box; the form sends
+"Terms accepted: Yes" with the date and time. Forms go to `formEndpoint` in `data/site.json` when it is set
+(e.g. a Google Apps Script or Formspree address), otherwise they open in WhatsApp.
+
+### Terms, privacy and contact
+`templates/terms.html`, `privacy.html` and `contact.html` are drafts. Everything marked [TO REVIEW] must be checked
+and completed by the owner before the site goes live. `email` in `data/site.json` sets the contact email
+(default letsgo@getonlinesa.co.za).
+
+### Map
+`/map/` shows every business, place and upcoming event that has `geo` on an OpenStreetMap map (Leaflet 1.9.4,
+self-hosted in `assets/vendor/leaflet/`, BSD licence). "Open now" uses the businesses' `hours`. If the site gets
+heavy traffic, switch the tile address in `assets/map.js` to a paid tile service, as OpenStreetMap's own tiles
+are meant for light use.

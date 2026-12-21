@@ -14,7 +14,9 @@
   "source": {
    "name": "Sample community calendar",
    "url": "/feeds/sample-calendar.ics"
-  }
+  },
+  "category": "markets",
+  "free": true
  },
  {
   "id": "imp-4bfe1640ec45",
@@ -31,7 +33,9 @@
   "source": {
    "name": "Sample community calendar",
    "url": "/feeds/sample-calendar.ics"
-  }
+  },
+  "category": "music",
+  "free": true
  },
  {
   "id": "sample-summer-evening-market",
@@ -44,7 +48,9 @@
    "lat": -33.8029,
    "lng": 19.8842
   },
-  "blurb": "SAMPLE. Local food, crafts and live music as the day cools."
+  "blurb": "SAMPLE. Local food, crafts and live music as the day cools.",
+  "category": "markets",
+  "free": true
  },
  {
   "id": "imp-7f8f38bb0f27",
@@ -61,7 +67,9 @@
   "source": {
    "name": "Sample community calendar",
    "url": "/feeds/sample-calendar.ics"
-  }
+  },
+  "category": "markets",
+  "free": true
  },
  {
   "id": "imp-8a8f34704bd2",
@@ -72,7 +80,9 @@
   "source": {
    "name": "Sample community calendar",
    "url": "/feeds/sample-calendar.ics"
-  }
+  },
+  "category": "community",
+  "free": true
  },
  {
   "id": "imp-67c5e8196b5b",
@@ -89,7 +99,9 @@
   "source": {
    "name": "Sample community calendar",
    "url": "/feeds/sample-calendar.ics"
-  }
+  },
+  "category": "markets",
+  "free": true
  },
  {
   "id": "sample-festival-weekend",
@@ -104,7 +116,9 @@
   },
   "blurb": "SAMPLE. A weekend of tastings, music and food stalls.",
   "featured": true,
-  "image": "/assets/img/event-3.svg"
+  "image": "/assets/img/event-3.svg",
+  "category": "wine",
+  "price": "R80 (sample price)"
  },
  {
   "id": "sample-harvest-day",
@@ -117,7 +131,9 @@
    "lat": -33.7924,
    "lng": 19.9043
   },
-  "blurb": "SAMPLE. Grape picking, stomping and a long table lunch."
+  "blurb": "SAMPLE. Grape picking, stomping and a long table lunch.",
+  "category": "community",
+  "price": "R150 (sample price)"
  },
  {
   "id": "imp-fce308b91fc3",
@@ -134,7 +150,9 @@
   "source": {
    "name": "Sample community calendar",
    "url": "/feeds/sample-calendar.ics"
-  }
+  },
+  "category": "markets",
+  "free": true
  },
  {
   "id": "imp-ae4288ada8db",
@@ -147,7 +165,9 @@
   "source": {
    "name": "Sample tourism news feed",
    "url": "/feeds/sample-events.xml"
-  }
+  },
+  "category": "markets",
+  "price": "R50, kids free (sample price)"
  },
  {
   "id": "imp-30794e2b0bc1",
@@ -164,7 +184,9 @@
   "source": {
    "name": "Sample community calendar",
    "url": "/feeds/sample-calendar.ics"
-  }
+  },
+  "category": "markets",
+  "free": true
  },
  {
   "id": "imp-2b41ba90ee96",
@@ -181,7 +203,9 @@
   "source": {
    "name": "Sample community calendar",
    "url": "/feeds/sample-calendar.ics"
-  }
+  },
+  "category": "markets",
+  "free": true
  },
  {
   "id": "sample-trail-run",
@@ -194,7 +218,9 @@
    "lat": -33.7905,
    "lng": 19.8702
   },
-  "blurb": "SAMPLE. Short and long routes through the foothills."
+  "blurb": "SAMPLE. Short and long routes through the foothills.",
+  "category": "sport",
+  "price": "R80 (sample price)"
  },
  {
   "id": "imp-6c3a863cdad9",
@@ -211,7 +237,9 @@
   "source": {
    "name": "Sample community calendar",
    "url": "/feeds/sample-calendar.ics"
-  }
+  },
+  "category": "markets",
+  "free": true
  },
  {
   "id": "imp-a03a0ceadb9b",
@@ -223,7 +251,9 @@
   "source": {
    "name": "Sample tourism news feed",
    "url": "/feeds/sample-events.xml"
-  }
+  },
+  "category": "wine",
+  "price": "R150 (sample price)"
  },
  {
   "id": "imp-c65994f06b3f",
@@ -240,7 +270,9 @@
   "source": {
    "name": "Sample community calendar",
    "url": "/feeds/sample-calendar.ics"
-  }
+  },
+  "category": "markets",
+  "free": true
  },
  {
   "id": "imp-ece1f2510d1e",
@@ -257,7 +289,9 @@
   "source": {
    "name": "Sample community calendar",
    "url": "/feeds/sample-calendar.ics"
-  }
+  },
+  "category": "markets",
+  "free": true
  },
  {
   "id": "imp-e63e234f230a",
@@ -274,7 +308,9 @@
   "source": {
    "name": "Sample community calendar",
    "url": "/feeds/sample-calendar.ics"
-  }
+  },
+  "category": "markets",
+  "free": true
  },
  {
   "id": "imp-7fbc5e6aed99",
@@ -291,7 +327,9 @@
   "source": {
    "name": "Sample community calendar",
    "url": "/feeds/sample-calendar.ics"
-  }
+  },
+  "category": "markets",
+  "free": true
  },
  {
   "id": "sample-spring-rose-show",
@@ -304,7 +342,9 @@
    "lat": -33.8043,
    "lng": 19.8869
   },
-  "blurb": "SAMPLE. Blooms, teas and a plant sale."
+  "blurb": "SAMPLE. Blooms, teas and a plant sale.",
+  "category": "markets",
+  "price": "R50, kids free (sample price)"
  },
  {
   "id": "imp-4e4256f4c5bf",
@@ -321,7 +361,9 @@
   "source": {
    "name": "Sample community calendar",
    "url": "/feeds/sample-calendar.ics"
-  }
+  },
+  "category": "markets",
+  "free": true
  },
  {
   "id": "imp-500e44e8e35b",
@@ -338,7 +380,9 @@
   "source": {
    "name": "Sample community calendar",
    "url": "/feeds/sample-calendar.ics"
-  }
+  },
+  "category": "markets",
+  "free": true
  },
  {
   "id": "imp-72310e45c888",
@@ -355,6 +399,20 @@
   "source": {
    "name": "Sample community calendar",
    "url": "/feeds/sample-calendar.ics"
-  }
+  },
+  "category": "markets",
+  "free": true
+ },
+ {
+  "id": "sample-weekly-quiz-night",
+  "name": "Sample event: Weekly quiz night",
+  "date": "2026-12-01",
+  "time": "19:00",
+  "endTime": "21:30",
+  "repeat": "weekly:tue",
+  "address": "Sample pub, Robertson",
+  "blurb": "SAMPLE weekly special. Teams of up to six, pub grub specials and a prize for the winners.",
+  "category": "food",
+  "free": true
  }
 ]

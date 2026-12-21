@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Visit Montagu//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:sample-heritage-street-walk@montagutown.co.za
+DTSTAMP:20261221T000000Z
+DTSTART:20270924T080000Z
+DTEND:20270924T100000Z
+SUMMARY:Sample event: Heritage Street Walk
+LOCATION:Sample meeting point\, Montagu
+DESCRIPTION:SAMPLE. A guided walk past the town's old houses on Heritage D
+ ay.\nhttps://montagutown.co.za/events/sample-heritage-street-walk/
+URL:https://montagutown.co.za/events/sample-heritage-street-walk/
+END:VEVENT
+END:VCALENDAR

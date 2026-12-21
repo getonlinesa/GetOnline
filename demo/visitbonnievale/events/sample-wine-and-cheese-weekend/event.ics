@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Visit Bonnievale//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:sample-wine-and-cheese-weekend@visitbonnievale.co.za
+DTSTAMP:20261221T000000Z
+DTSTART:20270227T080000Z
+DTEND:20270228T100000Z
+SUMMARY:Sample event: Wine and Cheese Weekend
+LOCATION:Sample estates\, Bonnievale
+DESCRIPTION:SAMPLE. Cellars and cheese makers pair their best for one week
+ end.\nhttps://visitbonnievale.co.za/events/sample-wine-and-cheese-weekend
+ /
+URL:https://visitbonnievale.co.za/events/sample-wine-and-cheese-weekend/
+END:VEVENT
+END:VCALENDAR

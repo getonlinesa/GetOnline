@@ -5,14 +5,15 @@
 //   node tools/build.mjs --check  validate only (exit code 1 on errors), write nothing
 //
 // No dependencies: plain Node 18+. See README-businesses.md.
-import { readFile, writeFile, readdir, mkdir, stat } from 'node:fs/promises';
+import { readFile, writeFile, readdir, mkdir, stat, rm } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { stopArtSvg } from './stopart.mjs';
 import { townLook } from './look.mjs';
-import { validateEvents, catalogEntries, renderPages } from './pages.mjs';
+import { validateEvents, catalogEntries, renderPages, expandEvents } from './pages.mjs';
+import { eventPage, icsFile } from './eventpages.mjs';
 import { validateRoute, prepareRoute, placeEntries, routesForBrowser, routeCard, routePage, routesIndex } from './routes.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -20,6 +21,8 @@ const CHECK_ONLY = process.argv.includes('--check');
 const GENERATOR = 'visit-town business build';
 // Hand-made pages that link the shared CSS and JS; the build keeps their ?v= cache-busting numbers current.
 const HAND_MADE = ['index.html', 'directory/index.html', 'events/index.html', 'things-to-do/index.html', 'my-day/index.html', 'advertise/index.html', 'sponsor/index.html'];
+// Site pages that no business slug may use, on top of data/site.json "reservedSlugs".
+const BUILT_IN_SLUGS = ['list-your-business', 'terms', 'privacy', 'contact', 'map'];
 
 // ---------------------------------------------------------------- helpers
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -119,6 +122,17 @@ function parseDays(key) {
   }
   return [...out];
 }
+// Opening hours as 7 lists of [open, close] (Monday first), or null when any line can't be read.
+function weekHours(hours) {
+  if (!hours) return null;
+  const week = Array.from({ length: 7 }, () => null);
+  for (const [k, v] of Object.entries(hours)) {
+    const d = parseDays(k); const t = parseTimes(v);
+    if (!d || !t) return null;
+    for (const i of d) week[i] = t;
+  }
+  return week;
+}
 function parseTimes(value) {
   const v = String(value).trim().toLowerCase();
   if (v === 'closed') return [];
@@ -175,7 +189,8 @@ function validate(b, file, site, existingDirs) {
   if (!b.name || typeof b.name !== 'string') fail(where, 'missing "name".');
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(b.slug || '')) fail(where, `bad slug "${b.slug ?? ''}". Use lower-case letters, numbers and single hyphens, e.g. "sample-guesthouse".`);
   else if (`${b.slug}.json` !== file) fail(where, `the file name must match the slug: rename it to ${b.slug}.json.`);
-  if (site.reservedSlugs.includes(b.slug)) fail(where, `slug "${b.slug}" clashes with a site page or folder (${site.reservedSlugs.join(', ')}).`);
+  const reserved = [...site.reservedSlugs, ...BUILT_IN_SLUGS];
+  if (reserved.includes(b.slug)) fail(where, `slug "${b.slug}" clashes with a site page or folder (${reserved.join(', ')}).`);
   else if (existingDirs.has(b.slug)) fail(where, `slug "${b.slug}" clashes with an existing folder that this build did not make. Choose another slug.`);
   if (!CATEGORIES.includes(b.category)) fail(where, `unknown category "${b.category ?? ''}". Use one of: ${CATEGORIES.join(', ')}.`);
   if (site.sampleMode && b.name && !/^Sample Business/i.test(b.name)) warn(where, 'sample mode is on but the name does not start with "Sample Business".');
@@ -257,6 +272,11 @@ const ICON = {
 };
 const icon = (name, cls = 'ic') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICON[name]}</svg>`;
 
+// ---------------------------------------------------------------- terms tick box (every form that sends details)
+// Required: the form cannot be sent until it is ticked. app.js adds the date and time it was accepted.
+export const termsBox = (root) => `<label class="check terms"><input type="checkbox" name="Terms accepted" value="Yes" required> <span>I accept the <a href="${root}terms/" target="_blank">Terms of use</a> and <a href="${root}privacy/" target="_blank">Privacy policy</a></span></label>`;
+export const USE_LINE = 'We use these details only for this request and to show your listing or event. We do not sell your details.';
+
 // ---------------------------------------------------------------- site frame (shared header and footer)
 function frameHead(site, { title, description, canonical, root, extraHead = '', bodyClass = '', current = '/directory/', bodyAttrs = '' }) {
   return `<!doctype html>
@@ -278,7 +298,7 @@ ${site.sampleMode ? '<div class="preview-bar">Preview: all listings, events and 
 <a class="brand" href="${root}"><img src="${root}assets/img/favicon.svg" alt="" width="38" height="38"><span>${esc(site.siteName)}</span></a>
 <a class="header-sponsor" href="${root}${site.sponsor.page.replace(/^\//, '')}"><small>Sponsored by</small><img src="${root}${site.sponsor.logo.replace(/^\//, '')}" alt="${esc(site.sponsor.name)}" width="96" height="32"></a>
 <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
-<nav id="menu" aria-label="Main">${site.nav.map((n) => `<a href="${root}${n.href.replace(/^\//, '')}"${n.href === current ? ' aria-current="page"' : ''}>${esc(n.label)}</a>`).join('')}</nav>
+<nav id="menu" aria-label="Main">${site.nav.map((n) => `<a href="${root}${n.href.replace(/^\//, '')}"${n.href === current ? ' aria-current="page"' : ''}>${esc(n.label)}</a>`).join('')}<a class="nav-cta" href="${root}list-your-business/"${current === '/list-your-business/' ? ' aria-current="page"' : ''}>List your business free</a></nav>
 </div></header>`;
 }
 function frameFoot(site, root, scripts) {
@@ -288,10 +308,11 @@ function frameFoot(site, root, scripts) {
 <div><h2>Newsletter</h2><form class="newsletter" data-form="newsletter" data-subject="Newsletter sign-up">
 <label for="footer-email">Email address</label>
 <div class="row"><input id="footer-email" name="Email" type="email" autocomplete="email" required placeholder="you@example.com"><button class="btn btn-gold">Sign up</button></div>
+${termsBox(root)}
 <p class="fine">Town news and events, with thanks to ${esc(site.sponsor.name)}. Unsubscribe any time.</p>
 <p class="form-status" role="status"></p></form></div>
-<div><h2>Explore</h2><ul>${site.nav.map((n) => `<li><a href="${root}${n.href.replace(/^\//, '')}">${esc(n.label)}</a></li>`).join('')}<li><a href="${root}${site.sponsor.page.replace(/^\//, '')}">Our sponsor</a></li></ul></div>
-</div><p class="credit">© ${year} ${esc(site.siteName)} · <a href="https://getonlinesa.co.za" target="_blank" rel="noopener">Website by Get Online SA</a></p></footer>
+<div><h2>Explore</h2><ul>${site.nav.map((n) => `<li><a href="${root}${n.href.replace(/^\//, '')}">${esc(n.label)}</a></li>`).join('')}<li><a href="${root}${site.sponsor.page.replace(/^\//, '')}">Our sponsor</a></li><li><a href="${root}list-your-business/">List your business free</a></li></ul></div>
+</div><p class="credit"><a href="${root}contact/">Contact</a> · <a href="${root}terms/">Terms of use</a> · <a href="${root}privacy/">Privacy policy</a><br>© ${year} ${esc(site.siteName)} · <a href="https://getonlinesa.co.za" target="_blank" rel="noopener">Website by Get Online SA</a></p></footer>
 <a class="myday-float" href="${root}my-day/">My Day (<span data-count>0</span>)</a>
 <div class="toast" role="status" aria-live="polite"></div>
 ${scripts}
@@ -462,6 +483,8 @@ ${canEmail ? `<div class="bz-email-only"${canWA ? ' hidden' : ''}>
 ${site.endpoints.turnstileSiteKey ? `<div class="cf-turnstile" data-sitekey="${esc(site.endpoints.turnstileSiteKey)}"></div>` : ''}
 ${site.endpoints.booking ? '' : '<p class="bz-todo">Preview: email requests are not connected yet (needs the booking endpoint and Cloudflare Turnstile key in data/site.json). Nothing is sent.</p>'}
 </div>` : ''}
+${termsBox(root)}
+<p class="fine">${USE_LINE}</p>
 <div class="bz-dialog-actions"><button type="submit" class="bz-btn bz-btn-primary" data-submit>${canWA ? `${icon('whatsapp')} Open WhatsApp` : 'Send request'}</button><button type="button" class="bz-btn bz-btn-line" data-close>Cancel</button></div>
 <p class="form-status" role="status" aria-live="polite"></p>
 ${external ? `<p class="fine">Prefer to book online? <a href="${esc(external)}" target="_blank" rel="noopener" data-track="booking_request" data-method="external">Book online</a></p>` : ''}
@@ -485,12 +508,12 @@ ${external ? `<p class="fine">Prefer to book online? <a href="${esc(external)}" 
     ...others.filter((x) => !x._featured && x.category === b.category),
     ...others.filter((x) => !x._featured && x.category !== b.category),
   ].slice(0, 4);
-  const evs = events.slice(0, 8).map((e) => {
+  const evs = events.filter((e, i, all) => all.findIndex((x) => x.url === e.url) === i).slice(0, 8).map((e) => {
     const d = new Date(`${e.date}T00:00:00Z`);
     return `<article class="event" data-end="${e.endDate || e.date}">
 <div class="date" aria-hidden="true"><strong>${d.getUTCDate()}</strong><span>${d.toLocaleDateString('en-ZA', { month: 'short', timeZone: 'UTC' })}</span><small>${d.getUTCFullYear()}</small></div>
 <div class="event-body"><h3>${esc(e.name)}</h3><p class="meta">${esc(e.when || '')} · ${esc(e.address || '')}</p>
-<div class="actions"><button type="button" class="btn btn-add " data-add="${esc(e.id)}" aria-pressed="false">Add to my day</button><a class="btn btn-line" href="${root}events/">Details</a></div></div></article>`;
+<div class="actions"><button type="button" class="btn btn-add " data-add="${esc(e.id)}" aria-pressed="false">Add to my day</button><a class="btn btn-line" href="${root}${esc(e.url)}">Details</a></div></div></article>`;
   }).join('');
 
   const head = `<link rel="preload" href="${root}assets/fonts/${FONTS[th.fonts.heading][0][2]}" as="font" type="font/woff2" crossorigin>
@@ -536,6 +559,7 @@ ${sections.join('\n')}
 <div class="grid grid-4" data-featured-sort>${pick.map((x) => card(x, root)).join('')}</div>
 ${evs ? `<h3 class="more-events">Coming up</h3><div class="event-list two" data-limit="2">${evs}</div><p class="empty" hidden>No upcoming events listed yet. <a href="${root}events/">See the calendar</a>.</p>` : ''}
 </section>
+<p class="wrap fine report">Something wrong on this page? <a href="https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`Hello ${site.siteName}, something is wrong on the page for ${plainName(b.name)} (${canonical}): `)}" target="_blank" rel="noopener">Tell us on WhatsApp</a></p>
 <aside class="upsell wrap" aria-label="Get Online SA"><p><strong>${esc(site.upsell.text.split('?')[0])}?</strong> ${esc(site.upsell.text.split('?').slice(1).join('?').trim())}</p><a class="btn btn-gold" href="${esc(site.upsell.url)}" target="_blank" rel="noopener">Talk to Get Online SA</a></aside>
 ${bookDialog}
 ${shareDialog}
@@ -595,6 +619,7 @@ async function main() {
   }
   validateEvents(eventData, placeData, site, { fail, warn });
   if (errors.length) return report(1);
+  const expandedEvents = expandEvents(eventData, today);
 
   for (const b of businesses) {
     b._theme = resolveTheme(b);
@@ -614,7 +639,7 @@ async function main() {
   }
   const byName = (a, b) => plainName(a.name).localeCompare(plainName(b.name));
   const sorted = [...businesses.filter((b) => b._featured).sort(byName), ...businesses.filter((b) => !b._featured).sort(byName)];
-  const eventCatalog = catalogEntries(eventData, placeData, site);
+  const eventCatalog = catalogEntries(expandedEvents, placeData, site);
   const events = Object.entries(eventCatalog).filter(([, c]) => c.type === 'Event' && (c.endDate || c.date) >= today).map(([id, c]) => ({ id, ...c })).sort((a, b) => a.date.localeCompare(b.date));
 
   const businessBySlug = new Map(businesses.map((b) => [b.slug, b]));
@@ -636,7 +661,7 @@ async function main() {
       name: b.name, type: b.category, address: b.address ? `${b.address}` : `${site.town}`, phone: b.phone ? prettyPhone(b.phone) : '',
       ...(b.geo ? { lat: b.geo.lat, lng: b.geo.lng } : { mapQuery: `${b.name}, ${b.address || site.town}` }),
       url: `${b.slug}/`, featured: b._featured, ...(b._featured && b.featured.until ? { featuredUntil: b.featured.until } : {}),
-      img: b._cardImg.src, blurb: b.tagline || '',
+      img: b._cardImg.src, blurb: b.tagline || '', ...(weekHours(b.hours) ? { open: weekHours(b.hours) } : {}),
       ...(b.booking ? { booking: { methods: b.booking.methods || ['whatsapp'], type: b.booking.type || 'appointment' }, ...(b.whatsapp ? { whatsapp: digits(b.whatsapp) } : {}) } : {}),
     };
   }
@@ -677,14 +702,30 @@ async function main() {
 
   // --- versions for cache busting
   const v = async (p) => hash(await read(p));
-  const versions = { data: hash(newDataJs), app: await v('assets/app.js'), track: await v('assets/track.js'), site: await v('assets/styles.css'), base: await v('assets/biz/base.css'), bizjs: await v('assets/biz/business.js'), routescss: await v('assets/routes.css'), routesjs: await v('assets/routes.js'), planner: await v('assets/planner.js') };
+  const versions = { data: hash(newDataJs), map: await v('assets/map.js'), app: await v('assets/app.js'), track: await v('assets/track.js'), site: await v('assets/styles.css'), base: await v('assets/biz/base.css'), bizjs: await v('assets/biz/business.js'), routescss: await v('assets/routes.css'), routesjs: await v('assets/routes.js'), planner: await v('assets/planner.js') };
   for (const s of Object.keys(STYLES)) versions[s] = await v(`assets/biz/style-${s}.css`);
 
   // --- town pages from templates/ (home, directory, events, things to do, My Day, advertise, sponsor)
-  const townPages = await renderPages(ROOT, { site, esc, frameHead, frameFoot, events: eventData, places: placeData, today, versions, warn });
+  const townPages = await renderPages(ROOT, { site, esc, frameHead, frameFoot, events: expandedEvents, places: placeData, today, versions, warn, termsBox, USE_LINE });
   for (const [file, html] of townPages) {
     await mkdir(join(ROOT, file, '..'), { recursive: true });
     await writeFile(join(ROOT, file), html);
+  }
+
+  // --- event pages (events/<id>/ with event.ics); pages of events that have passed are removed
+  const upcomingEvents = expandedEvents.filter((e) => (e.endDate || e.date) >= today).sort((a, b) => a.date.localeCompare(b.date) || (a.time || '').localeCompare(b.time || '') || a.name.localeCompare(b.name));
+  const seriesMap = new Map();
+  for (const e of upcomingEvents) seriesMap.set(e.series, [...(seriesMap.get(e.series) || []), e]);
+  const now = `${today.replace(/-/g, '')}T000000Z`; // calendar file stamp: the build day, so files only change when a day's build does
+  for (const [id, series] of seriesMap) {
+    await mkdir(join(ROOT, 'events', id), { recursive: true });
+    await writeFile(join(ROOT, 'events', id, 'index.html'), eventPage(series, { site, esc, frameHead, frameFoot, versions, allUpcoming: upcomingEvents }));
+    await writeFile(join(ROOT, 'events', id, 'event.ics'), icsFile(series[0], { site, url: `${site.domain}/events/${id}/`, now }));
+  }
+  for (const e of await readdir(join(ROOT, 'events'), { withFileTypes: true })) {
+    if (!e.isDirectory() || seriesMap.has(e.name)) continue;
+    const idx = join(ROOT, 'events', e.name, 'index.html');
+    if (existsSync(idx) && (await readFile(idx, 'utf8')).includes(`content="${GENERATOR}"`)) await rm(join(ROOT, 'events', e.name), { recursive: true });
   }
 
   // --- business pages
@@ -737,8 +778,8 @@ async function main() {
   }
 
   // --- sitemap
-  const pages = ['', 'directory/', 'events/', 'things-to-do/', 'routes/', 'my-day/', 'advertise/', 'sponsor/'];
-  const urls = [...pages, ...routes.map((r) => r._url), ...sorted.map((b) => `${b.slug}/`)].map((p) => `<url><loc>${site.domain}/${p}</loc></url>`);
+  const pages = ['', 'directory/', 'events/', 'map/', 'things-to-do/', 'routes/', 'my-day/', 'advertise/', 'list-your-business/', 'sponsor/', 'contact/', 'terms/', 'privacy/'];
+  const urls = [...pages, ...[...seriesMap.keys()].map((id) => `events/${id}/`), ...routes.map((r) => r._url), ...sorted.map((b) => `${b.slug}/`)].map((p) => `<url><loc>${site.domain}/${p}</loc></url>`);
   await writeFile(join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
 
   // --- generated pages whose data file has gone

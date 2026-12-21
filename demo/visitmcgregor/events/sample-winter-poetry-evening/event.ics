@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Visit McGregor//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:sample-winter-poetry-evening@visitmcgregor.co.za
+DTSTAMP:20261221T000000Z
+DTSTART:20270612T160000Z
+DTEND:20270612T183000Z
+SUMMARY:Sample event: Winter Poetry Evening
+LOCATION:Sample hall\, McGregor
+DESCRIPTION:SAMPLE. Readings by the fire\, with soup and local wine.\nhttp
+ s://visitmcgregor.co.za/events/sample-winter-poetry-evening/
+URL:https://visitmcgregor.co.za/events/sample-winter-poetry-evening/
+END:VEVENT
+END:VCALENDAR

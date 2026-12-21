@@ -32,6 +32,10 @@
       "href": "/events/"
     },
     {
+      "label": "Map",
+      "href": "/map/"
+    },
+    {
       "label": "Things to do",
       "href": "/things-to-do/"
     },
@@ -61,7 +65,12 @@
     "sitemap.xml",
     "robots.txt",
     "404",
-    "routes"
+    "routes",
+    "map",
+    "list-your-business",
+    "terms",
+    "privacy",
+    "contact"
   ],
   "endpoints": {
     "track": "",

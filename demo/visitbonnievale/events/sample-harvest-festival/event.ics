@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Visit Bonnievale//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:sample-harvest-festival@visitbonnievale.co.za
+DTSTAMP:20261221T000000Z
+DTSTART:20270313T080000Z
+DTEND:20270313T150000Z
+SUMMARY:Sample event: Harvest Festival
+LOCATION:Sample showgrounds\, Bonnievale
+DESCRIPTION:SAMPLE. Grape stomping\, food stalls and live music.\nhttps://
+ visitbonnievale.co.za/events/sample-harvest-festival/
+URL:https://visitbonnievale.co.za/events/sample-harvest-festival/
+END:VEVENT
+END:VCALENDAR

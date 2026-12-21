@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="generator" content="visit-town business build">
 <title>Events in McGregor | Visit McGregor</title>
-<meta name="description" content="What is on in McGregor: markets, festivals and community events. Add events to your day or submit your own.">
+<meta name="description" content="What is on in McGregor: markets, music, food and wine specials, sport and community events. Add events to your day or add your own for free.">
 <meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="https://visitmcgregor.co.za/events/">
 <meta name="theme-color" content="#3b4a5c">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/styles.css?v=9e0b9250">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Visit McGregor"><meta property="og:title" content="Events in McGregor | Visit McGregor"><meta property="og:description" content="What is on in McGregor: markets, festivals and community events. Add events to your day or submit your own."><meta property="og:url" content="https://visitmcgregor.co.za/events/">
+<link rel="stylesheet" href="../assets/styles.css?v=35d2caf9">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Visit McGregor"><meta property="og:title" content="Events in McGregor | Visit McGregor"><meta property="og:description" content="What is on in McGregor: markets, music, food and wine specials, sport and community events. Add events to your day or add your own for free."><meta property="og:url" content="https://visitmcgregor.co.za/events/">
 </head>
 <body class="" data-root="../">
 <a class="skip" href="#main">Skip to content</a>
@@ -20,93 +20,134 @@
 <a class="brand" href="../"><img src="../assets/img/favicon.svg" alt="" width="38" height="38"><span>Visit McGregor</span></a>
 <a class="header-sponsor" href="../sponsor/"><small>Sponsored by</small><img src="../assets/img/sponsor.svg" alt="[Sponsor]" width="96" height="32"></a>
 <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
-<nav id="menu" aria-label="Main"><a href="../routes/">Routes</a><a href="../directory/">Directory</a><a href="../events/" aria-current="page">Events</a><a href="../things-to-do/">Things to do</a><a href="../my-day/">My Day</a><a href="../advertise/">Advertise</a></nav>
+<nav id="menu" aria-label="Main"><a href="../routes/">Routes</a><a href="../directory/">Directory</a><a href="../events/" aria-current="page">Events</a><a href="../map/">Map</a><a href="../things-to-do/">Things to do</a><a href="../my-day/">My Day</a><a href="../advertise/">Advertise</a><a class="nav-cta" href="../list-your-business/">List your business free</a></nav>
 </div></header>
 <main id="main">
-<section class="page-head"><div class="wrap"><h1>Events in McGregor</h1><p>Markets, festivals and community happenings. Imported calendars are refreshed on a schedule.</p></div></section>
+<section class="page-head"><div class="wrap"><h1>Events in McGregor</h1><p>Markets, music, food and wine specials, sport and community happenings. Organising something? <a class="on-dark" href="#submit">Add your event for free</a>.</p></div></section>
 <section class="wrap section">
-<div class="featured-events"><!--events:featured--><div class="featured-event" data-end="2027-02-14"><img src="../assets/img/shop-2.svg" alt="" width="800" height="600"><div><span class="badge inline">Featured event</span><h2>Sample event: Open Studios Weekend</h2><p class="meta">Sat 13 February 2027 to Sun 14 February 2027 · Sample studios, McGregor</p><p>SAMPLE. Village artists and potters open their studios to visitors.</p><button type="button" class="btn btn-add " data-add="sample-open-studios-weekend" aria-pressed="false">Add to my day</button></div></div><!--/events:featured--></div>
+<div class="featured-events"><!--events:featured--><div class="featured-event" data-end="2027-02-14"><img src="../assets/img/shop-2.svg" alt="" width="800" height="600"><div><span class="badge inline">Featured event</span><h2>Sample event: Open Studios Weekend</h2><p class="meta">Sat 13 February 2027 to Sun 14 February 2027 · Sample studios, McGregor</p><p>SAMPLE. Village artists and potters open their studios to visitors.</p><div class="actions"><button type="button" class="btn btn-add " data-add="sample-open-studios-weekend" aria-pressed="false">Add to my day</button><a class="btn btn-line" href="../events/sample-open-studios-weekend/">Details</a></div></div></div><!--/events:featured--></div>
 <aside class="sponsor-banner" aria-label="Town sponsor"><a href="../sponsor/"><img src="../assets/img/sponsor.svg" alt="[Sponsor] logo" width="180" height="60" loading="lazy"></a><p>Events brought to you by [Sponsor]</p><a class="more" href="../sponsor/">About our sponsor</a></aside>
-<h2>Calendar</h2><div class="calendar" id="calendar" hidden></div>
-<div class="chips" role="group" aria-label="Show"><button type="button" class="chip" data-source-filter="all" aria-pressed="true">All events</button><button type="button" class="chip" data-source-filter="local" aria-pressed="false">Added locally</button><button type="button" class="chip" data-source-filter="imported" aria-pressed="false">Imported</button></div>
-<p class="day-filter" hidden></p>
-<!--events:months--><div class="month"><h3>December 2026</h3><div class="event-list"><article class="event" data-end="2026-12-19" data-source="local">
-<div class="date" aria-hidden="true"><strong>19</strong><span>Dec</span><small>2026</small></div>
-<div class="event-body"><h4>Sample event: Village Christmas Market</h4><p class="meta">Sat 19 December 2026, 16:00 to 20:00 · Sample venue, McGregor</p><p>SAMPLE. Gifts from village makers, festive bakes and carols at dusk.</p>
+<h2>What's on</h2>
+<div class="ev-filters">
+<div class="week" id="week" hidden aria-label="Next 7 days"></div>
+<div class="chips" role="group" aria-label="Quick filters"><button type="button" class="chip" data-toggle="weekend" aria-pressed="false">This weekend</button><button type="button" class="chip" data-toggle="free" aria-pressed="false">Free</button></div>
+<div class="chips" role="group" aria-label="Type of event"><button type="button" class="chip" data-type-filter="" aria-pressed="true">All types</button><!--events:types--><button type="button" class="chip" data-type-filter="markets" aria-pressed="false">Markets and festivals</button><button type="button" class="chip" data-type-filter="music" aria-pressed="false">Music and shows</button><button type="button" class="chip" data-type-filter="food" aria-pressed="false">Food and drink specials</button><button type="button" class="chip" data-type-filter="wine" aria-pressed="false">Wine and tastings</button><button type="button" class="chip" data-type-filter="sport" aria-pressed="false">Sport and outdoors</button><button type="button" class="chip" data-type-filter="community" aria-pressed="false">Community</button><!--/events:types--></div>
+</div>
+<div class="ev-layout"><div><div class="calendar" id="calendar" hidden></div>
+<div class="chips small" role="group" aria-label="Show"><button type="button" class="chip" data-source-filter="all" aria-pressed="true">All events</button><button type="button" class="chip" data-source-filter="local" aria-pressed="false">Added locally</button><button type="button" class="chip" data-source-filter="imported" aria-pressed="false">Imported</button></div></div>
+<div><p class="day-filter" hidden></p><p class="result-count" role="status"></p>
+<!--events:months--><div class="month"><h3>December 2026</h3><div class="event-list"><article class="event" data-end="2026-12-24" data-source="local" data-id="sample-weekly-quiz-night-2026-12-24">
+<div class="date" aria-hidden="true"><strong>24</strong><span>Dec</span><small>2026</small></div>
+<div class="event-body"><h4><a href="../events/sample-weekly-quiz-night/">Sample event: Weekly quiz night</a></h4><p class="tags"><span class="tag">Food and drink specials</span><span class="tag tag-free">Free</span><span class="tag tag-repeat">Every Thursday</span></p><p class="meta">Thu 24 December 2026, 19:00 to 21:30 · Sample pub, McGregor</p><p>SAMPLE weekly special. Teams of up to six, pub grub specials and a prize for the winners.</p>
 
-<div class="actions"><button type="button" class="btn btn-add " data-add="sample-village-christmas-market" aria-pressed="false">Add to my day</button></div></div></article></div></div><div class="month"><h3>January 2027</h3><div class="event-list"><article class="event" data-end="2027-01-02" data-source="local">
+<div class="actions"><button type="button" class="btn btn-add " data-add="sample-weekly-quiz-night-2026-12-24" aria-pressed="false">Add to my day</button><a class="btn btn-line" href="../events/sample-weekly-quiz-night/">Details</a></div></div></article><article class="event" data-end="2026-12-31" data-source="local" data-id="sample-weekly-quiz-night-2026-12-31">
+<div class="date" aria-hidden="true"><strong>31</strong><span>Dec</span><small>2026</small></div>
+<div class="event-body"><h4><a href="../events/sample-weekly-quiz-night/">Sample event: Weekly quiz night</a></h4><p class="tags"><span class="tag">Food and drink specials</span><span class="tag tag-free">Free</span><span class="tag tag-repeat">Every Thursday</span></p><p class="meta">Thu 31 December 2026, 19:00 to 21:30 · Sample pub, McGregor</p><p>SAMPLE weekly special. Teams of up to six, pub grub specials and a prize for the winners.</p>
+
+<div class="actions"><button type="button" class="btn btn-add " data-add="sample-weekly-quiz-night-2026-12-31" aria-pressed="false">Add to my day</button><a class="btn btn-line" href="../events/sample-weekly-quiz-night/">Details</a></div></div></article></div></div><div class="month"><h3>January 2027</h3><div class="event-list"><article class="event" data-end="2027-01-02" data-source="local" data-id="sample-new-year-heritage-stroll">
 <div class="date" aria-hidden="true"><strong>2</strong><span>Jan</span><small>2027</small></div>
-<div class="event-body"><h4>Sample event: New Year Heritage Stroll</h4><p class="meta">Sat 2 January 2027, 08:00 to 10:00 · Sample meeting point, McGregor</p><p>SAMPLE. A guided morning walk past the old cottages and gardens.</p>
+<div class="event-body"><h4><a href="../events/sample-new-year-heritage-stroll/">Sample event: New Year Heritage Stroll</a></h4><p class="tags"><span class="tag">Sport and outdoors</span><span class="tag tag-free">Free</span></p><p class="meta">Sat 2 January 2027, 08:00 to 10:00 · Sample meeting point, McGregor</p><p>SAMPLE. A guided morning walk past the old cottages and gardens.</p>
 
-<div class="actions"><button type="button" class="btn btn-add " data-add="sample-new-year-heritage-stroll" aria-pressed="false">Add to my day</button></div></div></article><article class="event" data-end="2027-01-09" data-source="imported">
+<div class="actions"><button type="button" class="btn btn-add " data-add="sample-new-year-heritage-stroll" aria-pressed="false">Add to my day</button><a class="btn btn-line" href="../events/sample-new-year-heritage-stroll/">Details</a></div></div></article><article class="event" data-end="2027-01-07" data-source="local" data-id="sample-weekly-quiz-night-2027-01-07">
+<div class="date" aria-hidden="true"><strong>7</strong><span>Jan</span><small>2027</small></div>
+<div class="event-body"><h4><a href="../events/sample-weekly-quiz-night/">Sample event: Weekly quiz night</a></h4><p class="tags"><span class="tag">Food and drink specials</span><span class="tag tag-free">Free</span><span class="tag tag-repeat">Every Thursday</span></p><p class="meta">Thu 7 January 2027, 19:00 to 21:30 · Sample pub, McGregor</p><p>SAMPLE weekly special. Teams of up to six, pub grub specials and a prize for the winners.</p>
+
+<div class="actions"><button type="button" class="btn btn-add " data-add="sample-weekly-quiz-night-2027-01-07" aria-pressed="false">Add to my day</button><a class="btn btn-line" href="../events/sample-weekly-quiz-night/">Details</a></div></div></article><article class="event" data-end="2027-01-09" data-source="imported" data-id="imp-mcgregor-market-2027-01">
 <div class="date" aria-hidden="true"><strong>9</strong><span>Jan</span><small>2027</small></div>
-<div class="event-body"><h4>Sample event: Saturday Craft Market</h4><p class="meta">Sat 9 January 2027, 09:00 to 12:00 · Sample square, McGregor</p><p>SAMPLE imported event. Produce, bakes and crafts.</p>
+<div class="event-body"><h4><a href="../events/imp-mcgregor-market-2027-01/">Sample event: Saturday Craft Market</a></h4><p class="tags"><span class="tag">Markets and festivals</span><span class="tag tag-free">Free</span></p><p class="meta">Sat 9 January 2027, 09:00 to 12:00 · Sample square, McGregor</p><p>SAMPLE imported event. Produce, bakes and crafts.</p>
 <p class="source">Imported from <a href="../feeds/sample-calendar.ics" target="_blank" rel="noopener nofollow">Sample town calendar</a></p>
-<div class="actions"><button type="button" class="btn btn-add " data-add="imp-mcgregor-market-2027-01" aria-pressed="false">Add to my day</button></div></div></article></div></div><div class="month"><h3>February 2027</h3><div class="event-list"><article class="event" data-end="2027-02-06" data-source="imported">
+<div class="actions"><button type="button" class="btn btn-add " data-add="imp-mcgregor-market-2027-01" aria-pressed="false">Add to my day</button><a class="btn btn-line" href="../events/imp-mcgregor-market-2027-01/">Details</a></div></div></article><article class="event" data-end="2027-01-14" data-source="local" data-id="sample-weekly-quiz-night-2027-01-14">
+<div class="date" aria-hidden="true"><strong>14</strong><span>Jan</span><small>2027</small></div>
+<div class="event-body"><h4><a href="../events/sample-weekly-quiz-night/">Sample event: Weekly quiz night</a></h4><p class="tags"><span class="tag">Food and drink specials</span><span class="tag tag-free">Free</span><span class="tag tag-repeat">Every Thursday</span></p><p class="meta">Thu 14 January 2027, 19:00 to 21:30 · Sample pub, McGregor</p><p>SAMPLE weekly special. Teams of up to six, pub grub specials and a prize for the winners.</p>
+
+<div class="actions"><button type="button" class="btn btn-add " data-add="sample-weekly-quiz-night-2027-01-14" aria-pressed="false">Add to my day</button><a class="btn btn-line" href="../events/sample-weekly-quiz-night/">Details</a></div></div></article><article class="event" data-end="2027-01-21" data-source="local" data-id="sample-weekly-quiz-night-2027-01-21">
+<div class="date" aria-hidden="true"><strong>21</strong><span>Jan</span><small>2027</small></div>
+<div class="event-body"><h4><a href="../events/sample-weekly-quiz-night/">Sample event: Weekly quiz night</a></h4><p class="tags"><span class="tag">Food and drink specials</span><span class="tag tag-free">Free</span><span class="tag tag-repeat">Every Thursday</span></p><p class="meta">Thu 21 January 2027, 19:00 to 21:30 · Sample pub, McGregor</p><p>SAMPLE weekly special. Teams of up to six, pub grub specials and a prize for the winners.</p>
+
+<div class="actions"><button type="button" class="btn btn-add " data-add="sample-weekly-quiz-night-2027-01-21" aria-pressed="false">Add to my day</button><a class="btn btn-line" href="../events/sample-weekly-quiz-night/">Details</a></div></div></article><article class="event" data-end="2027-01-28" data-source="local" data-id="sample-weekly-quiz-night-2027-01-28">
+<div class="date" aria-hidden="true"><strong>28</strong><span>Jan</span><small>2027</small></div>
+<div class="event-body"><h4><a href="../events/sample-weekly-quiz-night/">Sample event: Weekly quiz night</a></h4><p class="tags"><span class="tag">Food and drink specials</span><span class="tag tag-free">Free</span><span class="tag tag-repeat">Every Thursday</span></p><p class="meta">Thu 28 January 2027, 19:00 to 21:30 · Sample pub, McGregor</p><p>SAMPLE weekly special. Teams of up to six, pub grub specials and a prize for the winners.</p>
+
+<div class="actions"><button type="button" class="btn btn-add " data-add="sample-weekly-quiz-night-2027-01-28" aria-pressed="false">Add to my day</button><a class="btn btn-line" href="../events/sample-weekly-quiz-night/">Details</a></div></div></article></div></div><div class="month"><h3>February 2027</h3><div class="event-list"><article class="event" data-end="2027-02-04" data-source="local" data-id="sample-weekly-quiz-night-2027-02-04">
+<div class="date" aria-hidden="true"><strong>4</strong><span>Feb</span><small>2027</small></div>
+<div class="event-body"><h4><a href="../events/sample-weekly-quiz-night/">Sample event: Weekly quiz night</a></h4><p class="tags"><span class="tag">Food and drink specials</span><span class="tag tag-free">Free</span><span class="tag tag-repeat">Every Thursday</span></p><p class="meta">Thu 4 February 2027, 19:00 to 21:30 · Sample pub, McGregor</p><p>SAMPLE weekly special. Teams of up to six, pub grub specials and a prize for the winners.</p>
+
+<div class="actions"><button type="button" class="btn btn-add " data-add="sample-weekly-quiz-night-2027-02-04" aria-pressed="false">Add to my day</button><a class="btn btn-line" href="../events/sample-weekly-quiz-night/">Details</a></div></div></article><article class="event" data-end="2027-02-06" data-source="imported" data-id="imp-mcgregor-market-2027-02">
 <div class="date" aria-hidden="true"><strong>6</strong><span>Feb</span><small>2027</small></div>
-<div class="event-body"><h4>Sample event: Saturday Craft Market</h4><p class="meta">Sat 6 February 2027, 09:00 to 12:00 · Sample square, McGregor</p><p>SAMPLE imported event. Produce, bakes and crafts.</p>
+<div class="event-body"><h4><a href="../events/imp-mcgregor-market-2027-02/">Sample event: Saturday Craft Market</a></h4><p class="tags"><span class="tag">Markets and festivals</span><span class="tag tag-free">Free</span></p><p class="meta">Sat 6 February 2027, 09:00 to 12:00 · Sample square, McGregor</p><p>SAMPLE imported event. Produce, bakes and crafts.</p>
 <p class="source">Imported from <a href="../feeds/sample-calendar.ics" target="_blank" rel="noopener nofollow">Sample town calendar</a></p>
-<div class="actions"><button type="button" class="btn btn-add " data-add="imp-mcgregor-market-2027-02" aria-pressed="false">Add to my day</button></div></div></article><article class="event" data-end="2027-02-14" data-source="local">
+<div class="actions"><button type="button" class="btn btn-add " data-add="imp-mcgregor-market-2027-02" aria-pressed="false">Add to my day</button><a class="btn btn-line" href="../events/imp-mcgregor-market-2027-02/">Details</a></div></div></article><article class="event" data-end="2027-02-11" data-source="local" data-id="sample-weekly-quiz-night-2027-02-11">
+<div class="date" aria-hidden="true"><strong>11</strong><span>Feb</span><small>2027</small></div>
+<div class="event-body"><h4><a href="../events/sample-weekly-quiz-night/">Sample event: Weekly quiz night</a></h4><p class="tags"><span class="tag">Food and drink specials</span><span class="tag tag-free">Free</span><span class="tag tag-repeat">Every Thursday</span></p><p class="meta">Thu 11 February 2027, 19:00 to 21:30 · Sample pub, McGregor</p><p>SAMPLE weekly special. Teams of up to six, pub grub specials and a prize for the winners.</p>
+
+<div class="actions"><button type="button" class="btn btn-add " data-add="sample-weekly-quiz-night-2027-02-11" aria-pressed="false">Add to my day</button><a class="btn btn-line" href="../events/sample-weekly-quiz-night/">Details</a></div></div></article><article class="event" data-end="2027-02-14" data-source="local" data-id="sample-open-studios-weekend">
 <div class="date" aria-hidden="true"><strong>13</strong><span>Feb</span><small>2027</small></div>
-<div class="event-body"><h4>Sample event: Open Studios Weekend</h4><p class="meta">Sat 13 February 2027 to Sun 14 February 2027 · Sample studios, McGregor</p><p>SAMPLE. Village artists and potters open their studios to visitors.</p>
+<div class="event-body"><h4><a href="../events/sample-open-studios-weekend/">Sample event: Open Studios Weekend</a></h4><p class="tags"><span class="tag">Markets and festivals</span><span class="tag tag-free">Free</span></p><p class="meta">Sat 13 February 2027 to Sun 14 February 2027 · Sample studios, McGregor</p><p>SAMPLE. Village artists and potters open their studios to visitors.</p>
 
-<div class="actions"><button type="button" class="btn btn-add " data-add="sample-open-studios-weekend" aria-pressed="false">Add to my day</button></div></div></article></div></div><div class="month"><h3>March 2027</h3><div class="event-list"><article class="event" data-end="2027-03-06" data-source="imported">
+<div class="actions"><button type="button" class="btn btn-add " data-add="sample-open-studios-weekend" aria-pressed="false">Add to my day</button><a class="btn btn-line" href="../events/sample-open-studios-weekend/">Details</a></div></div></article></div></div><div class="month"><h3>March 2027</h3><div class="event-list"><article class="event" data-end="2027-03-06" data-source="imported" data-id="imp-mcgregor-market-2027-03">
 <div class="date" aria-hidden="true"><strong>6</strong><span>Mar</span><small>2027</small></div>
-<div class="event-body"><h4>Sample event: Saturday Craft Market</h4><p class="meta">Sat 6 March 2027, 09:00 to 12:00 · Sample square, McGregor</p><p>SAMPLE imported event. Produce, bakes and crafts.</p>
+<div class="event-body"><h4><a href="../events/imp-mcgregor-market-2027-03/">Sample event: Saturday Craft Market</a></h4><p class="tags"><span class="tag">Markets and festivals</span><span class="tag tag-free">Free</span></p><p class="meta">Sat 6 March 2027, 09:00 to 12:00 · Sample square, McGregor</p><p>SAMPLE imported event. Produce, bakes and crafts.</p>
 <p class="source">Imported from <a href="../feeds/sample-calendar.ics" target="_blank" rel="noopener nofollow">Sample town calendar</a></p>
-<div class="actions"><button type="button" class="btn btn-add " data-add="imp-mcgregor-market-2027-03" aria-pressed="false">Add to my day</button></div></div></article><article class="event" data-end="2027-03-20" data-source="local">
+<div class="actions"><button type="button" class="btn btn-add " data-add="imp-mcgregor-market-2027-03" aria-pressed="false">Add to my day</button><a class="btn btn-line" href="../events/imp-mcgregor-market-2027-03/">Details</a></div></div></article><article class="event" data-end="2027-03-20" data-source="local" data-id="sample-mountain-trail-day">
 <div class="date" aria-hidden="true"><strong>20</strong><span>Mar</span><small>2027</small></div>
-<div class="event-body"><h4>Sample event: Mountain Trail Day</h4><p class="meta">Sat 20 March 2027, 07:00 to 13:00 · Sample trailhead, McGregor</p><p>SAMPLE. Short and long walks into the hills, with a farm breakfast after.</p>
+<div class="event-body"><h4><a href="../events/sample-mountain-trail-day/">Sample event: Mountain Trail Day</a></h4><p class="tags"><span class="tag">Sport and outdoors</span><span class="tag">R80 (sample price)</span></p><p class="meta">Sat 20 March 2027, 07:00 to 13:00 · Sample trailhead, McGregor</p><p>SAMPLE. Short and long walks into the hills, with a farm breakfast after.</p>
 
-<div class="actions"><button type="button" class="btn btn-add " data-add="sample-mountain-trail-day" aria-pressed="false">Add to my day</button></div></div></article></div></div><div class="month"><h3>April 2027</h3><div class="event-list"><article class="event" data-end="2027-04-03" data-source="imported">
+<div class="actions"><button type="button" class="btn btn-add " data-add="sample-mountain-trail-day" aria-pressed="false">Add to my day</button><a class="btn btn-line" href="../events/sample-mountain-trail-day/">Details</a></div></div></article></div></div><div class="month"><h3>April 2027</h3><div class="event-list"><article class="event" data-end="2027-04-03" data-source="imported" data-id="imp-mcgregor-market-2027-04">
 <div class="date" aria-hidden="true"><strong>3</strong><span>Apr</span><small>2027</small></div>
-<div class="event-body"><h4>Sample event: Saturday Craft Market</h4><p class="meta">Sat 3 April 2027, 09:00 to 12:00 · Sample square, McGregor</p><p>SAMPLE imported event. Produce, bakes and crafts.</p>
+<div class="event-body"><h4><a href="../events/imp-mcgregor-market-2027-04/">Sample event: Saturday Craft Market</a></h4><p class="tags"><span class="tag">Markets and festivals</span><span class="tag tag-free">Free</span></p><p class="meta">Sat 3 April 2027, 09:00 to 12:00 · Sample square, McGregor</p><p>SAMPLE imported event. Produce, bakes and crafts.</p>
 <p class="source">Imported from <a href="../feeds/sample-calendar.ics" target="_blank" rel="noopener nofollow">Sample town calendar</a></p>
-<div class="actions"><button type="button" class="btn btn-add " data-add="imp-mcgregor-market-2027-04" aria-pressed="false">Add to my day</button></div></div></article><article class="event" data-end="2027-04-10" data-source="local">
+<div class="actions"><button type="button" class="btn btn-add " data-add="imp-mcgregor-market-2027-04" aria-pressed="false">Add to my day</button><a class="btn btn-line" href="../events/imp-mcgregor-market-2027-04/">Details</a></div></div></article><article class="event" data-end="2027-04-10" data-source="local" data-id="sample-harvest-supper">
 <div class="date" aria-hidden="true"><strong>10</strong><span>Apr</span><small>2027</small></div>
-<div class="event-body"><h4>Sample event: Harvest Supper</h4><p class="meta">Sat 10 April 2027, 18:30 to 22:00 · Sample farm, McGregor</p><p>SAMPLE. A long-table supper with wines and olives from the valley.</p>
+<div class="event-body"><h4><a href="../events/sample-harvest-supper/">Sample event: Harvest Supper</a></h4><p class="tags"><span class="tag">Food and drink specials</span><span class="tag">R150 (sample price)</span></p><p class="meta">Sat 10 April 2027, 18:30 to 22:00 · Sample farm, McGregor</p><p>SAMPLE. A long-table supper with wines and olives from the valley.</p>
 
-<div class="actions"><button type="button" class="btn btn-add " data-add="sample-harvest-supper" aria-pressed="false">Add to my day</button></div></div></article></div></div><div class="month"><h3>May 2027</h3><div class="event-list"><article class="event" data-end="2027-05-01" data-source="imported">
+<div class="actions"><button type="button" class="btn btn-add " data-add="sample-harvest-supper" aria-pressed="false">Add to my day</button><a class="btn btn-line" href="../events/sample-harvest-supper/">Details</a></div></div></article></div></div><div class="month"><h3>May 2027</h3><div class="event-list"><article class="event" data-end="2027-05-01" data-source="imported" data-id="imp-mcgregor-market-2027-05">
 <div class="date" aria-hidden="true"><strong>1</strong><span>May</span><small>2027</small></div>
-<div class="event-body"><h4>Sample event: Saturday Craft Market</h4><p class="meta">Sat 1 May 2027, 09:00 to 12:00 · Sample square, McGregor</p><p>SAMPLE imported event. Produce, bakes and crafts.</p>
+<div class="event-body"><h4><a href="../events/imp-mcgregor-market-2027-05/">Sample event: Saturday Craft Market</a></h4><p class="tags"><span class="tag">Markets and festivals</span><span class="tag tag-free">Free</span></p><p class="meta">Sat 1 May 2027, 09:00 to 12:00 · Sample square, McGregor</p><p>SAMPLE imported event. Produce, bakes and crafts.</p>
 <p class="source">Imported from <a href="../feeds/sample-calendar.ics" target="_blank" rel="noopener nofollow">Sample town calendar</a></p>
-<div class="actions"><button type="button" class="btn btn-add " data-add="imp-mcgregor-market-2027-05" aria-pressed="false">Add to my day</button></div></div></article></div></div><div class="month"><h3>June 2027</h3><div class="event-list"><article class="event" data-end="2027-06-05" data-source="imported">
+<div class="actions"><button type="button" class="btn btn-add " data-add="imp-mcgregor-market-2027-05" aria-pressed="false">Add to my day</button><a class="btn btn-line" href="../events/imp-mcgregor-market-2027-05/">Details</a></div></div></article></div></div><div class="month"><h3>June 2027</h3><div class="event-list"><article class="event" data-end="2027-06-05" data-source="imported" data-id="imp-mcgregor-market-2027-06">
 <div class="date" aria-hidden="true"><strong>5</strong><span>Jun</span><small>2027</small></div>
-<div class="event-body"><h4>Sample event: Saturday Craft Market</h4><p class="meta">Sat 5 June 2027, 09:00 to 12:00 · Sample square, McGregor</p><p>SAMPLE imported event. Produce, bakes and crafts.</p>
+<div class="event-body"><h4><a href="../events/imp-mcgregor-market-2027-06/">Sample event: Saturday Craft Market</a></h4><p class="tags"><span class="tag">Markets and festivals</span><span class="tag tag-free">Free</span></p><p class="meta">Sat 5 June 2027, 09:00 to 12:00 · Sample square, McGregor</p><p>SAMPLE imported event. Produce, bakes and crafts.</p>
 <p class="source">Imported from <a href="../feeds/sample-calendar.ics" target="_blank" rel="noopener nofollow">Sample town calendar</a></p>
-<div class="actions"><button type="button" class="btn btn-add " data-add="imp-mcgregor-market-2027-06" aria-pressed="false">Add to my day</button></div></div></article><article class="event" data-end="2027-06-12" data-source="local">
+<div class="actions"><button type="button" class="btn btn-add " data-add="imp-mcgregor-market-2027-06" aria-pressed="false">Add to my day</button><a class="btn btn-line" href="../events/imp-mcgregor-market-2027-06/">Details</a></div></div></article><article class="event" data-end="2027-06-12" data-source="local" data-id="sample-winter-poetry-evening">
 <div class="date" aria-hidden="true"><strong>12</strong><span>Jun</span><small>2027</small></div>
-<div class="event-body"><h4>Sample event: Winter Poetry Evening</h4><p class="meta">Sat 12 June 2027, 18:00 to 20:30 · Sample hall, McGregor</p><p>SAMPLE. Readings by the fire, with soup and local wine.</p>
+<div class="event-body"><h4><a href="../events/sample-winter-poetry-evening/">Sample event: Winter Poetry Evening</a></h4><p class="tags"><span class="tag">Music and shows</span><span class="tag">R50, kids free (sample price)</span></p><p class="meta">Sat 12 June 2027, 18:00 to 20:30 · Sample hall, McGregor</p><p>SAMPLE. Readings by the fire, with soup and local wine.</p>
 
-<div class="actions"><button type="button" class="btn btn-add " data-add="sample-winter-poetry-evening" aria-pressed="false">Add to my day</button></div></div></article></div></div><div class="month"><h3>July 2027</h3><div class="event-list"><article class="event" data-end="2027-07-03" data-source="imported">
+<div class="actions"><button type="button" class="btn btn-add " data-add="sample-winter-poetry-evening" aria-pressed="false">Add to my day</button><a class="btn btn-line" href="../events/sample-winter-poetry-evening/">Details</a></div></div></article></div></div><div class="month"><h3>July 2027</h3><div class="event-list"><article class="event" data-end="2027-07-03" data-source="imported" data-id="imp-mcgregor-market-2027-07">
 <div class="date" aria-hidden="true"><strong>3</strong><span>Jul</span><small>2027</small></div>
-<div class="event-body"><h4>Sample event: Saturday Craft Market</h4><p class="meta">Sat 3 July 2027, 09:00 to 12:00 · Sample square, McGregor</p><p>SAMPLE imported event. Produce, bakes and crafts.</p>
+<div class="event-body"><h4><a href="../events/imp-mcgregor-market-2027-07/">Sample event: Saturday Craft Market</a></h4><p class="tags"><span class="tag">Markets and festivals</span><span class="tag tag-free">Free</span></p><p class="meta">Sat 3 July 2027, 09:00 to 12:00 · Sample square, McGregor</p><p>SAMPLE imported event. Produce, bakes and crafts.</p>
 <p class="source">Imported from <a href="../feeds/sample-calendar.ics" target="_blank" rel="noopener nofollow">Sample town calendar</a></p>
-<div class="actions"><button type="button" class="btn btn-add " data-add="imp-mcgregor-market-2027-07" aria-pressed="false">Add to my day</button></div></div></article></div></div><!--/events:months--><p class="empty" id="no-events" hidden>No events to show for this selection.</p>
+<div class="actions"><button type="button" class="btn btn-add " data-add="imp-mcgregor-market-2027-07" aria-pressed="false">Add to my day</button><a class="btn btn-line" href="../events/imp-mcgregor-market-2027-07/">Details</a></div></div></article></div></div><!--/events:months--><p class="empty" id="no-events" hidden>No events match. <button type="button" class="link-btn" data-clear-filters>Show all events</button></p></div></div>
 </section>
-<section class="section band" id="submit"><div class="wrap narrow"><h2>Submit your event</h2><p>Send us the details and we will check them before they appear. Want it highlighted? Ask about <a href="../advertise/">event promotion</a>.</p>
+<section class="section band" id="submit"><div class="wrap narrow"><h2>Add your event for free</h2><p>Send us the details and we check them before they appear, usually within two working days. Want it highlighted? Tick event promotion below or see <a href="../advertise/">advertising</a>.</p>
 <form class="form" data-form="event" data-subject="Event submission">
 <label>Event name<input name="Event name" required maxlength="100"></label>
-<div class="two-col"><label>Date<input type="date" name="Date" required></label><label>Start time<input type="time" name="Start time"></label></div>
-<label>Venue<input name="Venue" required maxlength="120"></label>
+<label>Type of event<select name="Type" required><option value="">Choose one</option><option>Markets and festivals</option><option>Music and shows</option><option>Food and drink specials</option><option>Wine and tastings</option><option>Sport and outdoors</option><option>Community</option></select></label>
+<div class="two-col"><label>Date<input type="date" name="Date" required></label><label>Repeats<select name="Repeats"><option>Once only</option><option>Every Monday</option><option>Every Tuesday</option><option>Every Wednesday</option><option>Every Thursday</option><option>Every Friday</option><option>Every Saturday</option><option>Every Sunday</option></select></label></div>
+<div class="two-col"><label>Start time<input type="time" name="Start time"></label><label>End time<input type="time" name="End time"></label></div>
+<label>Venue and address<input name="Venue" required maxlength="120"></label>
+<div class="two-col"><label>Price<input name="Price" maxlength="60" placeholder="e.g. Free, R80, R50 kids free"></label><label>Phone for visitors (optional)<input type="tel" name="Public phone" autocomplete="off"></label></div>
 <label>Short description<textarea name="Description" rows="4" required maxlength="500"></textarea></label>
-<label>Link (optional)<input type="url" name="Link" placeholder="https://"></label>
+<div class="two-col"><label>Website or ticket link (optional)<input type="url" name="Link" placeholder="https://"></label><label>Photo link (optional)<input type="url" name="Photo" placeholder="https://"></label></div>
+<p class="fine">No photo link? Send a photo on WhatsApp after you submit.</p>
 <div class="two-col"><label>Your name<input name="Your name" required autocomplete="name"></label><label>Your phone<input type="tel" name="Phone" required autocomplete="tel"></label></div>
-<label class="check"><input type="checkbox" name="Promote" value="Yes"> I am interested in event promotion</label>
-<button class="btn btn-gold">Send event</button><p class="form-status" role="status"></p></form></div></section>
+<label class="check"><input type="checkbox" name="Promote" value="Yes"> I am interested in event promotion (paid)</label>
+<label class="check terms"><input type="checkbox" name="Terms accepted" value="Yes" required> <span>I accept the <a href="../terms/" target="_blank">Terms of use</a> and <a href="../privacy/" target="_blank">Privacy policy</a></span></label>
+<button class="btn btn-gold">Send event</button><p class="form-status" role="status"></p>
+<p class="fine">We use these details only for this request and to show your listing or event. We do not sell your details.</p></form></div></section>
 </main>
 <footer class="site-footer"><div class="wrap">
 <div class="footer-sponsor"><p>Visit McGregor is proudly supported by</p><a href="../sponsor/"><img src="../assets/img/sponsor.svg" alt="[Sponsor]" width="180" height="60" loading="lazy"></a></div>
 <div><h2>Newsletter</h2><form class="newsletter" data-form="newsletter" data-subject="Newsletter sign-up">
 <label for="footer-email">Email address</label>
 <div class="row"><input id="footer-email" name="Email" type="email" autocomplete="email" required placeholder="you@example.com"><button class="btn btn-gold">Sign up</button></div>
+<label class="check terms"><input type="checkbox" name="Terms accepted" value="Yes" required> <span>I accept the <a href="../terms/" target="_blank">Terms of use</a> and <a href="../privacy/" target="_blank">Privacy policy</a></span></label>
 <p class="fine">Town news and events, with thanks to [Sponsor]. Unsubscribe any time.</p>
 <p class="form-status" role="status"></p></form></div>
-<div><h2>Explore</h2><ul><li><a href="../routes/">Routes</a></li><li><a href="../directory/">Directory</a></li><li><a href="../events/">Events</a></li><li><a href="../things-to-do/">Things to do</a></li><li><a href="../my-day/">My Day</a></li><li><a href="../advertise/">Advertise</a></li><li><a href="../sponsor/">Our sponsor</a></li></ul></div>
-</div><p class="credit">© 2026 Visit McGregor · <a href="https://getonlinesa.co.za" target="_blank" rel="noopener">Website by Get Online SA</a></p></footer>
+<div><h2>Explore</h2><ul><li><a href="../routes/">Routes</a></li><li><a href="../directory/">Directory</a></li><li><a href="../events/">Events</a></li><li><a href="../map/">Map</a></li><li><a href="../things-to-do/">Things to do</a></li><li><a href="../my-day/">My Day</a></li><li><a href="../advertise/">Advertise</a></li><li><a href="../sponsor/">Our sponsor</a></li><li><a href="../list-your-business/">List your business free</a></li></ul></div>
+</div><p class="credit"><a href="../contact/">Contact</a> · <a href="../terms/">Terms of use</a> · <a href="../privacy/">Privacy policy</a><br>© 2026 Visit McGregor · <a href="https://getonlinesa.co.za" target="_blank" rel="noopener">Website by Get Online SA</a></p></footer>
 <a class="myday-float" href="../my-day/">My Day (<span data-count>0</span>)</a>
 <div class="toast" role="status" aria-live="polite"></div>
-<script src="../assets/data.js?v=ba5dadec" defer></script>
-<script src="../assets/app.js?v=881ec152" defer></script>
+<script src="../assets/data.js?v=f930cd9d" defer></script>
+<script src="../assets/app.js?v=4b6df29e" defer></script>
 </body>
 </html>

@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Visit Bonnievale//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:imp-bonnievale-market-2027-07@visitbonnievale.co.za
+DTSTAMP:20261221T000000Z
+DTSTART:20270703T070000Z
+DTEND:20270703T100000Z
+SUMMARY:Sample event: First Saturday Farmers Market
+LOCATION:Sample square\, Bonnievale
+DESCRIPTION:SAMPLE imported event. Produce\, bakes and crafts.\nhttps://vi
+ sitbonnievale.co.za/events/imp-bonnievale-market-2027-07/
+URL:https://visitbonnievale.co.za/events/imp-bonnievale-market-2027-07/
+END:VEVENT
+END:VCALENDAR

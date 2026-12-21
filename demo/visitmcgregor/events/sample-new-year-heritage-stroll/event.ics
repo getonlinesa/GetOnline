@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Visit McGregor//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:sample-new-year-heritage-stroll@visitmcgregor.co.za
+DTSTAMP:20261221T000000Z
+DTSTART:20270102T060000Z
+DTEND:20270102T080000Z
+SUMMARY:Sample event: New Year Heritage Stroll
+LOCATION:Sample meeting point\, McGregor
+DESCRIPTION:SAMPLE. A guided morning walk past the old cottages and garden
+ s.\nhttps://visitmcgregor.co.za/events/sample-new-year-heritage-stroll/
+URL:https://visitmcgregor.co.za/events/sample-new-year-heritage-stroll/
+END:VEVENT
+END:VCALENDAR
