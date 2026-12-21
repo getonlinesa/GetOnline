@@ -16,7 +16,7 @@
  },
  "stops": [
   {
-   "name": "Joubert House",
+   "name": "Joubert House", "photo": {"src": "/assets/routes/montagu-old-town/stop-joubert-house.webp", "alt": "Joubert House, a long whitewashed thatched cottage behind tall cypress trees, with the mountains behind", "credit": "A3alb, CC BY-SA 3.0", "creditUrl": "https://commons.wikimedia.org/wiki/File:Joubert_House,_Long_Street,_Montagu._1853._Believed_to_be_the_oldest_dwelling_in_Montagu._01.jpg"},
    "town": "Montagu",
    "type": "Museum",
    "businessSlug": null,
@@ -38,7 +38,7 @@
    "featured": false
   },
   {
-   "name": "Old Mission Church",
+   "name": "Old Mission Church", "photo": {"src": "/assets/routes/montagu-old-town/stop-old-mission-church.webp", "alt": "The white gabled Old Mission Church on Long Street, between two tall cypress trees", "credit": "A3alb, CC BY-SA 3.0", "creditUrl": "https://commons.wikimedia.org/wiki/File:Old_Mission_Church._Montagu_Museum,_1907._Long_Street,_Montagu._12.jpg"},
    "town": "Montagu",
    "type": "Museum",
    "businessSlug": null,

@@ -1,0 +1,89 @@
+{
+ "slug": "sample-business-cheese-tasting-room",
+ "name": "Sample Business: Cheese Tasting Room",
+ "category": "Shop",
+ "tagline": "Taste and buy cheese made in the valley.",
+ "about": "Sample text. A tasting room and shop for cheeses made in and around Bonnievale, with platters to enjoy on the stoep. Replace this with the business's own words.",
+ "services": [
+  "Sample cheese tastings",
+  "Sample platters",
+  "Sample gift packs"
+ ],
+ "products": [
+  {
+   "name": "Sample mature cheddar",
+   "note": "Small batches from the farm kitchen",
+   "price": "Sample price"
+  },
+  {
+   "name": "Sample soft cheese",
+   "note": "Sun-dried on the farm",
+   "price": "Sample price"
+  },
+  {
+   "name": "Sample cheese platter",
+   "note": "Baked every Thursday",
+   "price": "Sample price"
+  },
+  {
+   "name": "Sample gift pack",
+   "note": "Mix and match, packed while you wait",
+   "price": "Sample price"
+  }
+ ],
+ "photos": [
+  "/assets/businesses/sample-business-cheese-tasting-room/placeholder-1.webp",
+  "/assets/businesses/sample-business-cheese-tasting-room/placeholder-2.webp",
+  "/assets/businesses/sample-business-cheese-tasting-room/placeholder-3.webp",
+  "/assets/businesses/sample-business-cheese-tasting-room/placeholder-4.webp"
+ ],
+ "hours": {
+  "Mon-Fri": "07:30-17:00",
+  "Sat": "08:00-15:00",
+  "Sun": "08:00-13:00"
+ },
+ "phone": "+27000000000",
+ "whatsapp": "+27000000000",
+ "email": "sample@example.com",
+ "address": "Sample address, Bonnievale",
+ "geo": {
+  "lat": -33.9302,
+  "lng": 20.1014
+ },
+ "booking": {
+  "methods": [
+   "whatsapp"
+  ],
+  "type": "table",
+  "externalUrl": null
+ },
+ "featured": {
+  "active": false,
+  "until": null
+ },
+ "theme": {
+  "style": "rustic",
+  "palette": {
+   "primary": "#6b3a1f",
+   "accent": "#b8651c",
+   "background": "#f4ead8",
+   "text": "#2b2118"
+  },
+  "fonts": {
+   "heading": "Zilla Slab",
+   "body": "Nunito Sans"
+  },
+  "hero": "full",
+  "logo": null
+ },
+ "quote": "From the valley's dairies to your picnic basket.",
+ "highlights": [
+  "Sample: tastings every day",
+  "Sample: platters on the stoep",
+  "Sample: cool bags for the drive"
+ ],
+ "social": {
+  "facebook": null,
+  "instagram": null
+ }
+}

@@ -1,0 +1,37 @@
+/* Elegant: guesthouses, spas, fine dining. Generous white space, fine serif, hairlines, small caps, ornament dividers. */
+.bz--elegant{--r:2px}
+.bz--elegant h1{font-weight:500;font-size:clamp(2.6rem,7.5vw,5rem);letter-spacing:-.01em;line-height:1.02}
+.bz--elegant h2{font-weight:500;font-size:clamp(1.9rem,4vw,2.7rem);flex-direction:column;gap:.6rem}
+.bz--elegant h2 .ic{display:none}
+.bz--elegant h2::after{content:"";width:150px;height:12px;background:linear-gradient(var(--a),var(--a)) left 50%/60px 1px no-repeat,linear-gradient(var(--a),var(--a)) right 50%/60px 1px no-repeat,linear-gradient(45deg,transparent 40%,var(--a) 40% 60%,transparent 60%) center/12px 12px no-repeat;opacity:.9}
+.bz--elegant .bz-cat{font-weight:500;letter-spacing:.3em;font-size:.72rem;color:var(--tx)}
+.bz--elegant .bz-cat .ic{color:var(--a)}
+.bz--elegant .bz-tagline{font-family:var(--fh);font-style:italic;font-size:clamp(1.3rem,3vw,1.75rem);color:color-mix(in srgb,var(--tx) 85%,var(--p))}
+.bz--elegant .bz-highlights{flex-direction:column;gap:.35rem}
+.bz--elegant .bz-highlights li{border:0;border-left:1px solid var(--a);border-radius:0;padding:.1rem 0 .1rem .9rem;font-weight:400;letter-spacing:.02em}
+.bz--elegant .bz-gallery{padding:0 14px 14px 0}
+.bz--elegant .bz-gallery::before{content:"";position:absolute;inset:14px 0 0 14px;border:1px solid var(--a);z-index:-0;pointer-events:none}
+.bz--elegant .bz-track{position:relative;z-index:1}
+.bz--elegant .bz-actions{background:color-mix(in srgb,var(--bg) 96%,transparent)}
+.bz--elegant .bz-act{border-radius:0;border-width:1px;text-transform:uppercase;letter-spacing:.14em;font-size:.74rem;font-weight:600;padding:.6rem 1.1rem}
+.bz--elegant .bz-btn{border-radius:0;border-width:1px;text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;font-weight:600;padding:.8rem 1.6rem}
+.bz--elegant .bz-body{gap:clamp(3rem,8vw,6rem);padding-top:clamp(2.5rem,6vw,5rem)}
+.bz--elegant .bz-sec-in{max-width:760px;margin:auto;text-align:center}
+.bz--elegant .bz-sec h2{align-items:center}
+.bz--elegant .bz-lede{margin-inline:auto;font-size:1.1rem;line-height:1.85}
+.bz--elegant .bz-quote{font-style:italic;font-weight:500;font-size:clamp(1.6rem,3.6vw,2.3rem);padding:1.5rem 0;margin:0 auto 2rem;max-width:30ch;border-block:1px solid color-mix(in srgb,var(--a) 60%,transparent)}
+.bz--elegant .bz-list{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:1.25rem;text-align:center}
+.bz--elegant .bz-offer .bz-sec-in{max-width:1000px}
+.bz--elegant .bz-item{flex-direction:column;align-items:center;justify-content:flex-start;gap:.4rem;border:1px solid color-mix(in srgb,var(--a) 45%,transparent);padding:2rem 1.25rem;background:#fff8}
+.bz--elegant .bz-item h3{font-size:1.5rem;font-weight:500}
+.bz--elegant .bz-price{font-family:var(--fb);font-weight:400;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--a)}
+.bz--elegant .bz-chips{justify-content:center}
+.bz--elegant .bz-chips li{background:none;border:1px solid color-mix(in srgb,var(--tx) 18%,transparent);border-radius:0;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+.bz--elegant .bz-ticks{text-align:left;max-width:640px;margin:auto}
+.bz--elegant .bz-ticks .ic{color:var(--a);stroke-width:1.6}
+.bz--elegant .bz-card{background:none;border:1px solid color-mix(in srgb,var(--a) 45%,transparent);padding:2rem}
+.bz--elegant .bz-card h2{font-size:1.7rem;align-items:flex-start}
+.bz--elegant .bz-card h2::after{display:none}
+.bz--elegant .bz-hours td,.bz--elegant .bz-hours th{border-color:color-mix(in srgb,var(--a) 30%,transparent)}
+.bz--elegant .bz-map{filter:grayscale(.4) sepia(.15)}
+.bz--elegant .bz-location .bz-sec-in{text-align:center}

@@ -1,0 +1,41 @@
+{
+ "slug": "sample-business-village-handyman",
+ "name": "Sample Business: Village Handyman",
+ "category": "Services",
+ "tagline": "Thatch, plaster and garden repairs.",
+ "about": "Sample text. Small repairs for village cottages and guesthouses, from thatch patches to garden walls. Replace this with the business's own words.",
+ "services": [
+  "Sample thatch repairs",
+  "Sample lime plaster",
+  "Sample garden walls"
+ ],
+ "photos": [
+  "/assets/businesses/sample-business-village-handyman/placeholder-1.webp",
+  "/assets/businesses/sample-business-village-handyman/placeholder-2.webp",
+  "/assets/businesses/sample-business-village-handyman/placeholder-3.webp"
+ ],
+ "hours": {
+  "Mon-Fri": "08:00-17:00",
+  "Sat": "09:00-13:00",
+  "Sun": "Closed"
+ },
+ "phone": "+27000000000",
+ "whatsapp": "+27000000000",
+ "email": "sample@example.com",
+ "address": "Sample address, McGregor",
+ "geo": {
+  "lat": -33.9459,
+  "lng": 19.8302
+ },
+ "booking": {
+  "methods": [
+   "whatsapp"
+  ],
+  "type": "appointment",
+  "externalUrl": null
+ },
+ "featured": {
+  "active": false,
+  "until": null
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "slug": "sample-business-river-kayak-hire",
+ "name": "Sample Business: River Kayak Hire",
+ "category": "Do",
+ "tagline": "Kayaks and canoes for a paddle on the Breede.",
+ "about": "Sample text. Hire a kayak or canoe for an hour or a morning on a calm stretch of the river. Life jackets included. Replace this with the business's own words.",
+ "services": [
+  "Sample kayak hire",
+  "Sample canoe hire",
+  "Sample guided paddles"
+ ],
+ "photos": [
+  "/assets/businesses/sample-business-river-kayak-hire/placeholder-1.webp",
+  "/assets/businesses/sample-business-river-kayak-hire/placeholder-2.webp",
+  "/assets/businesses/sample-business-river-kayak-hire/placeholder-3.webp"
+ ],
+ "hours": {
+  "Mon-Fri": "08:00-17:00",
+  "Sat": "09:00-13:00",
+  "Sun": "Closed"
+ },
+ "phone": "+27000000000",
+ "whatsapp": "+27000000000",
+ "email": "sample@example.com",
+ "address": "Sample address, Bonnievale",
+ "geo": {
+  "lat": -33.9313,
+  "lng": 20.1027
+ },
+ "booking": {
+  "methods": [
+   "whatsapp"
+  ],
+  "type": "tickets",
+  "externalUrl": null
+ },
+ "featured": {
+  "active": false,
+  "until": null
+ },
+ "theme": {
+  "style": "playful"
+ }
+}

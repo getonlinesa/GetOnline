@@ -1,0 +1,41 @@
+{
+ "slug": "sample-business-mountain-view-cellar",
+ "name": "Sample Business: Mountain View Cellar",
+ "category": "Do",
+ "tagline": "Wine and a view of the Riviersonderend.",
+ "about": "Sample text. A small cellar on the slopes above the village, with tastings on the stoep. Replace this with the business's own words.",
+ "services": [
+  "Sample wine tasting",
+  "Sample cheese platters",
+  "Sample sunset tastings"
+ ],
+ "photos": [
+  "/assets/businesses/sample-business-mountain-view-cellar/placeholder-1.webp",
+  "/assets/businesses/sample-business-mountain-view-cellar/placeholder-2.webp",
+  "/assets/businesses/sample-business-mountain-view-cellar/placeholder-3.webp"
+ ],
+ "hours": {
+  "Mon-Fri": "08:00-17:00",
+  "Sat": "09:00-13:00",
+  "Sun": "Closed"
+ },
+ "phone": "+27000000000",
+ "whatsapp": "+27000000000",
+ "email": "sample@example.com",
+ "address": "Sample address, McGregor",
+ "geo": {
+  "lat": -33.948,
+  "lng": 19.8302
+ },
+ "booking": {
+  "methods": [
+   "whatsapp"
+  ],
+  "type": "tickets",
+  "externalUrl": null
+ },
+ "featured": {
+  "active": false,
+  "until": null
+ }
+}

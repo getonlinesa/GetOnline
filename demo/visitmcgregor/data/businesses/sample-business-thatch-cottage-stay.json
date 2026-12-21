@@ -1,0 +1,94 @@
+{
+ "slug": "sample-business-thatch-cottage-stay",
+ "name": "Sample Business: Thatch Cottage Stay",
+ "category": "Stay",
+ "tagline": "A restored thatched cottage with a garden and mountain views.",
+ "about": "Sample text. Three rooms in a whitewashed cottage on a quiet village street, with a rose garden, a pool and the mountains at the end of the road. Replace this with the business's own words.",
+ "services": [
+  "Sample breakfast included",
+  "Sample garden pool",
+  "Sample walk to the galleries"
+ ],
+ "rooms": [
+  {
+   "name": "Sample Rose Room",
+   "note": "Queen bed, opens onto the garden",
+   "price": "Sample price"
+  },
+  {
+   "name": "Sample Mountain Room",
+   "note": "King bed, view of the Riviersonderend",
+   "price": "Sample price"
+  },
+  {
+   "name": "Sample Garden Cottage",
+   "note": "Sleeps four, kitchenette",
+   "price": "Sample price"
+  }
+ ],
+ "amenities": [
+  "Wi-Fi",
+  "Air conditioning",
+  "Pool",
+  "Braai area",
+  "Garden",
+  "Secure parking"
+ ],
+ "checkIn": "14:00",
+ "checkOut": "10:00",
+ "photos": [
+  "/assets/businesses/sample-business-thatch-cottage-stay/placeholder-1.webp",
+  "/assets/businesses/sample-business-thatch-cottage-stay/placeholder-2.webp",
+  "/assets/businesses/sample-business-thatch-cottage-stay/placeholder-3.webp",
+  "/assets/businesses/sample-business-thatch-cottage-stay/placeholder-4.webp"
+ ],
+ "hours": {
+  "Daily": "07:00-20:00"
+ },
+ "phone": "+27000000000",
+ "whatsapp": "+27000000000",
+ "email": "sample@example.com",
+ "address": "Sample address, McGregor",
+ "geo": {
+  "lat": -33.9459,
+  "lng": 19.8276
+ },
+ "website": "https://example.co.za",
+ "booking": {
+  "methods": [
+   "whatsapp",
+   "email"
+  ],
+  "type": "room",
+  "externalUrl": null
+ },
+ "featured": {
+  "active": false,
+  "until": null
+ },
+ "theme": {
+  "style": "elegant",
+  "palette": {
+   "primary": "#2e4a52",
+   "accent": "#a0713f",
+   "background": "#f8f5ef",
+   "text": "#262626"
+  },
+  "fonts": {
+   "heading": "Cormorant Garamond",
+   "body": "Inter"
+  },
+  "hero": "split",
+  "logo": null
+ },
+ "quote": "Thick walls, a thatched roof and nothing to do.",
+ "highlights": [
+  "Sample: three garden rooms",
+  "Sample: walk to the market",
+  "Sample: breakfast included"
+ ],
+ "social": {
+  "facebook": "https://facebook.com/",
+  "instagram": null
+ }
+}

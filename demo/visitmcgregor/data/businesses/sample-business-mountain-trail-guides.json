@@ -1,0 +1,85 @@
+{
+ "slug": "sample-business-mountain-trail-guides",
+ "name": "Sample Business: Mountain Trail Guides",
+ "category": "Do",
+ "tagline": "Guided hikes in the Riviersonderend mountains.",
+ "about": "Sample text. Local guides lead small groups on day hikes into the mountains around the village, from easy walks to full-day trails. Replace this with the business's own words.",
+ "services": [
+  "Sample guided day hikes",
+  "Sample birding walks",
+  "Sample small groups"
+ ],
+ "experiences": [
+  {
+   "name": "Sample Village Hills Walk",
+   "note": "Two hours on easy rock, all gear included",
+   "price": "Sample price"
+  },
+  {
+   "name": "Sample Full-Day Mountain Hike",
+   "note": "For people who have climbed before",
+   "price": "Sample price"
+  },
+  {
+   "name": "Sample Family Walk",
+   "note": "Ages 8 and up, with a parent",
+   "price": "Sample price"
+  }
+ ],
+ "photos": [
+  "/assets/businesses/sample-business-mountain-trail-guides/placeholder-1.webp",
+  "/assets/businesses/sample-business-mountain-trail-guides/placeholder-2.webp",
+  "/assets/businesses/sample-business-mountain-trail-guides/placeholder-3.webp",
+  "/assets/businesses/sample-business-mountain-trail-guides/placeholder-4.webp"
+ ],
+ "hours": {
+  "Daily": "08:00-18:00"
+ },
+ "phone": "+27000000000",
+ "whatsapp": "+27000000000",
+ "email": "sample@example.com",
+ "address": "Sample address, McGregor",
+ "geo": {
+  "lat": -33.9459,
+  "lng": 19.8289
+ },
+ "booking": {
+  "methods": [
+   "whatsapp",
+   "external"
+  ],
+  "type": "tickets",
+  "externalUrl": "https://example.com/book",
+  "referralParam": "ref",
+  "referralCode": "visitmcgregor"
+ },
+ "featured": {
+  "active": true,
+  "until": "2027-03-31"
+ },
+ "theme": {
+  "style": "bold",
+  "palette": {
+   "primary": "#0d4f5c",
+   "accent": "#f08a24",
+   "background": "#f6f3ec",
+   "text": "#14212b"
+  },
+  "fonts": {
+   "heading": "Anton",
+   "body": "Barlow"
+  },
+  "hero": "collage",
+  "logo": null
+ },
+ "quote": "The mountains at the end of the road, with someone who knows the way.",
+ "highlights": [
+  "Sample: small groups",
+  "Sample: qualified guides",
+  "Sample: easy to hard trails"
+ ],
+ "social": {
+  "facebook": null,
+  "instagram": "https://instagram.com/"
+ }
+}

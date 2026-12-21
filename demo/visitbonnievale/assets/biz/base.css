@@ -1,0 +1,186 @@
+/* Business page structure, shared by every style. The look (type, shapes, dividers) lives in style-<name>.css.
+   Colours and fonts come from the page's theme as CSS variables on .bz:
+   --p primary, --a accent, --bg background, --tx text, --on-p / --on-a readable text on those, --fh / --fb fonts. */
+.bz{background:var(--bg);color:var(--tx);font-family:var(--fb);line-height:1.65;--r:14px;--gap:clamp(1rem,3vw,1.75rem);--w:min(1140px,100% - 2rem);overflow-x:clip}
+.bz h1,.bz h2,.bz h3{font-family:var(--fh);color:var(--p);line-height:1.15}
+.bz h2{font-size:clamp(1.45rem,3.4vw,2.1rem);margin:0 0 .9rem;display:flex;align-items:center;gap:.5rem}
+.bz h3{font-size:1.08rem;margin:0 0 .2rem}
+.bz a{color:var(--p)}
+.bz .ic{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bz .fine{font-size:.82rem;opacity:.8;margin:.5rem 0 0}
+.bz-crumbs{width:var(--w);margin:0 auto;padding:.7rem 0 0;font-size:.85rem}
+.bz-crumbs a{color:inherit}
+
+/* ---- hero ---- */
+.bz-hero{position:relative;width:var(--w);margin:0 auto;padding:1rem 0 1.5rem;display:grid;gap:1.25rem}
+.bz-hero h1{font-size:clamp(2.1rem,7vw,4rem);margin:0 0 .5rem}
+.bz-cat{display:inline-flex;align-items:center;gap:.45rem;margin:0 0 .6rem;font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--a)}
+.bz-sample{display:inline-block;margin:0 0 .5rem .5rem;font:700 .7rem/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;background:var(--tx);color:var(--bg);padding:.3rem .55rem;border-radius:4px;vertical-align:middle}
+.bz-tagline{font-size:clamp(1.1rem,2.6vw,1.35rem);margin:0 0 1rem;max-width:40ch}
+.bz-badge{display:inline-flex;align-items:center;gap:.4rem;margin:0 0 1rem;padding:.4rem .85rem .4rem .7rem;border-radius:99px;background:linear-gradient(135deg,#7a1f3d,#591530);color:#f6d98c;font:800 .82rem/1.2 system-ui,sans-serif;letter-spacing:.04em;box-shadow:0 0 0 2px #d9a441 inset}
+.bz-badge .ic{fill:#d9a441;stroke:#d9a441}
+.bz-highlights{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.bz-highlights li{padding:.35rem .8rem;border-radius:99px;border:1px solid color-mix(in srgb,var(--p) 35%,transparent);font-size:.88rem;font-weight:600}
+.bz-logo{display:block;width:84px;height:84px;object-fit:contain;margin:0 0 .9rem}
+.bz-monogram{display:none}
+
+/* gallery: horizontal scroll-snap track, swipeable on touch, arrow keys and buttons elsewhere */
+.bz-gallery{position:relative;min-width:0}
+.bz-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:var(--r);background:color-mix(in srgb,var(--p) 12%,var(--bg))}
+.bz-track::-webkit-scrollbar{display:none}
+.bz-slide{flex:0 0 100%;scroll-snap-align:start;margin:0;position:relative;aspect-ratio:16/10}
+.bz-slide img{width:100%;height:100%;object-fit:cover}
+.bz-slide figcaption{position:absolute;left:.6rem;top:.6rem;background:#000a;color:#fff;font:600 .68rem/1 system-ui,sans-serif;padding:.3rem .55rem;border-radius:99px}
+.bz-nav{position:absolute;top:50%;translate:0 -50%;width:44px;height:44px;border-radius:50%;border:0;background:#fffe;color:#222;font-size:1.6rem;line-height:1;cursor:pointer;box-shadow:0 2px 10px #0003;display:none}
+.bz-nav.prev{left:.6rem}.bz-nav.next{right:.6rem}
+@media(hover:hover){.bz-nav{display:block}}
+.bz-dots{position:absolute;bottom:.6rem;left:0;right:0;display:flex;justify-content:center;gap:2px}
+.bz-dots button{width:24px;height:24px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.bz-dots button::before{content:"";width:9px;height:9px;border-radius:50%;background:#fff9;box-shadow:0 0 0 1px #0004}
+.bz-dots button[aria-current]::before{background:#fff;width:20px;border-radius:9px}
+
+/* hero layouts (theme.hero) */
+@media(min-width:900px){
+.hero--split .bz-hero{grid-template-columns:5fr 6fr;align-items:center;padding-block:2rem 2.5rem}
+.hero--split .bz-slide{aspect-ratio:4/3}
+}
+.hero--full .bz-hero{width:100%;padding:0;display:block}
+.hero--full .bz-gallery .bz-track{border-radius:0}
+.hero--full .bz-slide{aspect-ratio:auto;height:min(78vh,680px);min-height:420px}
+.hero--full .bz-slide::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000004d 0%,#0009 40%,#000d 100%)}
+.hero--full .bz-hero-text{text-shadow:0 1px 3px #000}
+.hero--full .bz-hero-text{position:absolute;z-index:2;left:0;right:0;bottom:2.5rem;width:var(--w);margin:auto;color:#fff;pointer-events:none}
+.hero--full .bz-hero-text *{pointer-events:auto}
+.hero--full .bz-hero h1,.hero--full .bz-tagline{color:#fff;text-shadow:0 2px 18px #0007}
+.hero--full .bz-cat{color:#fff}
+.hero--full .bz-highlights li{border-color:#fff8;background:#0007}
+.hero--full .bz-dots{bottom:auto;top:.8rem;justify-content:flex-end;padding-right:.8rem}
+.hero--collage .bz-hero{padding-top:1.25rem}
+@media(min-width:900px){
+.hero--collage .bz-track{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:.6rem;overflow:visible;background:none;height:min(64vh,560px)}
+.hero--collage .bz-slide{aspect-ratio:auto;border-radius:var(--r);overflow:hidden}
+.hero--collage .bz-slide:first-child{grid-row:span 2}
+.hero--collage .bz-slide:nth-child(4){grid-column:span 2}
+.hero--collage .bz-slide:nth-child(n+5){display:none}
+.hero--collage .bz-nav,.hero--collage .bz-dots{display:none}
+.hero--collage .bz-slide img{cursor:zoom-in;transition:transform .5s}
+.hero--collage .bz-slide:hover img{transform:scale(1.03)}
+}
+.hero--logo .bz-hero-text{text-align:center;display:flex;flex-direction:column;align-items:center}
+.hero--logo .bz-monogram{display:grid;place-items:center;width:96px;height:96px;border-radius:50%;background:var(--p);color:var(--on-p);font:700 2.2rem/1 var(--fh);margin:0 auto 1rem;box-shadow:0 0 0 6px var(--bg),0 0 0 8px var(--a)}
+.hero--logo .bz-tagline{margin-inline:auto}
+.hero--logo .bz-highlights{justify-content:center}
+@media(min-width:900px){.hero--logo .bz-slide{aspect-ratio:21/9}}
+
+/* ---- action bar: sticky under the header on desktop, fixed to the bottom of the screen on phones ---- */
+.bz-actions{position:sticky;top:62px;z-index:15;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-block:1px solid color-mix(in srgb,var(--tx) 12%,transparent)}
+.bz-actions-in{width:var(--w);margin:auto;display:flex;flex-wrap:wrap;gap:.5rem;padding:.6rem 0}
+.bz-act{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:46px;padding:.55rem 1.05rem;border-radius:99px;border:2px solid var(--p);background:transparent;color:var(--p);font:700 .92rem/1.1 var(--fb);text-decoration:none;cursor:pointer;transition:background .15s,color .15s,transform .15s}
+.bz-act:hover{background:color-mix(in srgb,var(--p) 10%,transparent)}
+.bz-act .ic{width:1.25em;height:1.25em}
+.bz-act .short{display:none}
+.bz-act.act-book{background:var(--p);color:var(--on-p)}
+/* Book online is the secondary booking button when Book via WhatsApp is there too; on its own it is filled */
+.bz-act.act-online{background:color-mix(in srgb,var(--p) 10%,var(--bg));color:var(--p);border-style:dashed}
+.bz-actions-in:not(:has(.act-book)) .act-online{background:var(--p);color:var(--on-p);border-style:solid}
+.bz-act.act-wa{border-color:#0f7a45;color:#0f7a45}
+.bz-act[aria-pressed="true"]{background:var(--a);border-color:var(--a);color:var(--on-a)}
+.bz-act.act-share{margin-left:auto}
+@media(max-width:759px){
+body.biz-page{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+.bz-actions{position:fixed;inset:auto 0 0;top:auto;z-index:40;border-bottom:0;background:var(--bg);box-shadow:0 -4px 18px #0002;padding-bottom:env(safe-area-inset-bottom)}
+.bz-actions-in{width:100%;flex-wrap:nowrap;gap:0;padding:0}
+.bz-act{flex:1 1 0;min-width:0;min-height:62px;flex-direction:column;gap:.2rem;border:0;border-radius:0;padding:.4rem .1rem;font-size:.68rem;background:none;color:var(--tx)}
+.bz-act .long{display:none}.bz-act .short{display:inline}
+.bz-act.act-book{background:var(--p);color:var(--on-p)}
+.bz .bz-actions .bz-act.act-online{background:color-mix(in srgb,var(--p) 12%,var(--bg));color:var(--p);box-shadow:inset 0 3px 0 var(--p)!important}
+.bz .bz-actions-in:not(:has(.act-book)) .bz-act.act-online{background:var(--p);color:var(--on-p);box-shadow:none!important}
+.bz-act.act-share{margin-left:0}
+.bz-act[aria-pressed="true"]{background:var(--a);color:var(--on-a)}
+body.biz-page .myday-float{bottom:calc(74px + env(safe-area-inset-bottom));right:.6rem;font-size:.78rem;padding:.35rem .75rem;min-height:40px;display:inline-flex;align-items:center;border-width:1.5px;box-shadow:0 3px 10px #0003;transition:width .2s,padding .2s,font-size .2s}
+/* While scrolling down it shrinks to a small round count badge, so it never sits over prices or text for long */
+body.biz-page .myday-float.mini{font-size:0;padding:0;width:40px;justify-content:center}
+body.biz-page .myday-float.mini [data-count]{font-size:.85rem}
+.bz .bz-actions .bz-act{letter-spacing:0;text-transform:none;font-size:.68rem;font-weight:700;border:0;border-radius:0;box-shadow:none;transform:none}
+body.biz-page .toast{bottom:calc(132px + env(safe-area-inset-bottom))}
+}
+
+/* ---- body sections ---- */
+.bz-body{width:var(--w);margin:0 auto;grid-template-columns:minmax(0,1fr);padding:clamp(1.5rem,4vw,3rem) 0 clamp(2rem,5vw,3.5rem);display:grid;gap:clamp(2rem,5vw,3.5rem)}
+.bz-sec-in{max-width:780px}
+.bz-lede{font-size:1.08rem;max-width:62ch}
+.bz-quote{margin:0 0 1.2rem;font-family:var(--fh);font-size:clamp(1.3rem,3vw,1.8rem);line-height:1.3;color:var(--p)}
+.bz-quote p{margin:0}
+.bz-btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:48px;padding:.65rem 1.25rem;border-radius:99px;border:2px solid var(--p);font:700 .95rem/1.1 var(--fb);text-decoration:none;cursor:pointer}
+.bz .bz-btn-primary{background:var(--p);color:var(--on-p)}
+.bz .bz-btn-line,.bz-dialog .bz-btn-line{background:transparent;color:var(--p)}
+.bz-btn:hover{filter:brightness(1.08)}
+.bz-list{list-style:none;padding:0;margin:0;display:grid;gap:.75rem}
+.bz-item{display:flex;gap:1rem;align-items:baseline;justify-content:space-between;padding:.9rem 0;border-bottom:1px solid color-mix(in srgb,var(--tx) 14%,transparent)}
+.bz-item>div{flex:1}
+.bz-item p{margin:0;font-size:.92rem;opacity:.85}
+.bz-item time{font-weight:700;color:var(--a);min-width:9rem}
+.bz-price{font-weight:700;white-space:nowrap;color:var(--p)}
+.bz-times{margin:1rem 0 0}
+.bz-chips{list-style:none;padding:0;margin:1rem 0 0;display:flex;flex-wrap:wrap;gap:.45rem}
+.bz-chips li{padding:.3rem .75rem;border-radius:99px;background:color-mix(in srgb,var(--p) 9%,var(--bg));font-size:.86rem}
+.bz-ticks{list-style:none;padding:0;margin:0;display:grid;gap:.6rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.bz-ticks li{display:flex;gap:.6rem;align-items:flex-start}
+.bz-ticks .ic{color:var(--a);margin-top:.25rem;stroke-width:2.6}
+.bz-info{display:grid;gap:var(--gap)}
+@media(min-width:760px){.bz-info{grid-template-columns:1fr 1fr}}
+.bz-card{background:color-mix(in srgb,var(--p) 6%,var(--bg));border-radius:var(--r);padding:clamp(1.1rem,3vw,1.6rem)}
+.bz-card h2{font-size:1.35rem}
+.bz-hours table{width:100%;border-collapse:collapse}
+.bz-hours th,.bz-hours td{padding:.45rem 0;border-bottom:1px solid color-mix(in srgb,var(--tx) 12%,transparent);text-align:left;font-weight:400}
+.bz-hours td{text-align:right;font-variant-numeric:tabular-nums}
+.bz-hours tr.is-today{font-weight:700}
+.bz-hours tr.is-today th{font-weight:700}
+.bz-open{display:inline-flex;gap:.4rem;align-items:center;margin:0 0 .6rem;padding:.3rem .8rem;border-radius:99px;font-size:.9rem}
+.bz-open.is-open{background:#d7f0dd;color:#14532d}
+.bz-open.is-closed{background:#f6dede;color:#7f1d1d}
+.bz-contact-list{list-style:none;margin:0;padding:0;display:grid;gap:.25rem}
+.bz-contact-list a{display:flex;gap:.6rem;align-items:center;min-height:44px;text-decoration:none;color:inherit;word-break:break-word}
+.bz-contact-list a:hover span{text-decoration:underline}
+.bz-contact-list .ic{color:var(--p)}
+.bz-address{font-size:1.05rem}
+.bz-map{border-radius:var(--r);overflow:hidden;background:color-mix(in srgb,var(--p) 10%,var(--bg));margin-bottom:1rem}
+.bz-map iframe{display:block;width:100%;height:340px;border:0}
+.bz-location .bz-sec-in{max-width:none}
+
+/* ---- dialogs (booking, share) ---- */
+.bz-dialog{border:0;border-radius:18px;padding:clamp(1.1rem,4vw,1.75rem);width:min(480px,94vw);background:var(--bg,#fff);color:var(--tx,#222);font-family:var(--fb);box-shadow:0 20px 60px #0005}
+.bz-dialog::backdrop{background:#000a}
+.bz-dialog h2{font-family:var(--fh);color:var(--p);margin:0 0 .3rem;font-size:1.6rem}
+.bz-fields{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin:1rem 0}
+.bz-fields label,.bz-email-only label{display:grid;gap:.25rem;font-weight:600;font-size:.88rem}
+.bz-dialog input[type=date],.bz-dialog input[type=time],.bz-dialog input[type=number],.bz-dialog input[type=text],.bz-dialog input[type=email]{font:inherit;min-height:46px;padding:.5rem .7rem;border:1.5px solid color-mix(in srgb,var(--tx) 30%,transparent);border-radius:10px;background:#fff;color:#222;width:100%}
+.bz-method{border:0;padding:0;margin:0 0 .75rem;display:flex;gap:1.25rem;flex-wrap:wrap}
+.bz-method legend{font-weight:600;font-size:.88rem;margin-bottom:.3rem}
+.bz-method label{display:flex;gap:.4rem;align-items:center;min-height:44px}
+.bz-method input{width:20px;height:20px;accent-color:var(--p)}
+.bz-email-only{display:grid;gap:.75rem;margin-bottom:.75rem}
+.bz-todo{background:#fff4d6;color:#5c4400;border-radius:8px;padding:.55rem .75rem;font-size:.82rem;margin:0}
+.hp{position:absolute!important;left:-9999px}
+.bz-dialog-actions{display:flex;gap:.6rem;flex-wrap:wrap}
+.bz-dialog .bz-btn-primary{background:var(--p);color:var(--on-p)}
+.bz-dialog .form-status{margin:.75rem 0 0;font-size:.9rem}
+.bz-share-list{display:grid;gap:.6rem;margin:1rem 0 .4rem}
+.bz-btn-wa{background:#0f7a45;color:#fff;border-color:#0f7a45}
+.bz-btn-fb{background:#1b4f9c;color:#fff;border-color:#1b4f9c}
+.bz-share-url{word-break:break-all;margin-bottom:1rem!important}
+
+/* ---- the site frame below the business area ---- */
+.more-in .head{margin-bottom:1rem}
+.more-events{margin:2rem 0 .8rem;font-size:1.2rem}
+.upsell{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:2.5rem;padding:1.25rem 1.5rem;border-radius:16px;background:var(--primary-dark,#1d3022);color:#fff}
+.upsell p{margin:0;max-width:60ch}
+
+/* ---- scroll reveal (only when motion is allowed; added by business.js) ---- */
+.will-reveal{opacity:0;translate:0 18px;transition:opacity .6s ease,translate .6s ease}
+.will-reveal.in{opacity:1;translate:0 0}
+@media(prefers-reduced-motion:reduce){.will-reveal{opacity:1;translate:none;transition:none}.bz *{transition:none!important;animation:none!important}}
+@media print{.bz-actions,.bz-dialog,.bz-nav,.bz-dots,.more-in,.upsell{display:none!important}.bz-track{display:block}.bz-slide:not(:first-child){display:none}}
+/* "Part of the ... route" link in the hero */
+.bz-route{display:flex;align-items:center;gap:.4rem;font-weight:600;margin:.5rem 0}
+.bz-route a{color:inherit}

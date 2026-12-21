@@ -158,6 +158,20 @@
       "siteName": "Visit Montagu",
       "domain": "https://montagutown.co.za",
       "folder": "../montagutown"
+    },
+    {
+      "id": "mcgregor",
+      "town": "McGregor",
+      "siteName": "Visit McGregor",
+      "domain": "https://visitmcgregor.co.za",
+      "folder": "../visitmcgregor"
+    },
+    {
+      "id": "bonnievale",
+      "town": "Bonnievale",
+      "siteName": "Visit Bonnievale",
+      "domain": "https://visitbonnievale.co.za",
+      "folder": "../visitbonnievale"
     }
   ]
 }

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Listing stats | Visit Bonnievale</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/styles.css">
+<style>
+table{width:100%;border-collapse:collapse;font-size:.9rem;background:#fff}
+th,td{padding:.45rem .6rem;border-bottom:1px solid #0001;text-align:right}
+th:first-child,td:first-child{text-align:left}
+thead th{background:var(--primary);color:#fff;position:sticky;top:0}
+.controls{display:flex;flex-wrap:wrap;gap:.75rem;align-items:end;margin-bottom:1rem}
+.controls label{display:grid;font-weight:600;font-size:.85rem}
+.controls select{min-height:44px;font:inherit;padding:.3rem .5rem}
+.note{background:#fff4d6;padding:.75rem 1rem;border-radius:10px}
+</style>
+</head>
+<body data-root="../">
+<main class="wrap section">
+<h1>Listing stats</h1>
+<p class="note" id="mode"></p>
+<div class="controls"><label>Month<select id="month"></select></label><button class="btn btn-gold" id="csv" type="button">Download CSV</button></div>
+<div style="overflow-x:auto"><table><thead><tr><th>Business</th><th>Page views</th><th>WhatsApp</th><th>Calls</th><th>Website</th><th>Booking requests</th><th>by WhatsApp</th><th>by email</th><th>online</th><th>Added to My Day</th><th>Shares</th><th>Clicks from routes</th></tr></thead><tbody id="rows"></tbody></table></div>
+<h2>Routes</h2>
+<div style="overflow-x:auto"><table><thead><tr><th>Route</th><th>Views</th><th>Loaded into My Day</th><th>Opened in Maps</th><th>Shared</th><th>Stop clicks</th></tr></thead><tbody id="route-rows"></tbody></table></div>
+<p class="fine">Anonymous counts only: business or route, event, date and method. No names, numbers or IP addresses.</p>
+</main>
+<script src="../assets/data.js"></script>
+<script>
+// Counts per business per month. Live: fetched from SITE.endpoints.track + "/export.json" (the Cloudflare Worker in tools/worker/).
+// Preview: read from this browser's local counts (track:<site id>), so you can see the buttons working.
+(async () => {
+  const SITE = window.SITE, CATALOG = window.CATALOG;
+  const endpoint = SITE.endpoints && SITE.endpoints.track;
+  let rows = []; // [month, slug, event, method, route, count]
+  if (endpoint) {
+    document.getElementById('mode').textContent = 'Live counts from the tracking service.';
+    rows = await (await fetch(endpoint.replace(/\/?$/, '/export.json'))).json();
+  } else {
+    document.getElementById('mode').textContent = 'Preview: these are the clicks made in this browser only. Once the tracking endpoint is set in data/site.json, this page shows the live counts for everyone.';
+    const counts = JSON.parse(localStorage.getItem(`track:${SITE.id}`) || '{}');
+    rows = Object.entries(counts).map(([k, n]) => { const p = k.split('|'); return [p[0], p[1], p[2], p[3] || '', p[4] || '', n]; });
+  }
+  const months = [...new Set(rows.map((r) => r[0]))].sort().reverse();
+  const thisMonth = new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Johannesburg' }).slice(0, 7);
+  if (!months.includes(thisMonth)) months.unshift(thisMonth);
+  const sel = document.getElementById('month');
+  sel.innerHTML = months.map((m) => `<option>${m}</option>`).join('');
+  const COLS = [['page_view'], ['whatsapp_click'], ['call_click'], ['website_click'], ['booking_request'], ['booking_request', 'whatsapp'], ['booking_request', 'email'], ['booking_request', 'external'], ['add_to_my_day'], ['share_click'], ['route_stop_click']];
+  const RCOLS = [['route_view'], ['route_loaded_to_my_day'], ['route_opened_in_maps'], ['route_shared']];
+  const sum = (month, slug, ev, m, field = 1) => rows.filter((r) => r[0] === month && r[field] === slug && r[2] === ev && (!m || r[3] === m)).reduce((a, r) => a + Number(r[r.length - 1]), 0);
+  const ROUTES = window.ROUTES || {};
+  const routeTable = (month) => Object.keys(ROUTES).map((slug) => [slug, ...RCOLS.map(([ev]) => sum(month, slug, ev)), sum(month, slug, 'route_stop_click', '', 4)]);
+  const table = (month) => {
+    const slugs = Object.keys(CATALOG).filter((id) => ['Eat', 'Stay', 'Shop', 'Do', 'Services', 'Events'].includes(CATALOG[id].type)).sort();
+    return slugs.map((slug) => [slug, ...COLS.map(([ev, m]) => sum(month, slug, ev, m))]);
+  };
+  const draw = () => {
+    document.getElementById('rows').innerHTML = table(sel.value).map(([slug, ...n]) => `<tr><td>${CATALOG[slug].name.replace(/[<>&]/g, '')}</td>${n.map((x) => `<td>${x}</td>`).join('')}</tr>`).join('');
+    document.getElementById('route-rows').innerHTML = routeTable(sel.value).map(([slug, ...n]) => `<tr><td>${ROUTES[slug].title.replace(/[<>&]/g, '')}</td>${n.map((x) => `<td>${x}</td>`).join('')}</tr>`).join('');
+  };
+  sel.addEventListener('change', draw);
+  draw();
+  document.getElementById('csv').addEventListener('click', () => {
+    const head = ['month', 'business', 'slug', 'page_views', 'whatsapp_clicks', 'call_clicks', 'website_clicks', 'booking_requests', 'bookings_whatsapp', 'bookings_email', 'bookings_external', 'added_to_my_day', 'shares', 'route_stop_clicks'];
+    const q = (s) => `"${String(s).replace(/"/g, '""')}"`;
+    const body = table(sel.value).map(([slug, ...n]) => [sel.value, q(CATALOG[slug].name), slug, ...n].join(','));
+    body.push('', ['month', 'route', 'slug', 'route_views', 'loaded_to_my_day', 'opened_in_maps', 'shared', 'stop_clicks'].join(','));
+    for (const [slug, ...n] of routeTable(sel.value)) body.push([sel.value, q(ROUTES[slug].title), slug, ...n].join(','));
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([[head.join(','), ...body].join('\n')], { type: 'text/csv' }));
+    a.download = `${SITE.id}-listing-stats-${sel.value}.csv`;
+    a.click();
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+{
+ "id": "mcgregor",
+ "town": "McGregor",
+ "siteName": "Visit McGregor",
+ "domain": "https://visitmcgregor.co.za",
+ "region": "Western Cape",
+ "previewNoindex": true,
+ "sampleMode": true,
+ "centre": {
+  "lat": -33.9464,
+  "lng": 19.8289
+ },
+ "paletteChoice": "village",
+ "palettes": {
+  "village": {
+   "label": "Village: slate blue, thatch and straw, like the whitewashed cottages under the Riviersonderend",
+   "palette": {
+    "primary": "#3b4a5c",
+    "primaryDark": "#27323f",
+    "accent": "#8a6538",
+    "accentDark": "#634727",
+    "highlight": "#dcb565",
+    "background": "#f7f5f0",
+    "surface": "#ffffff",
+    "ink": "#21242a",
+    "muted": "#5b5f66",
+    "sky": "#e9e0cf",
+    "mountain": "#7e8aa0",
+    "leaf": "#8b9a68"
+   },
+   "art": {
+    "sky": "#e9e0cf",
+    "sun": "#dcb565",
+    "mountain": "#7e8aa0",
+    "ridge": "#2b3340",
+    "field": "#8b9a68",
+    "rows": "#3b4a5c",
+    "accent": "#8a6538"
+   },
+   "logo": {
+    "background": "#3b4a5c",
+    "mountain": "#ffffff",
+    "letterColour": "#dcb565"
+   },
+   "themeColour": "#3b4a5c"
+  },
+  "garden": {
+   "label": "Garden: cocoa, sage and apricot, like the village gardens in late afternoon",
+   "palette": {
+    "primary": "#5a3f33",
+    "primaryDark": "#3e2b22",
+    "accent": "#5d7350",
+    "accentDark": "#43543a",
+    "highlight": "#e2a47a",
+    "background": "#faf6f1",
+    "surface": "#ffffff",
+    "ink": "#2a211d",
+    "muted": "#665a52",
+    "sky": "#f1dccb",
+    "mountain": "#9a8a8e",
+    "leaf": "#879866"
+   },
+   "art": {
+    "sky": "#f1dccb",
+    "sun": "#e2a47a",
+    "mountain": "#9a8a8e",
+    "ridge": "#3a2c27",
+    "field": "#879866",
+    "rows": "#5a3f33",
+    "accent": "#a35f45"
+   },
+   "logo": {
+    "background": "#5a3f33",
+    "mountain": "#ffffff",
+    "letterColour": "#e2a47a"
+   },
+   "themeColour": "#5a3f33"
+  }
+ },
+ "logo": {
+  "letter": "MG",
+  "background": "#3b4a5c",
+  "mountain": "#ffffff",
+  "letterColour": "#dcb565"
+ },
+ "themeColour": "#3b4a5c",
+ "heroImage": "/assets/img/hero.svg",
+ "sponsor": {
+  "name": "[Sponsor]",
+  "logo": "/assets/img/sponsor.svg",
+  "page": "/sponsor/"
+ },
+ "whatsapp": "27727535744",
+ "whatsappDisplay": "072 753 5744",
+ "nav": [
+  {
+   "label": "Routes",
+   "href": "/routes/"
+  },
+  {
+   "label": "Directory",
+   "href": "/directory/"
+  },
+  {
+   "label": "Events",
+   "href": "/events/"
+  },
+  {
+   "label": "Things to do",
+   "href": "/things-to-do/"
+  },
+  {
+   "label": "My Day",
+   "href": "/my-day/"
+  },
+  {
+   "label": "Advertise",
+   "href": "/advertise/"
+  }
+ ],
+ "reservedSlugs": [
+  "directory",
+  "events",
+  "my-day",
+  "advertise",
+  "sponsor",
+  "things-to-do",
+  "assets",
+  "data",
+  "feeds",
+  "tools",
+  "stats",
+  "fonts",
+  "img",
+  "sitemap.xml",
+  "robots.txt",
+  "404",
+  "routes"
+ ],
+ "endpoints": {
+  "track": "",
+  "booking": "",
+  "turnstileSiteKey": ""
+ },
+ "upsell": {
+  "text": "Want a website and domain of your own? Get Online SA builds them in about 48 hours.",
+  "url": "https://getonlinesa.co.za"
+ },
+ "routes": {
+  "maxFeaturedStops": 2,
+  "stripCount": 5,
+  "order": [
+   "village-market-and-heritage-walk",
+   "donkeys-and-nature",
+   "wine-and-olives"
+  ]
+ },
+ "nearby": [
+  {
+   "id": "robertson",
+   "town": "Robertson",
+   "siteName": "Visit Robertson",
+   "domain": "https://visitrobertson.co.za",
+   "folder": "../visitrobertson"
+  },
+  {
+   "id": "montagu",
+   "town": "Montagu",
+   "siteName": "Visit Montagu",
+   "domain": "https://montagutown.co.za",
+   "folder": "../montagutown"
+  },
+  {
+   "id": "bonnievale",
+   "town": "Bonnievale",
+   "siteName": "Visit Bonnievale",
+   "domain": "https://visitbonnievale.co.za",
+   "folder": "../visitbonnievale"
+  }
+ ],
+ "text": {
+  "homeTitle": "Visit McGregor: a 19th-century village at the end of the road",
+  "homeDescription": "Visit McGregor: whitewashed thatched cottages, galleries, a Saturday market, nature reserves and hikes below the Riviersonderend. Plan your day free.",
+  "heroTitle": "Visit McGregor: the village at the end of the road",
+  "heroIntro": "Thatched cottages, quiet gardens and the Riviersonderend mountains on the doorstep. Find where to eat, stay and wander, then plan your day in a few taps.",
+  "about": [
+   "SAMPLE text. McGregor lies at the end of the \"Road to Nowhere\", the quiet road south from Robertson that stops at the foot of the Riviersonderend mountains. The village was laid out in 1862, first as Lady Grey, and took its present name in 1906 after the Reverend Andrew McGregor.",
+   "Its long streets of whitewashed, thatched cottages, galleries and potters' studios are why many call it one of the best-kept 19th-century villages in the Cape. This paragraph is placeholder copy to be replaced with the village's own story."
+  ],
+  "thingsDescription": "Galleries and pottery, the Saturday market, a donkey sanctuary, nature reserves, hikes, wine and olives in and around McGregor.",
+  "thingsIntro": [
+   "SAMPLE text. McGregor is a walking village: park once and spend the morning on foot between studios, cottage gardens and the church square where the Saturday market sets up.",
+   "Further out there are nature reserves, mountain trails, small wineries and olive farms. This paragraph is placeholder copy to be replaced with the village's own story."
+  ],
+  "thingsSections": [
+   {
+    "id": "village",
+    "title": "Village, art and the market",
+    "image": "/assets/routes/village-market-and-heritage-walk/stop-dr-church-800.webp",
+    "paragraphs": [
+     "SAMPLE text. Follow the self-guided heritage walk past the old cottages, then browse the galleries and pottery studios along the main road. On Saturday mornings makers, bakers and growers set up on the church grounds on the corner of Voortrekker and Church Streets.",
+     "Check market times with McGregor Tourism before you go."
+    ],
+    "link": {
+     "label": "Browse shops and galleries",
+     "href": "directory/?cat=Shop"
+    },
+    "alt": "The white gabled Dutch Reformed Church in McGregor",
+    "credit": "A3alb, CC BY-SA 3.0",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Dutch_Reformed_Church,_McGregor._Corner_of_Church_and_Voortrekker_Streets._01.JPG"
+   },
+   {
+    "id": "nature",
+    "title": "Donkeys, reserves and hikes",
+    "image": "/assets/routes/donkeys-and-nature/hero-800.webp",
+    "paragraphs": [
+     "SAMPLE text. Eseltjiesrus Donkey Sanctuary sits on the road in from Robertson. Vrolijkheid Nature Reserve has an easy trail for birders, the Kleinberg walk starts near the village, and the Boesmanskloof trail crosses the mountains to Greyton for experienced hikers.",
+     "Check opening days and trail permits with the venue before you go."
+    ],
+    "alt": "McGregor village among trees, with the mountains beyond",
+    "credit": "Dplanet::, CC BY 2.0",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:McGregor_South_Africa.jpg"
+   },
+   {
+    "id": "wine",
+    "title": "Wine and olives",
+    "image": "/assets/img/vineyard-2.svg",
+    "paragraphs": [
+     "SAMPLE text. Small cellars and olive farms dot the valley around the village. Most are quiet, family-run places: book ahead, and ask about tastings and farm walks."
+    ]
+   }
+  ]
+ }
+}

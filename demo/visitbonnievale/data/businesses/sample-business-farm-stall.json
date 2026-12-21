@@ -1,0 +1,34 @@
+{
+ "slug": "sample-business-farm-stall",
+ "name": "Sample Business: Breede Farm Stall",
+ "category": "Shop",
+ "tagline": "Preserves, rusks and padkos.",
+ "about": "Sample text. A farm stall for jams, rusks, dried fruit and padkos for the road. Replace this with the business's own words.",
+ "services": [
+  "Sample preserves",
+  "Sample rusks",
+  "Sample dried fruit"
+ ],
+ "photos": [
+  "/assets/businesses/sample-business-farm-stall/placeholder-1.webp",
+  "/assets/businesses/sample-business-farm-stall/placeholder-2.webp",
+  "/assets/businesses/sample-business-farm-stall/placeholder-3.webp"
+ ],
+ "hours": {
+  "Mon-Fri": "08:00-17:00",
+  "Sat": "09:00-13:00",
+  "Sun": "Closed"
+ },
+ "phone": "+27000000000",
+ "whatsapp": "+27000000000",
+ "email": "sample@example.com",
+ "address": "Sample address, Bonnievale",
+ "geo": {
+  "lat": -33.9291,
+  "lng": 20.1014
+ },
+ "featured": {
+  "active": false,
+  "until": null
+ }
+}
