@@ -125,6 +125,15 @@
     cards.forEach((c) => grid.appendChild(c));
   });
 
+  // ---------- town picker (header "Towns" button) ----------
+  const picker = $('#town-picker');
+  if (picker) {
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('[data-towns]')) { if (picker.showModal) picker.showModal(); else picker.setAttribute('open', ''); }
+      if (e.target.closest('[data-close-towns]') || e.target === picker) { if (picker.close) picker.close(); else picker.removeAttribute('open'); }
+    });
+  }
+
   // ---------- menu ----------
   const menuButton = $('.menu-btn');
   menuButton.addEventListener('click', () => {

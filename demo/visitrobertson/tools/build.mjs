@@ -300,9 +300,27 @@ ${extraHead}
 ${site.sampleMode ? '<div class="preview-bar">Preview: all listings, events and photos are SAMPLES</div>\n' : ''}<header class="site-header"><div class="wrap">
 <a class="brand" href="${root}"><img src="${root}assets/img/favicon.svg" alt="" width="38" height="38"><span>${esc(site.siteName)}</span></a>
 <a class="header-sponsor" href="${root}${site.sponsor.page.replace(/^\//, '')}"><small>Sponsored by</small><img src="${root}${site.sponsor.logo.replace(/^\//, '')}" alt="${esc(site.sponsor.name)}" width="96" height="32"></a>
+${site.nearby?.length ? `<button type="button" class="town-btn" data-towns aria-haspopup="dialog" aria-controls="town-picker" aria-label="Choose a town"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg><span>Towns</span></button>` : ''}
 <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
 <nav id="menu" aria-label="Main">${site.nav.map((n) => `<a href="${root}${n.href.replace(/^\//, '')}"${n.href === current ? ' aria-current="page"' : ''}>${esc(n.label)}</a>`).join('')}<a class="nav-cta" href="${root}list-your-business/"${current === '/list-your-business/' ? ' aria-current="page"' : ''}>List your business free</a></nav>
-</div></header>`;
+</div></header>
+${townPicker(site, root)}`;
+}
+
+// The "Towns" pop-up: this town and its neighbours (data/site.json "nearby"), each opening that town's site.
+// Preview sites link to the neighbour's folder; live sites to its domain.
+function townPicker(site, root) {
+  if (!site.nearby?.length) return '';
+  const towns = [{ town: site.town, siteName: site.siteName, here: true, href: root, icon: `${root}assets/img/favicon.svg` },
+    ...site.nearby.map((t) => {
+      const base = site.previewNoindex && t.folder ? `${root}${t.folder.replace(/\/?$/, '/')}` : `${t.domain.replace(/\/?$/, '/')}`;
+      return { town: t.town, siteName: t.siteName, href: base, icon: `${base}assets/img/favicon.svg` };
+    })].sort((a, b) => a.town.localeCompare(b.town));
+  return `<dialog class="town-picker" id="town-picker" aria-labelledby="town-picker-h">
+<div class="tp-head"><h2 id="town-picker-h">Choose a town <span lang="af">· Kies 'n dorp</span></h2><button type="button" class="tp-close" data-close-towns aria-label="Close">×</button></div>
+<ul class="tp-list">${towns.map((t) => `<li><a href="${esc(t.href)}"${t.here ? ' aria-current="page"' : ''}><span class="tp-icon" aria-hidden="true">${esc(t.town[0])}<img src="${esc(t.icon)}" alt="" width="40" height="40" loading="lazy" onerror="this.remove()"></span><span class="tp-name"><strong>${esc(t.town)}</strong><small>${t.here ? 'You are here · Jy is hier' : esc(t.siteName)}</small></span><span class="tp-go" aria-hidden="true">›</span></a></li>`).join('')}</ul>
+<p class="tp-foot">Breede River valley, Western Cape</p>
+</dialog>`;
 }
 function frameFoot(site, root, scripts) {
   const year = new Date().getFullYear();
