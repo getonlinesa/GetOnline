@@ -340,7 +340,10 @@ body{background:#fff;color:#000;font-size:11pt}
 .tp-foot{margin:0;padding:0 1.25rem 1rem;font-size:.8rem;color:var(--muted)}
 /* phones: Towns stays labelled (icon over a small word), and the menu also lists it */
 @media(max-width:520px){.town-btn{flex-direction:column;gap:0;min-height:44px;padding:.2rem .55rem;border-radius:12px;line-height:1}.town-btn span{font-size:.68rem;font-weight:700}.town-btn svg{width:17px;height:17px}}
-@media(max-width:520px){.site-header .wrap{flex-wrap:nowrap}.site-header .wrap>#menu{position:absolute;left:0;right:0;top:100%;background:var(--surface);padding:0 1rem .5rem;box-shadow:0 8px 16px #0000001f}.brand{flex:1 1 auto;min-width:0}.brand span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.brand img{flex:none}}
+@media(max-width:520px){.site-header .wrap>#menu{position:absolute;left:0;right:0;top:100%;background:var(--surface);padding:0 1rem .5rem;box-shadow:0 8px 16px #0000001f}.brand{flex:1 1 auto;min-width:0}.brand span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.brand img{flex:none}}
 @media(max-width:420px){.site-header .wrap{gap:.4rem}.header-sponsor img{width:54px}.menu-btn{padding:.4rem .5rem}}
 #menu .nav-towns{display:block;width:100%;text-align:left;padding:.65rem .2rem;border:0;border-top:1px solid #0000000f;background:none;font:inherit;font-weight:700;color:var(--accent);cursor:pointer}
 @media(min-width:900px){#menu .nav-towns{display:none}}
+/* below desktop: Towns on top and Menu under it, both on the right, on every town */
+@media(max-width:899.98px){.site-header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"brand sponsor towns" "brand sponsor menu" "nav nav nav";column-gap:.6rem;row-gap:.35rem;align-items:center}.site-header .brand{grid-area:brand;margin-right:0}.site-header .header-sponsor{grid-area:sponsor}.site-header .town-btn{grid-area:towns}.site-header .menu-btn{grid-area:menu}.site-header .town-btn,.site-header .menu-btn{justify-self:stretch;min-width:4.6rem;justify-content:center}.site-header .wrap:not(:has(.town-btn)) .menu-btn{grid-row:1/span 2}.site-header .wrap>#menu{grid-area:nav}}
+@media(max-width:520px){.site-header .town-btn{min-height:40px}.site-header .menu-btn{min-height:34px;padding:.25rem .5rem;font-size:.9rem}}
