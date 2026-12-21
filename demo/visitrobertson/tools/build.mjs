@@ -308,17 +308,18 @@ ${townPicker(site, root)}`;
 }
 
 // The "Towns" pop-up: this town and its neighbours (data/site.json "nearby"), each opening that town's site.
-// Preview sites link to the neighbour's folder; live sites to its domain.
+// Links go to the neighbour's own domain; on the getonlinesa.co.za/demo/ previews app.js swaps in data-folder-href.
 function townPicker(site, root) {
   if (!site.nearby?.length) return '';
   const towns = [{ town: site.town, siteName: site.siteName, here: true, href: root, icon: `${root}assets/img/favicon.svg` },
     ...site.nearby.map((t) => {
-      const base = site.previewNoindex && t.folder ? `${root}${t.folder.replace(/\/?$/, '/')}` : `${t.domain.replace(/\/?$/, '/')}`;
-      return { town: t.town, siteName: t.siteName, href: base, icon: `${base}assets/img/favicon.svg` };
+      const base = `${t.domain.replace(/\/?$/, '/')}`;
+      const folder = t.folder ? `${root}${t.folder.replace(/\/?$/, '/')}` : '';
+      return { town: t.town, siteName: t.siteName, href: base, folder, icon: `${base}assets/img/favicon.svg` };
     })].sort((a, b) => a.town.localeCompare(b.town));
   return `<dialog class="town-picker" id="town-picker" aria-labelledby="town-picker-h">
 <div class="tp-head"><h2 id="town-picker-h">Choose a town <span lang="af">· Kies 'n dorp</span></h2><button type="button" class="tp-close" data-close-towns aria-label="Close">×</button></div>
-<ul class="tp-list">${towns.map((t) => `<li><a href="${esc(t.href)}"${t.here ? ' aria-current="page"' : ''}><span class="tp-icon" aria-hidden="true">${esc(t.town[0])}<img src="${esc(t.icon)}" alt="" width="40" height="40" loading="lazy" onerror="this.remove()"></span><span class="tp-name"><strong>${esc(t.town)}</strong><small>${t.here ? 'You are here · Jy is hier' : esc(t.siteName)}</small></span><span class="tp-go" aria-hidden="true">›</span></a></li>`).join('')}</ul>
+<ul class="tp-list">${towns.map((t) => `<li><a href="${esc(t.href)}"${t.folder ? ` data-folder-href="${esc(t.folder)}"` : ''}${t.here ? ' aria-current="page"' : ''}><span class="tp-icon" aria-hidden="true">${esc(t.town[0])}<img src="${esc(t.icon)}"${t.folder ? ` data-folder-src="${esc(t.folder)}assets/img/favicon.svg"` : ''} alt="" width="40" height="40" loading="lazy" onerror="this.remove()"></span><span class="tp-name"><strong>${esc(t.town)}</strong><small>${t.here ? 'You are here · Jy is hier' : esc(t.siteName)}</small></span><span class="tp-go" aria-hidden="true">›</span></a></li>`).join('')}</ul>
 <p class="tp-foot">Breede River valley, Western Cape</p>
 </dialog>`;
 }
@@ -695,15 +696,17 @@ async function main() {
   // Nearby town sites (site.json "nearby"): their stops, so a plan shared from there opens here with working links.
   const nearby = { towns: [], stops: {} };
   for (const t of site.nearby || []) {
-    const base = site.previewNoindex && t.folder ? `${t.folder.replace(/\/?$/, '/')}` : `${t.domain.replace(/\/?$/, '/')}`;
-    nearby.towns.push({ id: t.id, town: t.town, siteName: t.siteName, base });
+    // base: the neighbour's own domain. folder: its folder beside this one, used on the getonlinesa.co.za/demo/ previews.
+    const base = `${t.domain.replace(/\/?$/, '/')}`;
+    const folder = t.folder ? `${t.folder.replace(/\/?$/, '/')}` : '';
+    nearby.towns.push({ id: t.id, town: t.town, siteName: t.siteName, base, ...(folder ? { folder } : {}) });
     const file = t.folder && join(ROOT, t.folder, 'assets/data.js');
     if (!file || !existsSync(file)) { warn('data/site.json', `nearby town ${t.town}: no catalogue found at ${t.folder}/assets/data.js; its stops won't open here until it is built.`); continue; }
     const theirs = JSON.parse(/window\.CATALOG=(\{.*?\});\n/s.exec(await readFile(file, 'utf8'))[1]);
     for (const [id, c] of Object.entries(theirs)) {
       if (nextCatalog[id] || nearby.stops[id]) continue;
       const keep = ['name', 'type', 'address', 'phone', 'lat', 'lng', 'mapQuery', 'url', 'date', 'endDate', 'time', 'when', 'booking', 'whatsapp'];
-      nearby.stops[id] = { ...Object.fromEntries(keep.filter((k) => c[k] != null).map((k) => [k, c[k]])), base, town: t.town };
+      nearby.stops[id] = { ...Object.fromEntries(keep.filter((k) => c[k] != null).map((k) => [k, c[k]])), base, ...(folder ? { folder } : {}), town: t.town };
     }
   }
   const newDataJs = `window.SITE=${JSON.stringify(nextSite)};\nwindow.CATALOG=${JSON.stringify(nextCatalog)};\nwindow.ROUTES=${JSON.stringify(routesForBrowser(routes))};\nwindow.NEARBY=${JSON.stringify(nearby)};\n`;
@@ -810,6 +813,9 @@ async function main() {
     const next = html.replace(/(assets\/(data\.js|app\.js|track\.js|styles\.css|routes\.css|routes\.js|planner\.js))\?v=[0-9a-z]+/g, (m, path, name) => `${path}?v=${SHARED[name]}`);
     if (next !== html) await writeFile(join(ROOT, file), next);
   }
+
+  // --- robots.txt: previews stay out of search engines; a live site points them at its sitemap
+  await writeFile(join(ROOT, 'robots.txt'), site.previewNoindex ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\n\nSitemap: ${site.domain}/sitemap.xml\n`);
 
   // --- sitemap
   const pages = ['', 'directory/', 'events/', 'map/', 'things-to-do/', 'routes/', 'my-day/', 'advertise/', 'list-your-business/', 'sponsor/', 'contact/', 'terms/', 'privacy/'];

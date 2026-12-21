@@ -211,3 +211,18 @@ My Day show an "Add to home screen" card: on Chrome, Edge and Samsung Internet i
 prompt; on iPhone and iPad it explains the Share, "Add to Home Screen" steps. "Not now" hides it for 30 days.
 The app icons (`assets/img/icon-*.png`) are made from the town logo: after changing logo colours run
 `npm install` once and `npm run icons` in `tools/`, then build again.
+
+## Hosting each town on its own domain (Cloudflare Pages)
+Each town folder is a complete static site: every link inside it is relative, so it works both at
+getonlinesa.co.za/demo/<town>/ (preview) and at the root of its own domain.
+- **Cloudflare Pages project per town:** connect this repository, production branch `main`, framework "None",
+  build command empty, build output directory `demo/<town>` (e.g. `demo/visitrobertson`). The weekly GitHub
+  Action commits rebuilt pages, which Cloudflare then deploys.
+- **Links between towns:** pages link to the neighbours' own domains (`nearby[].domain` in `data/site.json`).
+  On the getonlinesa.co.za/demo/ previews, `assets/app.js` swaps those for the neighbour folders.
+- **404.html:** built from `templates/404.html` with links from the site root, for the town's own domain.
+- **robots.txt:** built from `previewNoindex`: blocks search engines while it is true, lists the sitemap when false.
+- **Going live:** set `previewNoindex` and `sampleMode` to false, replace the samples with real listings and events,
+  finish the [TO REVIEW] parts of the Terms and Privacy pages, then build.
+- The folder also holds `data/`, `templates/`, `tools/` and this README; Cloudflare serves them as plain files.
+  They contain nothing private, but keep it that way: no keys or personal details in these folders.
