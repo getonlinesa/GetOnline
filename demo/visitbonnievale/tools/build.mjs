@@ -302,7 +302,7 @@ ${site.sampleMode ? '<div class="preview-bar">Preview: all listings, events and 
 <a class="header-sponsor" href="${root}${site.sponsor.page.replace(/^\//, '')}"><small>Sponsored by</small><img src="${root}${site.sponsor.logo.replace(/^\//, '')}" alt="${esc(site.sponsor.name)}" width="96" height="32"></a>
 ${site.nearby?.length ? `<button type="button" class="town-btn" data-towns aria-haspopup="dialog" aria-controls="town-picker" aria-label="Choose a town"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg><span>Towns</span></button>` : ''}
 <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
-<nav id="menu" aria-label="Main">${site.nav.map((n) => `<a href="${root}${n.href.replace(/^\//, '')}"${n.href === current ? ' aria-current="page"' : ''}>${esc(n.label)}</a>`).join('')}<a class="nav-cta" href="${root}list-your-business/"${current === '/list-your-business/' ? ' aria-current="page"' : ''}>List your business free</a></nav>
+<nav id="menu" aria-label="Main">${site.nearby?.length ? '<button type="button" class="nav-towns" data-towns>Choose a town · Kies \'n dorp</button>' : ''}${site.nav.map((n) => `<a href="${root}${n.href.replace(/^\//, '')}"${n.href === current ? ' aria-current="page"' : ''}>${esc(n.label)}</a>`).join('')}<a class="nav-cta" href="${root}list-your-business/"${current === '/list-your-business/' ? ' aria-current="page"' : ''}>List your business free</a></nav>
 </div></header>
 ${townPicker(site, root)}`;
 }
