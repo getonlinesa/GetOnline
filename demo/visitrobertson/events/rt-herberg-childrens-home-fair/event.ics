@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Visit Robertson//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:rt-herberg-childrens-home-fair@visitrobertson.co.za
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270307
+SUMMARY:The Herberg Children's Home annual fair
+LOCATION:Robertson
+DESCRIPTION:The Herberg Children's Home's yearly fair.\nhttps://visitrober
+ tson.co.za/events/rt-herberg-childrens-home-fair/
+URL:https://visitrobertson.co.za/events/rt-herberg-childrens-home-fair/
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Visit Robertson//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:rt-xmas-kapokbos@visitrobertson.co.za
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:Christmas lunch at Kapokbos
+LOCATION:Kapokbos\, Weltevrede Wine Estate\, Bonnievale
+DESCRIPTION:A four-course Christmas family feast. Book at kapokbos.co.za.\
+ nhttps://visitrobertson.co.za/events/rt-xmas-kapokbos/
+URL:https://visitrobertson.co.za/events/rt-xmas-kapokbos/
+END:VEVENT
+END:VCALENDAR

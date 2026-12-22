@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Visit Robertson//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:rt-penhill-sunday-lunch@visitrobertson.co.za
+DTSTAMP:20261222T000000Z
+DTSTART:20261227T100000Z
+DTEND:20261227T130000Z
+RRULE:FREQ=WEEKLY;BYDAY=SU
+SUMMARY:Sunday lunch at Penhill Farm
+LOCATION:Penhill Farm\, Nuy Valley
+DESCRIPTION:Sunday lunch on the farm. Bookings are essential.\nhttps://vis
+ itrobertson.co.za/events/rt-penhill-sunday-lunch/
+URL:https://visitrobertson.co.za/events/rt-penhill-sunday-lunch/
+END:VEVENT
+END:VCALENDAR

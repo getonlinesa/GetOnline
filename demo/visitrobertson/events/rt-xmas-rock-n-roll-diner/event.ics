@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Visit Robertson//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:rt-xmas-rock-n-roll-diner@visitrobertson.co.za
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:Christmas lunch at Rock 'n Roll Diner
+LOCATION:Rock 'n Roll Diner\, Robertson
+DESCRIPTION:Three courses with a glass of wine. Reservations on 082 563 42
+ 87.\nhttps://visitrobertson.co.za/events/rt-xmas-rock-n-roll-diner/
+URL:https://visitrobertson.co.za/events/rt-xmas-rock-n-roll-diner/
+END:VEVENT
+END:VCALENDAR

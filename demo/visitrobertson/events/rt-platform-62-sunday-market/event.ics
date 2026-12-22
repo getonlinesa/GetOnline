@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Visit Robertson//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:rt-platform-62-sunday-market@visitrobertson.co.za
+DTSTAMP:20261222T000000Z
+DTSTART:20261227T080000Z
+DTEND:20261227T120000Z
+RRULE:FREQ=WEEKLY;BYDAY=SU
+SUMMARY:Sunday Market at Platform 62
+LOCATION:Platform 62\, Ashton
+DESCRIPTION:A family Sunday market at Platform 62 in Ashton.\nhttps://visi
+ trobertson.co.za/events/rt-platform-62-sunday-market/
+URL:https://visitrobertson.co.za/events/rt-platform-62-sunday-market/
+END:VEVENT
+END:VCALENDAR

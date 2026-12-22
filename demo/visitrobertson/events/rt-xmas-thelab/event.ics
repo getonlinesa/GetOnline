@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Visit Robertson//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:rt-xmas-thelab@visitrobertson.co.za
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:Christmas lunch at theLAB
+LOCATION:theLAB\, Robertson
+DESCRIPTION:Christmas Day lunch. Reservations on 072 196 1117.\nhttps://vi
+ sitrobertson.co.za/events/rt-xmas-thelab/
+URL:https://visitrobertson.co.za/events/rt-xmas-thelab/
+END:VEVENT
+END:VCALENDAR

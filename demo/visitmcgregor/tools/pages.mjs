@@ -59,7 +59,8 @@ export function expandEvents(events, today) {
 
 export function whenText(e) {
   if (e.endDate && e.endDate !== e.date) return `${dayText(e.date)} to ${dayText(e.endDate)}`;
-  if (!e.time) return `${dayText(e.date)}, all day`;
+  // Imported events that list no time just show the day (the source didn't say "all day").
+  if (!e.time) return e.source ? dayText(e.date) : `${dayText(e.date)}, all day`;
   return `${dayText(e.date)}, ${e.time}${e.endTime ? ` to ${e.endTime}` : ''}`;
 }
 
@@ -74,7 +75,8 @@ export function validateEvents(events, places, site, { fail, warn }) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(e.date || '')) fail(at, '"date" must be like 2027-03-06.');
     if (e.endDate && !/^\d{4}-\d{2}-\d{2}$/.test(e.endDate)) fail(at, '"endDate" must be like 2027-03-07.');
     for (const k of ['time', 'endTime']) if (e[k] && !/^([01]\d|2[0-3]):[0-5]\d$/.test(e[k])) fail(at, `"${k}" must be like 09:30.`);
-    if (site.sampleMode && e.name && !/^Sample event/i.test(e.name)) warn(at, 'sample mode is on but the name does not start with "Sample event".');
+    // "sampleEvents": false in data/site.json = the events are real (e.g. from the tourism bureau) while listings are still samples.
+    if (site.sampleMode && site.sampleEvents !== false && e.name && !/^Sample event/i.test(e.name)) warn(at, 'sample mode is on but the name does not start with "Sample event".');
     if (e.category && !EVENT_TYPES[e.category]) fail(at, `unknown "category" "${e.category}". Use one of: ${Object.keys(EVENT_TYPES).join(', ')}.`);
     if (e.repeat && !/^weekly:(mon|tue|wed|thu|fri|sat|sun)$/.test(e.repeat)) fail(at, '"repeat" must be like "weekly:tue".');
     if (e.repeat && e.endDate && e.endDate !== e.date) fail(at, 'a weekly event cannot also run over several days ("endDate").');

@@ -9,6 +9,13 @@
   const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Johannesburg' });
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
+  // ---------- floating "Add your event" button: steps aside while the event form itself is on screen ----------
+  const eventFloat = $('.event-float');
+  const eventForm = document.getElementById('submit');
+  if (eventFloat && eventForm && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([en]) => eventFloat.classList.toggle('away', en.isIntersecting), { rootMargin: '0px 0px -30% 0px' }).observe(eventForm);
+  }
+
   // ---------- storage (works without localStorage too, for this page view) ----------
   let memory = { date: '', stops: [] };
   function load() {

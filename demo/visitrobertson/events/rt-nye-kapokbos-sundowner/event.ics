@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Visit Robertson//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:rt-nye-kapokbos-sundowner@visitrobertson.co.za
+DTSTAMP:20261222T000000Z
+DTSTART:20261231T160000Z
+DTEND:20261231T180000Z
+SUMMARY:New Year's Eve sundowner at Kapokbos
+LOCATION:Kapokbos\, Weltevrede Wine Estate\, Bonnievale
+DESCRIPTION:Creative tapas to see in the new year. Reserve at kapokbos.co.
+ za.\nhttps://visitrobertson.co.za/events/rt-nye-kapokbos-sundowner/
+URL:https://visitrobertson.co.za/events/rt-nye-kapokbos-sundowner/
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Visit Robertson//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:rt-small-hotel-high-tea@visitrobertson.co.za
+DTSTAMP:20261222T000000Z
+DTSTART:20261227T120000Z
+DTEND:20261227T160000Z
+RRULE:FREQ=WEEKLY;BYDAY=SU
+SUMMARY:High tea at The Robertson Small Hotel
+LOCATION:The Robertson Small Hotel
+DESCRIPTION:Sunday afternoon high tea. Reserve on 023 880 0611.\nhttps://v
+ isitrobertson.co.za/events/rt-small-hotel-high-tea/
+URL:https://visitrobertson.co.za/events/rt-small-hotel-high-tea/
+END:VEVENT
+END:VCALENDAR

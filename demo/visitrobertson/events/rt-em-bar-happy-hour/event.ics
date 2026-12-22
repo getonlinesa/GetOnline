@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Visit Robertson//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:rt-em-bar-happy-hour@visitrobertson.co.za
+DTSTAMP:20261222T000000Z
+DTSTART:20261225T130000Z
+DTEND:20261225T160000Z
+RRULE:FREQ=WEEKLY;BYDAY=FR
+SUMMARY:Half-price cocktails at the EM Bar
+LOCATION:EM Bar\, The Robertson Small Hotel\, Robertson
+DESCRIPTION:Friday afternoon cocktails at half price at The Robertson Smal
+ l Hotel.\nhttps://visitrobertson.co.za/events/rt-em-bar-happy-hour/
+URL:https://visitrobertson.co.za/events/rt-em-bar-happy-hour/
+END:VEVENT
+END:VCALENDAR

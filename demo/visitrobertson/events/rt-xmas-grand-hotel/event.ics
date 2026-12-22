@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Visit Robertson//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:rt-xmas-grand-hotel@visitrobertson.co.za
+DTSTAMP:20261222T000000Z
+DTSTART:20261225T100000Z
+DTEND:20261225T130000Z
+SUMMARY:Christmas lunch at The Grand Hotel
+LOCATION:The Grand Hotel\, Robertson
+DESCRIPTION:A special Christmas menu with a cracker\, a surprise and a gla
+ ss of sparkling wine (with or without alcohol).\nhttps://visitrobertson.c
+ o.za/events/rt-xmas-grand-hotel/
+URL:https://visitrobertson.co.za/events/rt-xmas-grand-hotel/
+END:VEVENT
+END:VCALENDAR

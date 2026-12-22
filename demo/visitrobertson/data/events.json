@@ -1,418 +1,494 @@
 [
  {
-  "id": "imp-484372db780c",
-  "name": "Sample event: Monthly Saturday Market",
-  "date": "2026-12-05",
-  "time": "09:00",
-  "endTime": "13:00",
-  "address": "Sample square, Robertson",
-  "geo": {
-   "lat": -33.8029,
-   "lng": 19.8842
-  },
-  "blurb": "SAMPLE imported event. Fresh produce, bakes and crafts.",
-  "source": {
-   "name": "Sample community calendar",
-   "url": "/feeds/sample-calendar.ics"
-  },
-  "category": "markets",
-  "free": true
- },
- {
-  "id": "imp-4bfe1640ec45",
-  "name": "Sample event: Carols in the Park",
-  "date": "2026-12-13",
-  "time": "18:00",
-  "endTime": "20:00",
-  "address": "Sample park, Robertson",
-  "geo": {
-   "lat": -33.8043,
-   "lng": 19.8869
-  },
-  "blurb": "SAMPLE imported event. Bring a blanket and a picnic.",
-  "source": {
-   "name": "Sample community calendar",
-   "url": "/feeds/sample-calendar.ics"
-  },
-  "category": "music",
-  "free": true
- },
- {
-  "id": "sample-summer-evening-market",
-  "name": "Sample event: Summer Evening Market",
-  "date": "2026-12-18",
-  "time": "17:00",
-  "endTime": "21:00",
-  "address": "Sample square, Robertson",
-  "geo": {
-   "lat": -33.8029,
-   "lng": 19.8842
-  },
-  "blurb": "SAMPLE. Local food, crafts and live music as the day cools.",
-  "category": "markets",
-  "free": true
- },
- {
-  "id": "imp-7f8f38bb0f27",
-  "name": "Sample event: Monthly Saturday Market",
-  "date": "2027-01-02",
-  "time": "09:00",
-  "endTime": "13:00",
-  "address": "Sample square, Robertson",
-  "geo": {
-   "lat": -33.8029,
-   "lng": 19.8842
-  },
-  "blurb": "SAMPLE imported event. Fresh produce, bakes and crafts.",
-  "source": {
-   "name": "Sample community calendar",
-   "url": "/feeds/sample-calendar.ics"
-  },
-  "category": "markets",
-  "free": true
- },
- {
-  "id": "imp-8a8f34704bd2",
-  "name": "Sample event: Community Open Day",
-  "date": "2027-01-23",
-  "address": "Sample grounds, Robertson",
-  "blurb": "SAMPLE imported event. A fun day for the whole family.",
-  "source": {
-   "name": "Sample community calendar",
-   "url": "/feeds/sample-calendar.ics"
-  },
-  "category": "community",
-  "free": true
- },
- {
-  "id": "imp-67c5e8196b5b",
-  "name": "Sample event: Monthly Saturday Market",
-  "date": "2027-02-06",
-  "time": "09:00",
-  "endTime": "13:00",
-  "address": "Sample square, Robertson",
-  "geo": {
-   "lat": -33.8029,
-   "lng": 19.8842
-  },
-  "blurb": "SAMPLE imported event. Fresh produce, bakes and crafts.",
-  "source": {
-   "name": "Sample community calendar",
-   "url": "/feeds/sample-calendar.ics"
-  },
-  "category": "markets",
-  "free": true
- },
- {
-  "id": "sample-festival-weekend",
-  "name": "Sample event: Wine and Roses Weekend",
-  "date": "2027-02-13",
-  "endDate": "2027-02-14",
-  "time": "10:00",
-  "address": "Sample venue, Robertson",
-  "geo": {
-   "lat": -33.8035,
-   "lng": 19.8851
-  },
-  "blurb": "SAMPLE. A weekend of tastings, music and food stalls.",
-  "featured": true,
-  "image": "/assets/img/event-3.svg",
-  "category": "wine",
-  "price": "R80 (sample price)"
- },
- {
-  "id": "sample-harvest-day",
-  "name": "Sample event: Harvest Day on the Farm",
-  "date": "2027-03-06",
-  "time": "09:00",
-  "endTime": "15:00",
-  "address": "Sample farm, Robertson",
-  "geo": {
-   "lat": -33.7924,
-   "lng": 19.9043
-  },
-  "blurb": "SAMPLE. Grape picking, stomping and a long table lunch.",
-  "category": "community",
-  "price": "R150 (sample price)"
- },
- {
-  "id": "imp-fce308b91fc3",
-  "name": "Sample event: Monthly Saturday Market",
-  "date": "2027-03-06",
-  "time": "09:00",
-  "endTime": "13:00",
-  "address": "Sample square, Robertson",
-  "geo": {
-   "lat": -33.8029,
-   "lng": 19.8842
-  },
-  "blurb": "SAMPLE imported event. Fresh produce, bakes and crafts.",
-  "source": {
-   "name": "Sample community calendar",
-   "url": "/feeds/sample-calendar.ics"
-  },
-  "category": "markets",
-  "free": true
- },
- {
-  "id": "imp-ae4288ada8db",
-  "name": "Sample event: Easter Food Fair",
-  "date": "2027-03-27",
-  "time": "10:00",
-  "endTime": "17:00",
-  "address": "Sample venue, Robertson",
-  "blurb": "SAMPLE imported event. Food stalls and kids' activities.",
-  "source": {
-   "name": "Sample tourism news feed",
-   "url": "/feeds/sample-events.xml"
-  },
-  "category": "markets",
-  "price": "R50, kids free (sample price)"
- },
- {
-  "id": "imp-30794e2b0bc1",
-  "name": "Sample event: Monthly Saturday Market",
-  "date": "2027-04-03",
-  "time": "09:00",
-  "endTime": "13:00",
-  "address": "Sample square, Robertson",
-  "geo": {
-   "lat": -33.8029,
-   "lng": 19.8842
-  },
-  "blurb": "SAMPLE imported event. Fresh produce, bakes and crafts.",
-  "source": {
-   "name": "Sample community calendar",
-   "url": "/feeds/sample-calendar.ics"
-  },
-  "category": "markets",
-  "free": true
- },
- {
-  "id": "imp-2b41ba90ee96",
-  "name": "Sample event: Monthly Saturday Market",
-  "date": "2027-05-01",
-  "time": "09:00",
-  "endTime": "13:00",
-  "address": "Sample square, Robertson",
-  "geo": {
-   "lat": -33.8029,
-   "lng": 19.8842
-  },
-  "blurb": "SAMPLE imported event. Fresh produce, bakes and crafts.",
-  "source": {
-   "name": "Sample community calendar",
-   "url": "/feeds/sample-calendar.ics"
-  },
-  "category": "markets",
-  "free": true
- },
- {
-  "id": "sample-trail-run",
-  "name": "Sample event: Mountain Trail Run",
-  "date": "2027-05-15",
-  "time": "07:30",
-  "endTime": "12:00",
-  "address": "Sample start point, Robertson",
-  "geo": {
-   "lat": -33.7905,
-   "lng": 19.8702
-  },
-  "blurb": "SAMPLE. Short and long routes through the foothills.",
-  "category": "sport",
-  "price": "R80 (sample price)"
- },
- {
-  "id": "imp-6c3a863cdad9",
-  "name": "Sample event: Monthly Saturday Market",
-  "date": "2027-06-05",
-  "time": "09:00",
-  "endTime": "13:00",
-  "address": "Sample square, Robertson",
-  "geo": {
-   "lat": -33.8029,
-   "lng": 19.8842
-  },
-  "blurb": "SAMPLE imported event. Fresh produce, bakes and crafts.",
-  "source": {
-   "name": "Sample community calendar",
-   "url": "/feeds/sample-calendar.ics"
-  },
-  "category": "markets",
-  "free": true
- },
- {
-  "id": "imp-a03a0ceadb9b",
-  "name": "Sample event: Winter Fireside Tasting",
-  "date": "2027-06-19",
-  "time": "12:00",
-  "address": "Sample cellar, Robertson",
-  "blurb": "SAMPLE imported event. Red wines and soup by the fire.",
-  "source": {
-   "name": "Sample tourism news feed",
-   "url": "/feeds/sample-events.xml"
-  },
-  "category": "wine",
-  "price": "R150 (sample price)"
- },
- {
-  "id": "imp-c65994f06b3f",
-  "name": "Sample event: Monthly Saturday Market",
-  "date": "2027-07-03",
-  "time": "09:00",
-  "endTime": "13:00",
-  "address": "Sample square, Robertson",
-  "geo": {
-   "lat": -33.8029,
-   "lng": 19.8842
-  },
-  "blurb": "SAMPLE imported event. Fresh produce, bakes and crafts.",
-  "source": {
-   "name": "Sample community calendar",
-   "url": "/feeds/sample-calendar.ics"
-  },
-  "category": "markets",
-  "free": true
- },
- {
-  "id": "imp-ece1f2510d1e",
-  "name": "Sample event: Monthly Saturday Market",
-  "date": "2027-08-07",
-  "time": "09:00",
-  "endTime": "13:00",
-  "address": "Sample square, Robertson",
-  "geo": {
-   "lat": -33.8029,
-   "lng": 19.8842
-  },
-  "blurb": "SAMPLE imported event. Fresh produce, bakes and crafts.",
-  "source": {
-   "name": "Sample community calendar",
-   "url": "/feeds/sample-calendar.ics"
-  },
-  "category": "markets",
-  "free": true
- },
- {
-  "id": "imp-e63e234f230a",
-  "name": "Sample event: Monthly Saturday Market",
-  "date": "2027-09-04",
-  "time": "09:00",
-  "endTime": "13:00",
-  "address": "Sample square, Robertson",
-  "geo": {
-   "lat": -33.8029,
-   "lng": 19.8842
-  },
-  "blurb": "SAMPLE imported event. Fresh produce, bakes and crafts.",
-  "source": {
-   "name": "Sample community calendar",
-   "url": "/feeds/sample-calendar.ics"
-  },
-  "category": "markets",
-  "free": true
- },
- {
-  "id": "imp-7fbc5e6aed99",
-  "name": "Sample event: Monthly Saturday Market",
-  "date": "2027-10-02",
-  "time": "09:00",
-  "endTime": "13:00",
-  "address": "Sample square, Robertson",
-  "geo": {
-   "lat": -33.8029,
-   "lng": 19.8842
-  },
-  "blurb": "SAMPLE imported event. Fresh produce, bakes and crafts.",
-  "source": {
-   "name": "Sample community calendar",
-   "url": "/feeds/sample-calendar.ics"
-  },
-  "category": "markets",
-  "free": true
- },
- {
-  "id": "sample-spring-rose-show",
-  "name": "Sample event: Spring Rose Show",
-  "date": "2027-10-16",
-  "time": "09:00",
-  "endTime": "16:00",
-  "address": "Sample hall, Robertson",
-  "geo": {
-   "lat": -33.8043,
-   "lng": 19.8869
-  },
-  "blurb": "SAMPLE. Blooms, teas and a plant sale.",
-  "category": "markets",
-  "price": "R50, kids free (sample price)"
- },
- {
-  "id": "imp-4e4256f4c5bf",
-  "name": "Sample event: Monthly Saturday Market",
-  "date": "2027-11-06",
-  "time": "09:00",
-  "endTime": "13:00",
-  "address": "Sample square, Robertson",
-  "geo": {
-   "lat": -33.8029,
-   "lng": 19.8842
-  },
-  "blurb": "SAMPLE imported event. Fresh produce, bakes and crafts.",
-  "source": {
-   "name": "Sample community calendar",
-   "url": "/feeds/sample-calendar.ics"
-  },
-  "category": "markets",
-  "free": true
- },
- {
-  "id": "imp-500e44e8e35b",
-  "name": "Sample event: Monthly Saturday Market",
-  "date": "2027-12-04",
-  "time": "09:00",
-  "endTime": "13:00",
-  "address": "Sample square, Robertson",
-  "geo": {
-   "lat": -33.8029,
-   "lng": 19.8842
-  },
-  "blurb": "SAMPLE imported event. Fresh produce, bakes and crafts.",
-  "source": {
-   "name": "Sample community calendar",
-   "url": "/feeds/sample-calendar.ics"
-  },
-  "category": "markets",
-  "free": true
- },
- {
-  "id": "imp-72310e45c888",
-  "name": "Sample event: Monthly Saturday Market",
-  "date": "2028-01-01",
-  "time": "09:00",
-  "endTime": "13:00",
-  "address": "Sample square, Robertson",
-  "geo": {
-   "lat": -33.8029,
-   "lng": 19.8842
-  },
-  "blurb": "SAMPLE imported event. Fresh produce, bakes and crafts.",
-  "source": {
-   "name": "Sample community calendar",
-   "url": "/feeds/sample-calendar.ics"
-  },
-  "category": "markets",
-  "free": true
- },
- {
-  "id": "sample-weekly-quiz-night",
-  "name": "Sample event: Weekly quiz night",
-  "date": "2026-12-01",
+  "id": "rt-hennies-bingo",
+  "name": "Bingo at Hennie's",
+  "date": "2026-12-22",
+  "repeat": "weekly:wed",
   "time": "19:00",
-  "endTime": "21:30",
+  "address": "Hennie's",
+  "category": "community",
+  "free": true,
+  "blurb": "Bingo with prizes every Wednesday. Free entry, first come first served.",
+  "source": {
+   "name": "Robertson Tourism Bureau",
+   "url": "https://www.robertsonr62.com/whats-on"
+  }
+ },
+ {
+  "id": "rt-bonnievale-parkrun",
+  "name": "Bonnievale parkrun",
+  "date": "2026-12-22",
+  "repeat": "weekly:sat",
+  "time": "08:00",
+  "address": "Weltevrede Wine Estate, Bonnievale",
+  "category": "sport",
+  "link": "https://www.parkrun.co.za/weltevredewineestate/",
+  "blurb": "The weekly 5 km parkrun, starting at Weltevrede Wine Estate.",
+  "source": {
+   "name": "Robertson Tourism Bureau",
+   "url": "https://www.robertsonr62.com/whats-on"
+  }
+ },
+ {
+  "id": "rt-grand-hotel-burger-night",
+  "name": "Burger night at The Grand Hotel",
+  "date": "2026-12-22",
   "repeat": "weekly:tue",
-  "address": "Sample pub, Robertson",
-  "blurb": "SAMPLE weekly special. Teams of up to six, pub grub specials and a prize for the winners.",
+  "address": "The Grand Hotel",
   "category": "food",
-  "free": true
+  "price": "R129 beef burger with a free Stella Artois",
+  "blurb": "Burgers, beer and good times every Tuesday.",
+  "source": {
+   "name": "Robertson Tourism Bureau",
+   "url": "https://www.robertsonr62.com/whats-on"
+  }
+ },
+ {
+  "id": "rt-elanas-pizza-night",
+  "name": "Elana's pizza night",
+  "date": "2026-12-22",
+  "repeat": "weekly:wed",
+  "time": "18:00",
+  "endTime": "21:00",
+  "address": "Drie Eike Farm, Robertson",
+  "category": "food",
+  "link": "https://elanas.co.za/contact/",
+  "blurb": "Outdoor pizza in the garden at Drie Eike Farm every Wednesday evening.",
+  "source": {
+   "name": "Robertson Tourism Bureau",
+   "url": "https://www.robertsonr62.com/whats-on"
+  }
+ },
+ {
+  "id": "rt-fossil-hills-wine-walk",
+  "name": "Fossil Hills guided wine walk",
+  "date": "2026-12-22",
+  "repeat": "weekly:sat",
+  "address": "Fossil Hills",
+  "category": "sport",
+  "link": "https://www.fossilhills.co.za/activities/one-day-guided-wine-walks-trail/",
+  "blurb": "A guided 6 to 10 km walk with a picnic breakfast, wine tasting, lunch and a wine and ice cream pairing. Open to day visitors.",
+  "source": {
+   "name": "Robertson Tourism Bureau",
+   "url": "https://www.robertsonr62.com/whats-on"
+  }
+ },
+ {
+  "id": "rt-em-bar-happy-hour",
+  "name": "Half-price cocktails at the EM Bar",
+  "date": "2026-12-22",
+  "repeat": "weekly:fri",
+  "time": "15:00",
+  "endTime": "18:00",
+  "address": "EM Bar, The Robertson Small Hotel, Robertson",
+  "category": "food",
+  "price": "Half-price cocktails",
+  "blurb": "Friday afternoon cocktails at half price at The Robertson Small Hotel.",
+  "source": {
+   "name": "Robertson Tourism Bureau",
+   "url": "https://www.robertsonr62.com/whats-on"
+  }
+ },
+ {
+  "id": "rt-small-hotel-high-tea",
+  "name": "High tea at The Robertson Small Hotel",
+  "date": "2026-12-22",
+  "repeat": "weekly:sun",
+  "time": "14:00",
+  "endTime": "18:00",
+  "address": "The Robertson Small Hotel",
+  "category": "food",
+  "phone": "+27 23 880 0611",
+  "blurb": "Sunday afternoon high tea. Reserve on 023 880 0611.",
+  "source": {
+   "name": "Robertson Tourism Bureau",
+   "url": "https://www.robertsonr62.com/whats-on"
+  }
+ },
+ {
+  "id": "rt-mcgregor-village-market",
+  "name": "McGregor Village Market",
+  "date": "2026-12-22",
+  "repeat": "weekly:sat",
+  "time": "09:00",
+  "endTime": "12:00",
+  "address": "McGregor, Western Cape",
+  "category": "markets",
+  "blurb": "The Saturday morning village market in McGregor.",
+  "source": {
+   "name": "Robertson Tourism Bureau",
+   "url": "https://www.robertsonr62.com/whats-on"
+  }
+ },
+ {
+  "id": "rt-robertson-parkrun",
+  "name": "Robertson parkrun",
+  "date": "2026-12-22",
+  "repeat": "weekly:sat",
+  "time": "08:00",
+  "address": "Robertson",
+  "category": "sport",
+  "link": "https://www.parkrun.co.za/robertson/",
+  "blurb": "The weekly 5 km parkrun in Robertson, every Saturday morning.",
+  "source": {
+   "name": "Robertson Tourism Bureau",
+   "url": "https://www.robertsonr62.com/whats-on"
+  }
+ },
+ {
+  "id": "rt-nccr-steam-train",
+  "name": "Steam train trip with the New Cape Central Railway",
+  "date": "2026-12-22",
+  "repeat": "weekly:sat",
+  "address": "Robertson",
+  "category": "wine",
+  "link": "https://secure.activitybridge.com/book?activityid=16732",
+  "blurb": "A scenic Saturday steam train outing with wine along the way. Book your seat online.",
+  "source": {
+   "name": "Robertson Tourism Bureau",
+   "url": "https://www.robertsonr62.com/whats-on"
+  }
+ },
+ {
+  "id": "rt-platform-62-sunday-market",
+  "name": "Sunday Market at Platform 62",
+  "date": "2026-12-22",
+  "repeat": "weekly:sun",
+  "time": "10:00",
+  "endTime": "14:00",
+  "address": "Platform 62, Ashton",
+  "category": "markets",
+  "blurb": "A family Sunday market at Platform 62 in Ashton.",
+  "source": {
+   "name": "Robertson Tourism Bureau",
+   "url": "https://www.robertsonr62.com/whats-on"
+  }
+ },
+ {
+  "id": "rt-penhill-sunday-lunch",
+  "name": "Sunday lunch at Penhill Farm",
+  "date": "2026-12-22",
+  "repeat": "weekly:sun",
+  "time": "12:00",
+  "endTime": "15:00",
+  "address": "Penhill Farm, Nuy Valley",
+  "category": "food",
+  "phone": "+27 60 952 9150",
+  "blurb": "Sunday lunch on the farm. Bookings are essential.",
+  "source": {
+   "name": "Robertson Tourism Bureau",
+   "url": "https://www.robertsonr62.com/whats-on"
+  }
+ },
+ {
+  "id": "rt-xmas-robertson-small-hotel",
+  "name": "Christmas at The Robertson Small Hotel",
+  "date": "2026-12-25",
+  "address": "The Robertson Small Hotel",
+  "category": "food",
+  "blurb": "A Christmas dining experience. Reserve at info@therobertsonsmallhotel.co.za.",
+  "source": {
+   "name": "Robertson Tourism Bureau",
+   "url": "https://www.robertsonr62.com/whats-on"
+  }
+ },
+ {
+  "id": "rt-xmas-bon-cap",
+  "name": "Christmas buffet at Bon Cap",
+  "date": "2026-12-25",
+  "time": "12:00",
+  "address": "Bon Cap",
+  "category": "food",
+  "price": "R495 adults, R455 pensioners, R345 ages 5 to 11, R215 ages 3 to 4",
+  "blurb": "A seated Christmas buffet, listed for 12:00 to 12:30. There is no seating for babies.",
+  "source": {
+   "name": "Robertson Tourism Bureau",
+   "url": "https://www.robertsonr62.com/whats-on"
+  }
+ },
+ {
+  "id": "rt-xmas-bloupunt",
+  "name": "Christmas lunch at Bloupunt Winery",
+  "date": "2026-12-25",
+  "address": "Bloupunt Winery",
+  "category": "food",
+  "price": "R850 adults, R325 children under 13",
+  "blurb": "Three courses with Bloupunt MCC on arrival. Reservations are essential.",
+  "source": {
+   "name": "Robertson Tourism Bureau",
+   "url": "https://www.robertsonr62.com/whats-on"
+  }
+ },
+ {
+  "id": "rt-xmas-pathway-29-11",
+  "name": "Christmas lunch at Eats at Pathway 29:11",
+  "date": "2026-12-25",
+  "address": "Eats at Pathway 29:11",
+  "category": "food",
+  "price": "R650 adults, R325 children under 13",
+  "phone": "+27 72 966 1961",
+  "blurb": "Three courses with a welcome drink. Reservations on 072 966 1961.",
+  "source": {
+   "name": "Robertson Tourism Bureau",
+   "url": "https://www.robertsonr62.com/whats-on"
+  }
+ },
+ {
+  "id": "rt-xmas-kapokbos",
+  "name": "Christmas lunch at Kapokbos",
+  "date": "2026-12-25",
+  "address": "Kapokbos, Weltevrede Wine Estate, Bonnievale",
+  "category": "food",
+  "price": "R1 200 per person",
+  "link": "https://kapokbos.co.za",
+  "blurb": "A four-course Christmas family feast. Book at kapokbos.co.za.",
+  "source": {
+   "name": "Robertson Tourism Bureau",
+   "url": "https://www.robertsonr62.com/whats-on"
+  }
+ },
+ {
+  "id": "rt-xmas-penhill",
+  "name": "Christmas lunch at Penhill Farm",
+  "date": "2026-12-25",
+  "address": "Penhill Farm, Nuy Valley",
+  "category": "food",
+  "phone": "+27 60 952 9150",
+  "blurb": "A three-course family-style lunch, no overnight stay needed. Book at info@penhill.co.za or 060 952 9150.",
+  "source": {
+   "name": "Robertson Tourism Bureau",
+   "url": "https://www.robertsonr62.com/whats-on"
+  }
+ },
+ {
+  "id": "rt-xmas-rock-n-roll-diner",
+  "name": "Christmas lunch at Rock 'n Roll Diner",
+  "date": "2026-12-25",
+  "address": "Rock 'n Roll Diner",
+  "category": "food",
+  "price": "R375 per adult",
+  "phone": "+27 82 563 4287",
+  "blurb": "Three courses with a glass of wine. Reservations on 082 563 4287.",
+  "source": {
+   "name": "Robertson Tourism Bureau",
+   "url": "https://www.robertsonr62.com/whats-on"
+  }
+ },
+ {
+  "id": "rt-xmas-grand-hotel",
+  "name": "Christmas lunch at The Grand Hotel",
+  "date": "2026-12-25",
+  "time": "12:00",
+  "endTime": "15:00",
+  "address": "The Grand Hotel",
+  "category": "food",
+  "price": "R650 per person",
+  "phone": "+27 79 826 1961",
+  "blurb": "A special Christmas menu with a cracker, a surprise and a glass of sparkling wine (with or without alcohol).",
+  "source": {
+   "name": "Robertson Tourism Bureau",
+   "url": "https://www.robertsonr62.com/whats-on"
+  }
+ },
+ {
+  "id": "rt-xmas-thelab",
+  "name": "Christmas lunch at theLAB",
+  "date": "2026-12-25",
+  "address": "theLAB",
+  "category": "food",
+  "price": "R650 adults, R220 children",
+  "phone": "+27 72 196 1117",
+  "blurb": "Christmas Day lunch. Reservations on 072 196 1117.",
+  "source": {
+   "name": "Robertson Tourism Bureau",
+   "url": "https://www.robertsonr62.com/whats-on"
+  }
+ },
+ {
+  "id": "rt-nye-kapokbos-sundowner",
+  "name": "New Year's Eve sundowner at Kapokbos",
+  "date": "2026-12-31",
+  "time": "18:00",
+  "address": "Kapokbos, Weltevrede Wine Estate, Bonnievale",
+  "category": "food",
+  "price": "R950 per person",
+  "link": "https://kapokbos.co.za",
+  "blurb": "Creative tapas to see in the new year. Reserve at kapokbos.co.za.",
+  "source": {
+   "name": "Robertson Tourism Bureau",
+   "url": "https://www.robertsonr62.com/whats-on"
+  }
+ },
+ {
+  "id": "rt-nye-thelab-tribute",
+  "name": "New Year's Eve tribute at theLAB",
+  "date": "2026-12-31",
+  "address": "theLAB",
+  "category": "music",
+  "blurb": "A New Year's Eve tribute show at theLAB.",
+  "source": {
+   "name": "Robertson Tourism Bureau",
+   "url": "https://www.robertsonr62.com/whats-on"
+  }
+ },
+ {
+  "id": "rt-nye-ragazzi-nuovi-beuld",
+  "name": "Ragazzi Nuovi roaming pizza night at Beuld",
+  "date": "2026-12-31",
+  "address": "Beuld",
+  "category": "food",
+  "blurb": "A New Year's Eve pizza night. Bookings only through Dineplan.",
+  "source": {
+   "name": "Robertson Tourism Bureau",
+   "url": "https://www.robertsonr62.com/whats-on"
+  }
+ },
+ {
+  "id": "rt-elanas-pizza-night-live-music-2027-01-01",
+  "name": "Elana's pizza night with live music",
+  "date": "2027-01-01",
+  "time": "18:00",
+  "endTime": "21:00",
+  "address": "Drie Eike Farm, Robertson",
+  "category": "music",
+  "link": "https://elanas.co.za/contact/",
+  "blurb": "Pizza in the garden with live music by Dewald Van Der Merwe.",
+  "source": {
+   "name": "Robertson Tourism Bureau",
+   "url": "https://www.robertsonr62.com/whats-on"
+  }
+ },
+ {
+  "id": "rt-pensioner-special-roodezandt-mcgregor-2027-01",
+  "name": "Pensioner specials at Roodezandt Wines and McGregor Wines",
+  "date": "2027-01-01",
+  "address": "Roodezandt Wines and McGregor Wines",
+  "category": "wine",
+  "blurb": "Pensioner specials on the first Friday of every month.",
+  "source": {
+   "name": "Robertson Tourism Bureau",
+   "url": "https://www.robertsonr62.com/whats-on"
+  }
+ },
+ {
+  "id": "rt-pensioner-special-zandvliet-2027-01",
+  "name": "Pensioner specials at Zandvliet",
+  "date": "2027-01-05",
+  "address": "Zandvliet",
+  "category": "wine",
+  "blurb": "Pensioner specials on the first Tuesday of every month.",
+  "source": {
+   "name": "Robertson Tourism Bureau",
+   "url": "https://www.robertsonr62.com/whats-on"
+  }
+ },
+ {
+  "id": "rt-pensioner-special-first-wednesday-2027-01",
+  "name": "Pensioner specials at Rietvallei, Robertson Winery, Van Loveren and Four Cousins",
+  "date": "2027-01-06",
+  "address": "Rietvallei, Robertson Winery, Van Loveren and Four Cousins",
+  "category": "wine",
+  "blurb": "Pensioner specials on the first Wednesday of every month.",
+  "source": {
+   "name": "Robertson Tourism Bureau",
+   "url": "https://www.robertsonr62.com/whats-on"
+  }
+ },
+ {
+  "id": "rt-pensioner-special-zandvliet-2027-02",
+  "name": "Pensioner specials at Zandvliet",
+  "date": "2027-02-02",
+  "address": "Zandvliet",
+  "category": "wine",
+  "blurb": "Pensioner specials on the first Tuesday of every month.",
+  "source": {
+   "name": "Robertson Tourism Bureau",
+   "url": "https://www.robertsonr62.com/whats-on"
+  }
+ },
+ {
+  "id": "rt-pensioner-special-first-wednesday-2027-02",
+  "name": "Pensioner specials at Rietvallei, Robertson Winery, Van Loveren and Four Cousins",
+  "date": "2027-02-03",
+  "address": "Rietvallei, Robertson Winery, Van Loveren and Four Cousins",
+  "category": "wine",
+  "blurb": "Pensioner specials on the first Wednesday of every month.",
+  "source": {
+   "name": "Robertson Tourism Bureau",
+   "url": "https://www.robertsonr62.com/whats-on"
+  }
+ },
+ {
+  "id": "rt-pensioner-special-roodezandt-mcgregor-2027-02",
+  "name": "Pensioner specials at Roodezandt Wines and McGregor Wines",
+  "date": "2027-02-05",
+  "address": "Roodezandt Wines and McGregor Wines",
+  "category": "wine",
+  "blurb": "Pensioner specials on the first Friday of every month.",
+  "source": {
+   "name": "Robertson Tourism Bureau",
+   "url": "https://www.robertsonr62.com/whats-on"
+  }
+ },
+ {
+  "id": "rt-thelab-walk-wine-wellness-retreat",
+  "name": "Walk, Wine and Wellness Retreat with theLAB",
+  "date": "2027-02-25",
+  "endDate": "2027-02-28",
+  "address": "theLAB",
+  "category": "wine",
+  "blurb": "Retreat, recharge and reconnect over four days.",
+  "source": {
+   "name": "Robertson Tourism Bureau",
+   "url": "https://www.robertsonr62.com/whats-on"
+  }
+ },
+ {
+  "id": "rt-pensioner-special-zandvliet-2027-03",
+  "name": "Pensioner specials at Zandvliet",
+  "date": "2027-03-02",
+  "address": "Zandvliet",
+  "category": "wine",
+  "blurb": "Pensioner specials on the first Tuesday of every month.",
+  "source": {
+   "name": "Robertson Tourism Bureau",
+   "url": "https://www.robertsonr62.com/whats-on"
+  }
+ },
+ {
+  "id": "rt-pensioner-special-first-wednesday-2027-03",
+  "name": "Pensioner specials at Rietvallei, Robertson Winery, Van Loveren and Four Cousins",
+  "date": "2027-03-03",
+  "address": "Rietvallei, Robertson Winery, Van Loveren and Four Cousins",
+  "category": "wine",
+  "blurb": "Pensioner specials on the first Wednesday of every month.",
+  "source": {
+   "name": "Robertson Tourism Bureau",
+   "url": "https://www.robertsonr62.com/whats-on"
+  }
+ },
+ {
+  "id": "rt-pensioner-special-roodezandt-mcgregor-2027-03",
+  "name": "Pensioner specials at Roodezandt Wines and McGregor Wines",
+  "date": "2027-03-05",
+  "address": "Roodezandt Wines and McGregor Wines",
+  "category": "wine",
+  "blurb": "Pensioner specials on the first Friday of every month.",
+  "source": {
+   "name": "Robertson Tourism Bureau",
+   "url": "https://www.robertsonr62.com/whats-on"
+  }
+ },
+ {
+  "id": "rt-herberg-childrens-home-fair",
+  "name": "The Herberg Children's Home annual fair",
+  "date": "2027-03-06",
+  "address": "Robertson",
+  "category": "community",
+  "blurb": "The Herberg Children's Home's yearly fair.",
+  "source": {
+   "name": "Robertson Tourism Bureau",
+   "url": "https://www.robertsonr62.com/whats-on"
+  }
  }
 ]

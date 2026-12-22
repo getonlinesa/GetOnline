@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Visit Robertson//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:rt-xmas-bloupunt@visitrobertson.co.za
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:Christmas lunch at Bloupunt Winery
+LOCATION:Bloupunt Winery\, Robertson
+DESCRIPTION:Three courses with Bloupunt MCC on arrival. Reservations are e
+ ssential.\nhttps://visitrobertson.co.za/events/rt-xmas-bloupunt/
+URL:https://visitrobertson.co.za/events/rt-xmas-bloupunt/
+END:VEVENT
+END:VCALENDAR

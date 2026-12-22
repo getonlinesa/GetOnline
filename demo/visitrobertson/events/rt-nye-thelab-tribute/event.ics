@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Visit Robertson//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:rt-nye-thelab-tribute@visitrobertson.co.za
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:New Year's Eve tribute at theLAB
+LOCATION:theLAB\, Robertson
+DESCRIPTION:A New Year's Eve tribute show at theLAB.\nhttps://visitroberts
+ on.co.za/events/rt-nye-thelab-tribute/
+URL:https://visitrobertson.co.za/events/rt-nye-thelab-tribute/
+END:VEVENT
+END:VCALENDAR

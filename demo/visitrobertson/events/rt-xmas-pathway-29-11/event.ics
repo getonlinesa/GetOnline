@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Visit Robertson//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:rt-xmas-pathway-29-11@visitrobertson.co.za
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:Christmas lunch at Eats at Pathway 29:11
+LOCATION:Eats at Pathway 29:11\, Robertson
+DESCRIPTION:Three courses with a welcome drink. Reservations on 072 966 19
+ 61.\nhttps://visitrobertson.co.za/events/rt-xmas-pathway-29-11/
+URL:https://visitrobertson.co.za/events/rt-xmas-pathway-29-11/
+END:VEVENT
+END:VCALENDAR

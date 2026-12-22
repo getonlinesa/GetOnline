@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Visit Robertson//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:rt-nye-ragazzi-nuovi-beuld@visitrobertson.co.za
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Ragazzi Nuovi roaming pizza night at Beuld
+LOCATION:Beuld\, Robertson
+DESCRIPTION:A New Year's Eve pizza night. Bookings only through Dineplan.\
+ nhttps://visitrobertson.co.za/events/rt-nye-ragazzi-nuovi-beuld/
+URL:https://visitrobertson.co.za/events/rt-nye-ragazzi-nuovi-beuld/
+END:VEVENT
+END:VCALENDAR
