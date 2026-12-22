@@ -59,7 +59,8 @@ export function expandEvents(events, today) {
 
 export function whenText(e) {
   if (e.endDate && e.endDate !== e.date) return `${dayText(e.date)} to ${dayText(e.endDate)}`;
-  if (!e.time) return `${dayText(e.date)}, all day`;
+  // Imported events that list no time just show the day (the source didn't say "all day").
+  if (!e.time) return e.source ? dayText(e.date) : `${dayText(e.date)}, all day`;
   return `${dayText(e.date)}, ${e.time}${e.endTime ? ` to ${e.endTime}` : ''}`;
 }
 
