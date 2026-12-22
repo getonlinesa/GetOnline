@@ -348,33 +348,38 @@ body{background:#fff;color:#000;font-size:11pt}
 @media(max-width:899.98px){.site-header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"brand sponsor towns" "brand sponsor menu" "nav nav nav";column-gap:.6rem;row-gap:.35rem;align-items:center}.site-header .brand{grid-area:brand;margin-right:0}.site-header .header-sponsor{grid-area:sponsor}.site-header .town-btn{grid-area:towns}.site-header .menu-btn{grid-area:menu}.site-header .town-btn,.site-header .menu-btn{justify-self:stretch;min-width:4.6rem;justify-content:center}.site-header .wrap:not(:has(.town-btn)) .menu-btn{grid-row:1/span 2}.site-header .wrap>#menu{grid-area:nav}}
 @media(max-width:520px){.site-header .town-btn{width:54px;height:54px;min-height:0;min-width:0;padding:0;border-radius:50%;justify-self:center;gap:1px}.site-header .town-btn svg{width:19px;height:19px}.site-header .town-btn span{font-size:.6rem;letter-spacing:.04em;text-transform:uppercase;font-weight:800}.site-header .menu-btn{min-width:4.6rem}.site-header .menu-btn{min-height:34px;padding:.25rem .5rem;font-size:.9rem}}
 
-/* Raised 3D buttons: a solid ledge underneath and a soft shadow. They lift on hover, press down when tapped,
-   and a chip that is switched on stays pressed in. Shared by every Visit <Town> site (copy to each styles.css). */
-.btn,.chip,.town-btn,.menu-btn,.myday-float,.event-float,.site-header #menu .nav-cta{--ledge:rgba(0,0,0,.3);--lift-shadow:rgba(0,0,0,.32);position:relative;background-image:linear-gradient(rgba(255,255,255,.2),rgba(255,255,255,0) 55%);box-shadow:0 4px 0 var(--ledge),0 8px 16px -6px var(--lift-shadow);transition:transform .16s ease,box-shadow .16s ease,filter .16s ease}
-.btn-gold,.event-float{--ledge:#9c7426;--ledge:color-mix(in srgb,var(--highlight) 60%,#000)}
-.btn-light{--ledge:#c9c2b4}
-.btn-line,.menu-btn{--ledge:var(--primary);background-color:var(--surface)}
-.btn-add,.myday-float{--ledge:var(--accent-dark)}
-.btn-add[aria-pressed="true"],.town-btn{--ledge:var(--primary-dark)}
-.btn-wa{--ledge:#0a5530}
-.chip{--ledge:var(--primary);box-shadow:0 3px 0 var(--ledge),0 6px 12px -6px var(--lift-shadow)}
-.chip[aria-pressed="true"]{--ledge:var(--primary-dark);transform:translateY(2px);box-shadow:0 1px 0 var(--ledge),inset 0 2px 4px rgba(0,0,0,.25)}
-.myday-float,.event-float{box-shadow:0 5px 0 var(--ledge),0 10px 22px -4px rgba(0,0,0,.45)}
-@media(hover:hover){
-.btn:hover,.chip:not([aria-pressed="true"]):hover,.town-btn:hover,.menu-btn:hover,.myday-float:hover,.event-float:hover,.site-header #menu .nav-cta:hover{transform:translateY(-3px);box-shadow:0 7px 0 var(--ledge),0 16px 24px -8px var(--lift-shadow);filter:brightness(1.06)}
-.myday-float:hover,.event-float:hover{box-shadow:0 8px 0 var(--ledge),0 18px 28px -6px rgba(0,0,0,.5)}
+/* "Refined Lift" hover: buttons and cards rise gently on hover (mouse only) and press in on tap.
+   Shared by every Visit <Town> site; only the --town-accent line differs per town. */
+:root{--town-accent:#2D6A4F}
+:root{--pop-ease:cubic-bezier(0.22, 1, 0.36, 1);--pop-duration:260ms}
+.pop-btn,.btn,.chip,.town-btn,.menu-btn,.myday-float,.event-float,.site-header #menu .nav-cta{transition:transform var(--pop-duration) var(--pop-ease),box-shadow var(--pop-duration) var(--pop-ease),border-color var(--pop-duration) ease,background-color var(--pop-duration) ease;will-change:transform,box-shadow}
+.btn,.chip,.town-btn,.menu-btn,.site-header #menu .nav-cta{box-shadow:0 1px 2px rgba(24,20,18,.08),0 2px 6px -2px rgba(24,20,18,.1)}
+.chip[aria-pressed="true"]{box-shadow:inset 0 2px 4px rgba(0,0,0,.22)}
+.pop-tile,.card,.rt-card,.event,.featured-event,.quick a{transition:transform var(--pop-duration) var(--pop-ease),box-shadow var(--pop-duration) var(--pop-ease),border-color var(--pop-duration) ease;will-change:transform,box-shadow}
+.card,.rt-card,.event{border:1px solid transparent}
+.card-img,.rt-card-img{display:block;overflow:hidden}
+.pop-tile img,.card-img img,.rt-card-img img,.featured-event img{transition:transform 420ms var(--pop-ease)}
+.quick img{transition:transform 420ms var(--pop-ease)}
+@media (hover:hover) and (pointer:fine){
+.pop-btn:hover,.btn:hover,.chip:hover,.town-btn:hover,.menu-btn:hover,.myday-float:hover,.event-float:hover,.site-header #menu .nav-cta:hover{transform:translateY(-3px) scale(1.015);box-shadow:0 4px 10px -2px rgba(24,20,18,.14),0 12px 24px -6px rgba(24,20,18,.16);filter:none}
+.pop-tile:hover,.card:hover,.rt-card:hover,.event:hover,.featured-event:hover,.quick a:hover{transform:translateY(-6px) scale(1.012);border-color:var(--town-accent);box-shadow:0 6px 14px -4px rgba(24,20,18,.1),0 20px 38px -10px rgba(24,20,18,.18)}
+.pop-tile:hover img,.card:hover .card-img img,.rt-card:hover .rt-card-img img,.featured-event:hover img{transform:scale(1.04)}
+.quick a:hover img{transform:scale(1.3)}
 }
-.btn:focus-visible,.chip:focus-visible,.town-btn:focus-visible,.menu-btn:focus-visible,.myday-float:focus-visible,.event-float:focus-visible{outline:3px solid var(--highlight);outline-offset:3px}
-.btn:active,.chip:active,.town-btn:active,.menu-btn:active,.myday-float:active,.event-float:active,.site-header #menu .nav-cta:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ledge),0 2px 4px -1px var(--lift-shadow);transition-duration:.05s}
-/* the header "List your business free" pill only exists on wide screens; on phones it is a menu link */
-@media(max-width:899.98px){.site-header #menu .nav-cta{box-shadow:none;background-image:none;transform:none!important}}
+.pop-btn:active,.btn:active,.chip:active,.town-btn:active,.menu-btn:active,.myday-float:active,.event-float:active,.site-header #menu .nav-cta:active{transform:translateY(-1px) scale(.985)}
+.pop-tile:active,.card:active,.rt-card:active,.featured-event:active,.quick a:active{transform:translateY(-2px) scale(.995)}
+/* the header "List your business free" pill only exists on wide screens; on phones it is a plain menu link */
+@media(max-width:899.98px){.site-header #menu .nav-cta{box-shadow:none;transform:none!important}}
 @media(min-width:900px){.site-header #menu .nav-cta{display:inline-block}}
+@media (prefers-reduced-motion:reduce){
+.pop-btn,.pop-tile,.pop-tile img,.btn,.chip,.town-btn,.menu-btn,.myday-float,.event-float,.site-header #menu .nav-cta,.card,.rt-card,.event,.featured-event,.quick a,.card-img img,.rt-card-img img,.featured-event img{transition:none;transform:none!important}
+.quick img{transition:none}
+}
 
 /* Floating "Add your event" button, bottom left (My Day sits bottom right) */
-.event-float{position:fixed;left:1rem;bottom:calc(1rem + env(safe-area-inset-bottom));z-index:30;display:inline-flex;align-items:center;gap:.35rem;background-color:var(--highlight);color:#23201b;text-decoration:none;font-weight:800;border-radius:99px;padding:.8rem 1.2rem;border:2px solid #fff}
+.event-float{position:fixed;left:1rem;bottom:calc(1rem + env(safe-area-inset-bottom));z-index:30;display:inline-flex;align-items:center;gap:.35rem;background-color:var(--highlight);color:#23201b;text-decoration:none;font-weight:800;border-radius:99px;padding:.8rem 1.2rem;border:2px solid #fff;box-shadow:0 6px 20px #0006}
 .event-float span{font-size:1.25em;line-height:1}
 .event-float.away{opacity:0;pointer-events:none;translate:0 12px}
 body.biz-page .event-float{display:none}
 @media(max-width:420px){.event-float,.myday-float{padding:.6rem .85rem;font-size:.88rem}.event-float{left:.6rem}.myday-float{right:.6rem}}
-@media(prefers-reduced-motion:reduce){.btn,.chip,.town-btn,.menu-btn,.myday-float,.event-float,.site-header #menu .nav-cta{transition:none}.btn:hover,.btn:active,.chip:hover,.chip:active,.town-btn:hover,.town-btn:active,.menu-btn:hover,.menu-btn:active,.myday-float:hover,.myday-float:active,.event-float:hover,.event-float:active,.site-header #menu .nav-cta:hover{transform:none}}
 @media print{.event-float{display:none!important}}
