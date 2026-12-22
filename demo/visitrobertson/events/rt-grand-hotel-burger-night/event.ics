@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Visit Robertson//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:rt-grand-hotel-burger-night@visitrobertson.co.za
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+RRULE:FREQ=WEEKLY;BYDAY=TU
+SUMMARY:Burger night at The Grand Hotel
+LOCATION:The Grand Hotel\, Robertson
+DESCRIPTION:Burgers\, beer and good times every Tuesday.\nhttps://visitrob
+ ertson.co.za/events/rt-grand-hotel-burger-night/
+URL:https://visitrobertson.co.za/events/rt-grand-hotel-burger-night/
+END:VEVENT
+END:VCALENDAR

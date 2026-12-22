@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Visit Robertson//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:rt-elanas-pizza-night@visitrobertson.co.za
+DTSTAMP:20261222T000000Z
+DTSTART:20261223T160000Z
+DTEND:20261223T190000Z
+RRULE:FREQ=WEEKLY;BYDAY=WE
+SUMMARY:Elana's pizza night
+LOCATION:Drie Eike Farm\, Robertson
+DESCRIPTION:Outdoor pizza in the garden at Drie Eike Farm every Wednesday 
+ evening.\nhttps://visitrobertson.co.za/events/rt-elanas-pizza-night/
+URL:https://visitrobertson.co.za/events/rt-elanas-pizza-night/
+END:VEVENT
+END:VCALENDAR

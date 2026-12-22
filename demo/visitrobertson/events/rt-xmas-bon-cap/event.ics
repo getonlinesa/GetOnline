@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Visit Robertson//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:rt-xmas-bon-cap@visitrobertson.co.za
+DTSTAMP:20261222T000000Z
+DTSTART:20261225T100000Z
+DTEND:20261225T120000Z
+SUMMARY:Christmas buffet at Bon Cap
+LOCATION:Bon Cap\, Robertson
+DESCRIPTION:A seated Christmas buffet\, listed for 12:00 to 12:30. There i
+ s no seating for babies.\nhttps://visitrobertson.co.za/events/rt-xmas-bon
+ -cap/
+URL:https://visitrobertson.co.za/events/rt-xmas-bon-cap/
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Visit Robertson//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:rt-nccr-steam-train@visitrobertson.co.za
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:Steam train trip with the New Cape Central Railway
+LOCATION:Robertson
+DESCRIPTION:A scenic Saturday steam train outing with wine along the way. 
+ Book your seat online.\nhttps://visitrobertson.co.za/events/rt-nccr-steam
+ -train/
+URL:https://visitrobertson.co.za/events/rt-nccr-steam-train/
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Visit Robertson//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:rt-hennies-bingo@visitrobertson.co.za
+DTSTAMP:20261222T000000Z
+DTSTART:20261223T170000Z
+DTEND:20261223T190000Z
+RRULE:FREQ=WEEKLY;BYDAY=WE
+SUMMARY:Bingo at Hennie's
+LOCATION:Hennie's\, Robertson
+DESCRIPTION:Bingo with prizes every Wednesday. Free entry\, first come fir
+ st served.\nhttps://visitrobertson.co.za/events/rt-hennies-bingo/
+URL:https://visitrobertson.co.za/events/rt-hennies-bingo/
+END:VEVENT
+END:VCALENDAR

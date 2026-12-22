@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Visit Robertson//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:rt-elanas-pizza-night-live-music-2027-01-01@visitrobertson.co.za
+DTSTAMP:20261222T000000Z
+DTSTART:20270101T160000Z
+DTEND:20270101T190000Z
+SUMMARY:Elana's pizza night with live music
+LOCATION:Drie Eike Farm\, Robertson
+DESCRIPTION:Pizza in the garden with live music by Dewald Van Der Merwe.\n
+ https://visitrobertson.co.za/events/rt-elanas-pizza-night-live-music-2027
+ -01-01/
+URL:https://visitrobertson.co.za/events/rt-elanas-pizza-night-live-music-2
+ 027-01-01/
+END:VEVENT
+END:VCALENDAR

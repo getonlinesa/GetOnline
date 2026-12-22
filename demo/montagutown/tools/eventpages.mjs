@@ -5,8 +5,9 @@ import { EVENT_TYPES, priceText, repeatText, whenText, eventArticle } from './pa
 const pad = (n) => String(n).padStart(2, '0');
 const WEEKDAY_ICS = { sun: 'SU', mon: 'MO', tue: 'TU', wed: 'WE', thu: 'TH', fri: 'FR', sat: 'SA' };
 
-// "Sample pub, Robertson" stays as it is; "Church Street" becomes "Church Street, Robertson".
-export const whereText = (e, site) => (!e.address ? site.town : e.address.toLowerCase().includes(site.town.toLowerCase()) ? e.address : `${e.address}, ${site.town}`);
+// "Sample pub, Robertson" and "Platform 62, Ashton" stay as they are (an address with a comma already names its
+// place); "Church Street" becomes "Church Street, Robertson".
+export const whereText = (e, site) => (!e.address ? site.town : e.address.includes(',') || e.address.toLowerCase().includes(site.town.toLowerCase()) ? e.address : `${e.address}, ${site.town}`);
 
 // South Africa has no daylight saving: local time is always UTC+2.
 function utcStamp(date, time) {

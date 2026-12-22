@@ -347,3 +347,34 @@ body{background:#fff;color:#000;font-size:11pt}
 /* below desktop: Towns on top and Menu under it, both on the right, on every town */
 @media(max-width:899.98px){.site-header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"brand sponsor towns" "brand sponsor menu" "nav nav nav";column-gap:.6rem;row-gap:.35rem;align-items:center}.site-header .brand{grid-area:brand;margin-right:0}.site-header .header-sponsor{grid-area:sponsor}.site-header .town-btn{grid-area:towns}.site-header .menu-btn{grid-area:menu}.site-header .town-btn,.site-header .menu-btn{justify-self:stretch;min-width:4.6rem;justify-content:center}.site-header .wrap:not(:has(.town-btn)) .menu-btn{grid-row:1/span 2}.site-header .wrap>#menu{grid-area:nav}}
 @media(max-width:520px){.site-header .town-btn{width:54px;height:54px;min-height:0;min-width:0;padding:0;border-radius:50%;justify-self:center;gap:1px}.site-header .town-btn svg{width:19px;height:19px}.site-header .town-btn span{font-size:.6rem;letter-spacing:.04em;text-transform:uppercase;font-weight:800}.site-header .menu-btn{min-width:4.6rem}.site-header .menu-btn{min-height:34px;padding:.25rem .5rem;font-size:.9rem}}
+
+/* Raised 3D buttons: a solid ledge underneath and a soft shadow. They lift on hover, press down when tapped,
+   and a chip that is switched on stays pressed in. Shared by every Visit <Town> site (copy to each styles.css). */
+.btn,.chip,.town-btn,.menu-btn,.myday-float,.event-float,.site-header #menu .nav-cta{--ledge:rgba(0,0,0,.3);--lift-shadow:rgba(0,0,0,.32);position:relative;background-image:linear-gradient(rgba(255,255,255,.2),rgba(255,255,255,0) 55%);box-shadow:0 4px 0 var(--ledge),0 8px 16px -6px var(--lift-shadow);transition:transform .16s ease,box-shadow .16s ease,filter .16s ease}
+.btn-gold,.event-float{--ledge:#9c7426;--ledge:color-mix(in srgb,var(--highlight) 60%,#000)}
+.btn-light{--ledge:#c9c2b4}
+.btn-line,.menu-btn{--ledge:var(--primary);background-color:var(--surface)}
+.btn-add,.myday-float{--ledge:var(--accent-dark)}
+.btn-add[aria-pressed="true"],.town-btn{--ledge:var(--primary-dark)}
+.btn-wa{--ledge:#0a5530}
+.chip{--ledge:var(--primary);box-shadow:0 3px 0 var(--ledge),0 6px 12px -6px var(--lift-shadow)}
+.chip[aria-pressed="true"]{--ledge:var(--primary-dark);transform:translateY(2px);box-shadow:0 1px 0 var(--ledge),inset 0 2px 4px rgba(0,0,0,.25)}
+.myday-float,.event-float{box-shadow:0 5px 0 var(--ledge),0 10px 22px -4px rgba(0,0,0,.45)}
+@media(hover:hover){
+.btn:hover,.chip:not([aria-pressed="true"]):hover,.town-btn:hover,.menu-btn:hover,.myday-float:hover,.event-float:hover,.site-header #menu .nav-cta:hover{transform:translateY(-3px);box-shadow:0 7px 0 var(--ledge),0 16px 24px -8px var(--lift-shadow);filter:brightness(1.06)}
+.myday-float:hover,.event-float:hover{box-shadow:0 8px 0 var(--ledge),0 18px 28px -6px rgba(0,0,0,.5)}
+}
+.btn:focus-visible,.chip:focus-visible,.town-btn:focus-visible,.menu-btn:focus-visible,.myday-float:focus-visible,.event-float:focus-visible{outline:3px solid var(--highlight);outline-offset:3px}
+.btn:active,.chip:active,.town-btn:active,.menu-btn:active,.myday-float:active,.event-float:active,.site-header #menu .nav-cta:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ledge),0 2px 4px -1px var(--lift-shadow);transition-duration:.05s}
+/* the header "List your business free" pill only exists on wide screens; on phones it is a menu link */
+@media(max-width:899.98px){.site-header #menu .nav-cta{box-shadow:none;background-image:none;transform:none!important}}
+@media(min-width:900px){.site-header #menu .nav-cta{display:inline-block}}
+
+/* Floating "Add your event" button, bottom left (My Day sits bottom right) */
+.event-float{position:fixed;left:1rem;bottom:calc(1rem + env(safe-area-inset-bottom));z-index:30;display:inline-flex;align-items:center;gap:.35rem;background-color:var(--highlight);color:#23201b;text-decoration:none;font-weight:800;border-radius:99px;padding:.8rem 1.2rem;border:2px solid #fff}
+.event-float span{font-size:1.25em;line-height:1}
+.event-float.away{opacity:0;pointer-events:none;translate:0 12px}
+body.biz-page .event-float{display:none}
+@media(max-width:420px){.event-float,.myday-float{padding:.6rem .85rem;font-size:.88rem}.event-float{left:.6rem}.myday-float{right:.6rem}}
+@media(prefers-reduced-motion:reduce){.btn,.chip,.town-btn,.menu-btn,.myday-float,.event-float,.site-header #menu .nav-cta{transition:none}.btn:hover,.btn:active,.chip:hover,.chip:active,.town-btn:hover,.town-btn:active,.menu-btn:hover,.menu-btn:active,.myday-float:hover,.myday-float:active,.event-float:hover,.event-float:active,.site-header #menu .nav-cta:hover{transform:none}}
+@media print{.event-float{display:none!important}}

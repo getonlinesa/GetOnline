@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Visit Robertson//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:rt-pensioner-special-first-wednesday-2027-02@visitrobertson.co.za
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270203
+DTEND;VALUE=DATE:20270204
+SUMMARY:Pensioner specials at Rietvallei\, Robertson Winery\, Van Loveren 
+ and Four Cousins
+LOCATION:Rietvallei\, Robertson Winery\, Van Loveren and Four Cousins
+DESCRIPTION:Pensioner specials on the first Wednesday of every month.\nhtt
+ ps://visitrobertson.co.za/events/rt-pensioner-special-first-wednesday-202
+ 7-02/
+URL:https://visitrobertson.co.za/events/rt-pensioner-special-first-wednesd
+ ay-2027-02/
+END:VEVENT
+END:VCALENDAR

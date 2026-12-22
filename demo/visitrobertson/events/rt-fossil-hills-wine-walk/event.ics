@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Visit Robertson//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:rt-fossil-hills-wine-walk@visitrobertson.co.za
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:Fossil Hills guided wine walk
+LOCATION:Fossil Hills\, Robertson
+DESCRIPTION:A guided 6 to 10 km walk with a picnic breakfast\, wine tastin
+ g\, lunch and a wine and ice cream pairing. Open to day visitors.\nhttps:
+ //visitrobertson.co.za/events/rt-fossil-hills-wine-walk/
+URL:https://visitrobertson.co.za/events/rt-fossil-hills-wine-walk/
+END:VEVENT
+END:VCALENDAR

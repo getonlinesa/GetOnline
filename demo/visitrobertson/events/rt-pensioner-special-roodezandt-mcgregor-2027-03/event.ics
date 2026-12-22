@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Visit Robertson//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:rt-pensioner-special-roodezandt-mcgregor-2027-03@visitrobertson.co.za
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270305
+DTEND;VALUE=DATE:20270306
+SUMMARY:Pensioner specials at Roodezandt Wines and McGregor Wines
+LOCATION:Roodezandt Wines and McGregor Wines\, Robertson
+DESCRIPTION:Pensioner specials on the first Friday of every month.\nhttps:
+ //visitrobertson.co.za/events/rt-pensioner-special-roodezandt-mcgregor-20
+ 27-03/
+URL:https://visitrobertson.co.za/events/rt-pensioner-special-roodezandt-mc
+ gregor-2027-03/
+END:VEVENT
+END:VCALENDAR

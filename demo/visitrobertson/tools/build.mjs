@@ -297,7 +297,7 @@ ${extraHead}
 </head>
 <body class="${bodyClass}" data-root="${root}"${bodyAttrs}>
 <a class="skip" href="#main">Skip to content</a>
-${site.sampleMode ? '<div class="preview-bar">Preview: all listings, events and photos are SAMPLES</div>\n' : ''}<header class="site-header"><div class="wrap">
+${site.sampleMode ? `<div class="preview-bar">${esc(site.previewBar || 'Preview: all listings, events and photos are SAMPLES')}</div>\n` : ''}<header class="site-header"><div class="wrap">
 <a class="brand" href="${root}"><img src="${root}assets/img/favicon.svg" alt="" width="38" height="38"><span>${esc(site.siteName)}</span></a>
 <a class="header-sponsor" href="${root}${site.sponsor.page.replace(/^\//, '')}"><small>Sponsored by</small><img src="${root}${site.sponsor.logo.replace(/^\//, '')}" alt="${esc(site.sponsor.name)}" width="96" height="32"></a>
 ${site.nearby?.length ? `<button type="button" class="town-btn" data-towns aria-haspopup="dialog" aria-controls="town-picker" aria-label="Choose a town"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg><span>Towns</span></button>` : ''}
@@ -335,6 +335,7 @@ ${termsBox(root)}
 <p class="form-status" role="status"></p></form></div>
 <div><h2>Explore</h2><ul>${site.nav.map((n) => `<li><a href="${root}${n.href.replace(/^\//, '')}">${esc(n.label)}</a></li>`).join('')}<li><a href="${root}${site.sponsor.page.replace(/^\//, '')}">Our sponsor</a></li><li><a href="${root}list-your-business/">List your business free</a></li></ul></div>
 </div><p class="credit"><a href="${root}contact/">Contact</a> · <a href="${root}terms/">Terms of use</a> · <a href="${root}privacy/">Privacy policy</a><br>© ${year} ${esc(site.siteName)} · <a href="https://getonlinesa.co.za" target="_blank" rel="noopener">Website by Get Online SA</a></p></footer>
+<a class="event-float" href="${root}events/#submit"><span aria-hidden="true">+</span> Add your event</a>
 <a class="myday-float" href="${root}my-day/">My Day (<span data-count>0</span>)</a>
 <div class="toast" role="status" aria-live="polite"></div>
 ${scripts}

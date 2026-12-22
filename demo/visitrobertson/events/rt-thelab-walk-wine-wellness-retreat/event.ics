@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Visit Robertson//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:rt-thelab-walk-wine-wellness-retreat@visitrobertson.co.za
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20270225
+DTEND;VALUE=DATE:20270301
+SUMMARY:Walk\, Wine and Wellness Retreat with theLAB
+LOCATION:theLAB\, Robertson
+DESCRIPTION:Retreat\, recharge and reconnect over four days.\nhttps://visi
+ trobertson.co.za/events/rt-thelab-walk-wine-wellness-retreat/
+URL:https://visitrobertson.co.za/events/rt-thelab-walk-wine-wellness-retre
+ at/
+END:VEVENT
+END:VCALENDAR

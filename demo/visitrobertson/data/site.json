@@ -5,6 +5,8 @@
   "domain": "https://visitrobertson.co.za",
   "previewNoindex": true,
   "sampleMode": true,
+  "sampleEvents": false,
+  "previewBar": "Preview: business listings and photos are SAMPLES. Events are real, from Robertson Tourism.",
   "logo": {
     "letter": "R",
     "background": "#6B1D36",

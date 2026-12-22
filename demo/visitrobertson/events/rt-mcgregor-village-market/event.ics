@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Visit Robertson//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:rt-mcgregor-village-market@visitrobertson.co.za
+DTSTAMP:20261222T000000Z
+DTSTART:20261226T070000Z
+DTEND:20261226T100000Z
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:McGregor Village Market
+LOCATION:McGregor\, Western Cape
+DESCRIPTION:The Saturday morning village market in McGregor.\nhttps://visi
+ trobertson.co.za/events/rt-mcgregor-village-market/
+URL:https://visitrobertson.co.za/events/rt-mcgregor-village-market/
+END:VEVENT
+END:VCALENDAR

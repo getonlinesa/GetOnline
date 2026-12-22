@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Visit Robertson//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:rt-bonnievale-parkrun@visitrobertson.co.za
+DTSTAMP:20261222T000000Z
+DTSTART:20261226T060000Z
+DTEND:20261226T080000Z
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:Bonnievale parkrun
+LOCATION:Weltevrede Wine Estate\, Bonnievale
+DESCRIPTION:The weekly 5 km parkrun\, starting at Weltevrede Wine Estate.\
+ nhttps://visitrobertson.co.za/events/rt-bonnievale-parkrun/
+URL:https://visitrobertson.co.za/events/rt-bonnievale-parkrun/
+END:VEVENT
+END:VCALENDAR
