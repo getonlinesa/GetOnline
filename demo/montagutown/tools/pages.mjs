@@ -2,7 +2,7 @@
 // with the town's words from data/site.json ("text"), events from data/events.json and places from data/places.json.
 // Each template starts with <!--page {json} --> (output file, root, title, description, nav item, extra CSS/JS),
 // followed by the <main> content. Tokens:
-//   {{siteName}} {{town}} {{sponsor}} {{root}} {{heroImage}} {{whatsapp}} {{whatsappDisplay}} {{siteNameUrl}} {{email}} {{updated}}
+//   {{siteName}} {{town}} {{sponsor}} {{sponsorLogo}} {{root}} {{heroImage}} {{whatsapp}} {{whatsappDisplay}} {{siteNameUrl}} {{email}} {{updated}}
 //   {{t:key}}  a text from site.text (escaped)        {{p:key}}  a list of paragraphs from site.text
 //   {{terms}}  the required "I accept the Terms of use and Privacy policy" tick box    {{useLine}}  the line on how details are used
 //   <!--events:home|featured|months|types-->, <!--things:sections-->, <!--places:grid--> are filled here;
@@ -169,7 +169,7 @@ export async function renderPages(ROOT, ctx) {
       if (a === 'terms') return ctx.termsBox(root);
       if (a === 'useLine') return esc(ctx.USE_LINE);
       const v = {
-        siteName: site.siteName, town: site.town, sponsor: site.sponsor.name, root, whatsapp: site.whatsapp,
+        siteName: site.siteName, town: site.town, sponsor: site.sponsor.name, sponsorLogo: (site.sponsor.logo || '/assets/img/sponsor.png').replace(/^\//, ''), root, whatsapp: site.whatsapp,
         whatsappDisplay: site.whatsappDisplay || site.whatsapp, siteNameUrl: encodeURIComponent(site.siteName),
         heroImage: (site.heroImage || '/assets/img/hero.svg').replace(/^\//, ''),
         email: site.email || 'letsgo@getonlinesa.co.za', updated: ctx.today,
