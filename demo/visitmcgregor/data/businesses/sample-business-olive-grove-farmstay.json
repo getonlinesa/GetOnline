@@ -2,6 +2,7 @@
  "slug": "sample-business-olive-grove-farmstay",
  "name": "Sample Business: Olive Grove Farmstay",
  "category": "Stay",
+ "pets": {"allowed": true, "dogs": true, "cats": true, "enclosedYard": true, "sizeLimit": "any size", "maxPets": 3, "fee": "no extra fee", "notes": "Sample pet rules. The farm dogs are friendly, so please keep yours on a lead at first.", "sample": true},
  "tagline": "Self-catering cottages on a working farm outside the village.",
  "about": "Sample text. Simple cottages among olive trees and vineyards, with braai areas and dark night skies. Replace this with the business's own words.",
  "services": [
