@@ -407,3 +407,13 @@ body{background:#fff;color:#000;font-size:11pt}
 body.biz-page .event-float{display:none}
 @media(max-width:420px){.event-float,.myday-float{padding:.6rem .85rem;font-size:.88rem}.event-float{left:.6rem}.myday-float{right:.6rem}}
 @media print{.event-float{display:none!important}}
+
+/* "List your business free": a floating button just under the header, on the left (it moved out of the menu).
+   It rides with the sticky header, so it stays in view while scrolling and never covers the logo or the menu. */
+.list-float{position:absolute;top:calc(100% + .6rem);left:max(1rem,calc((100% - 1140px) / 2));z-index:19;display:inline-flex;align-items:center;min-height:40px;background-color:var(--highlight);color:#23201b;text-decoration:none;font-weight:800;font-size:.9rem;line-height:1.1;border-radius:99px;padding:.45rem 1rem;border:2px solid #fff;box-shadow:0 6px 18px #0005;transition:transform var(--pop-duration,.2s) var(--pop-ease,ease),box-shadow var(--pop-duration,.2s) var(--pop-ease,ease)}
+.list-float:hover{transform:translateY(-3px) scale(1.015);box-shadow:0 4px 10px -2px rgba(24,20,18,.14),0 12px 24px -6px rgba(24,20,18,.3)}
+.list-float:active{transform:translateY(-1px) scale(.985)}
+.site-header:has(.menu-btn[aria-expanded="true"]) .list-float{display:none}
+@media(max-width:520px){.list-float{left:.6rem;top:calc(100% + .45rem);min-height:34px;font-size:.78rem;padding:.3rem .75rem;border-width:1.5px;box-shadow:0 3px 10px #0004}}
+@media(prefers-reduced-motion:reduce){.list-float{transition:none;transform:none!important}}
+@media print{.list-float{display:none!important}}
