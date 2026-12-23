@@ -429,3 +429,7 @@ body.biz-page:has(.list-float) #main{padding-top:2.4rem}
 .pets-strip{margin-top:.8rem;text-align:center;font-weight:700}
 .pets-link{margin:.6rem 0 0}
 .pets-more{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.25rem 0}
+
+/* Mid-width desktop (tablets, small laptops): brand and sponsor logo on the first row, Towns and menu on the second, so the logo never drops below on its own */
+@media(min-width:900px) and (max-width:1199.98px){.site-header .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"brand . sponsor" "towns nav nav";column-gap:.7rem;row-gap:.35rem;align-items:center}.site-header .brand{grid-area:brand;margin-right:0}.site-header .site-patron{grid-area:sponsor;margin-left:0}.site-header .town-btn{grid-area:towns}.site-header .wrap>#menu{grid-area:nav;justify-self:end}.site-header .wrap:not(:has(.town-btn))>#menu{grid-column:1/-1}}
+@media(min-width:900px){#menu a{white-space:nowrap}}
