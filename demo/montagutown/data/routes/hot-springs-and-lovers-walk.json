@@ -11,7 +11,7 @@
  ],
  "heroImage": {
   "src": "/assets/routes/hot-springs-and-lovers-walk/placeholder-hero.webp",
-  "alt": "Placeholder artwork of a river below the mountains",
+  "alt": "Illustration of a river below the mountains",
   "placeholder": true
  },
  "stops": [
@@ -57,7 +57,10 @@
    },
    "note": "Hot springs resort in the kloof outside town; the operator says the water rises at 43 °C.",
    "suggestedTime": "14:00",
-   "featured": false
+   "featured": false,
+   "website": "https://www.avalonsprings.co.za/",
+   "address": "Uitvlucht Street, Montagu",
+   "addressSource": "Google Business listing"
   }
  ],
  "featuredStops": {

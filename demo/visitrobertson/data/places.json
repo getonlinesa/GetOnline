@@ -1,50 +1,50 @@
 [
  {
-  "id": "sample-place-viewpoint",
-  "name": "Sample Place: Mountain Viewpoint",
-  "type": "Attraction",
-  "address": "Sample address, Robertson",
+  "id": "robertson-museum",
+  "name": "Robertson Museum",
+  "type": "Museum",
+  "address": "50 Paul Kruger Street, Robertson",
   "geo": {
-   "lat": -33.7905,
-   "lng": 19.8702
+   "lat": -33.800198,
+   "lng": 19.885723
+  },
+  "image": "/assets/img/history-4.svg",
+  "blurb": "An 1860 house furnished as it was in the late 1800s, with a lace collection. Open Monday to Saturday, 09:00 to 13:00."
+ },
+ {
+  "id": "dassieshoek-nature-reserve",
+  "name": "Dassieshoek Nature Reserve",
+  "type": "Nature reserve",
+  "address": "Dassieshoek, Langeberg, north of Robertson",
+  "geo": {
+   "lat": -33.758556,
+   "lng": 19.878954
   },
   "image": "/assets/img/outdoors-1.svg",
-  "blurb": "SAMPLE text. A lookout over the valley, lovely late in the afternoon."
+  "blurb": "Mountain reserve in the Langeberg above town, and the start of the two-day Arangieskop hiking trail. Book the trail ahead."
  },
  {
-  "id": "sample-place-river-walk",
-  "name": "Sample Place: River Walk",
-  "type": "Attraction",
-  "address": "Sample address, Robertson",
+  "id": "vrolijkheid-nature-reserve",
+  "name": "Vrolijkheid Nature Reserve",
+  "type": "Nature reserve",
+  "address": "Langverwagten Road, between Robertson and McGregor",
   "geo": {
-   "lat": -33.8189,
-   "lng": 19.8921
+   "lat": -33.91592,
+   "lng": 19.877924
   },
-  "image": "/assets/img/river-2.svg",
-  "blurb": "SAMPLE text. An easy, shady stroll with picnic spots."
+  "image": "/assets/img/outdoors-3.svg",
+  "blurb": "CapeNature reserve about 15 km south of town, with short walks, bird hides and more than 175 bird species."
  },
  {
-  "id": "sample-place-heritage-house",
-  "name": "Sample Place: Heritage House",
-  "type": "Attraction",
-  "address": "Sample address, Robertson",
+  "id": "robertson-dutch-reformed-church",
+  "name": "Robertson Dutch Reformed Church",
+  "type": "Landmark",
+  "address": "Kerk Street, Robertson",
   "geo": {
-   "lat": -33.8021,
-   "lng": 19.8838
+   "lat": -33.803059,
+   "lng": 19.881924
   },
   "image": "/assets/img/history-3.svg",
-  "blurb": "SAMPLE text. A small display of town history."
- },
- {
-  "id": "sample-place-rose-garden",
-  "name": "Sample Place: Rose Garden",
-  "type": "Attraction",
-  "address": "Sample address, Robertson",
-  "geo": {
-   "lat": -33.8043,
-   "lng": 19.8869
-  },
-  "image": "/assets/img/roses-0.svg",
-  "blurb": "SAMPLE text. A quiet garden for a break between stops."
+  "blurb": "The town was laid out around this church in 1853. The larger church you see today went up on the old foundations in the early 1900s."
  }
 ]

@@ -1,50 +1,50 @@
 [
  {
-  "id": "sample-place-church-square",
-  "name": "Sample Place: Church Square",
-  "type": "Attraction",
-  "address": "Sample address, McGregor",
+  "id": "boesmanskloof-trailhead",
+  "name": "Boesmanskloof trail (McGregor end)",
+  "type": "Hiking trail",
+  "address": "Boesmanskloof, McGregor",
   "geo": {
-   "lat": -33.9462,
-   "lng": 19.829
-  },
-  "image": "/assets/img/history-3.svg",
-  "blurb": "SAMPLE text. A shady square in the middle of the village."
- },
- {
-  "id": "sample-place-hillside-lookout",
-  "name": "Sample Place: Hillside Lookout",
-  "type": "Attraction",
-  "address": "Sample address, McGregor",
-  "geo": {
-   "lat": -33.9524,
-   "lng": 19.8329
+   "lat": -34.011565,
+   "lng": 19.715776
   },
   "image": "/assets/img/outdoors-1.svg",
-  "blurb": "SAMPLE text. A short climb to a view over the rooftops and the vineyards."
+  "blurb": "Start of the 14 km Boesmanskloof trail over the mountains to Greyton, with a swimming hole at Oakes Falls. You need a CapeNature permit."
  },
  {
-  "id": "sample-place-water-furrow-walk",
-  "name": "Sample Place: Water Furrow Walk",
-  "type": "Attraction",
-  "address": "Sample address, McGregor",
+  "id": "vrolijkheid-nature-reserve",
+  "name": "Vrolijkheid Nature Reserve",
+  "type": "Nature reserve",
+  "address": "Langverwagten Road, between McGregor and Robertson",
   "geo": {
-   "lat": -33.9444,
-   "lng": 19.8269
+   "lat": -33.91592,
+   "lng": 19.877924
   },
-  "image": "/assets/img/river-2.svg",
-  "blurb": "SAMPLE text. A flat walk beside the old village water furrows."
+  "image": "/assets/img/outdoors-3.svg",
+  "blurb": "CapeNature reserve with short walks, bird hides, more than 175 bird species and the 19 km Rooikat Trail."
  },
  {
-  "id": "sample-place-olive-grove-loop",
-  "name": "Sample Place: Olive Grove Loop",
+  "id": "eseltjiesrus-donkey-sanctuary",
+  "name": "Eseltjiesrus Donkey Sanctuary",
   "type": "Attraction",
-  "address": "Sample address, McGregor",
+  "address": "Langverwagten Road, McGregor",
   "geo": {
-   "lat": -33.9384,
-   "lng": 19.8349
+   "lat": -33.928122,
+   "lng": 19.868431
   },
-  "image": "/assets/img/farm-3.svg",
-  "blurb": "SAMPLE text. A farm-road loop through olive groves, prettiest in the late afternoon."
+  "image": "/assets/img/farm-2.svg",
+  "blurb": "Rescued donkeys, guided visits and a tea garden. Usually open Thursday to Sunday; check before you go."
+ },
+ {
+  "id": "mcgregor-church-and-market",
+  "name": "McGregor NG Kerk and Saturday market",
+  "type": "Landmark",
+  "address": "Church Street, McGregor",
+  "geo": {
+   "lat": -33.949013,
+   "lng": 19.827446
+  },
+  "image": "/assets/img/history-3.svg",
+  "blurb": "The village church. On Saturday mornings the market sets up behind the church hall, from 09:00 to 11:00."
  }
 ]

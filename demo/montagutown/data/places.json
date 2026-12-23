@@ -1,50 +1,50 @@
 [
  {
-  "id": "sample-place-kloof-viewpoint",
-  "name": "Sample Place: Kloof Viewpoint",
-  "type": "Attraction",
-  "address": "Sample address, Montagu",
+  "id": "montagu-museum",
+  "name": "Montagu Museum",
+  "type": "Museum",
+  "address": "41 Long Street, Montagu",
   "geo": {
-   "lat": -33.7842,
-   "lng": 20.1101
+   "lat": -33.78896,
+   "lng": 20.120752
   },
-  "image": "/assets/img/outdoors-1.svg",
-  "blurb": "SAMPLE text. A short climb to a view over the town and the cliffs."
+  "image": "/assets/img/history-4.svg",
+  "blurb": "The town's story in the old Mission Church of 1907, with art by François Krige and an indigenous herb garden."
  },
  {
-  "id": "sample-place-river-path",
-  "name": "Sample Place: River Path",
-  "type": "Attraction",
-  "address": "Sample address, Montagu",
+  "id": "joubert-house",
+  "name": "Joubert House",
+  "type": "Museum",
+  "address": "25 Long Street, Montagu",
   "geo": {
-   "lat": -33.7901,
-   "lng": 20.1214
-  },
-  "image": "/assets/img/river-2.svg",
-  "blurb": "SAMPLE text. A flat, shady walk next to the river."
- },
- {
-  "id": "sample-place-old-town-house",
-  "name": "Sample Place: Old Town House",
-  "type": "Attraction",
-  "address": "Sample address, Montagu",
-  "geo": {
-   "lat": -33.7869,
-   "lng": 20.1189
+   "lat": -33.789508,
+   "lng": 20.11841
   },
   "image": "/assets/img/history-3.svg",
-  "blurb": "SAMPLE text. A restored house with a small display of town history."
+  "blurb": "Montagu's oldest house, a Cape Dutch home from the 1850s, furnished in Victorian style, with a medicinal plant garden."
  },
  {
-  "id": "sample-place-orchard-walk",
-  "name": "Sample Place: Orchard Walk",
-  "type": "Attraction",
-  "address": "Sample address, Montagu",
+  "id": "cogmanskloof-pass-fort-sidney",
+  "name": "Cogmanskloof Pass and Fort Sidney",
+  "type": "Mountain pass",
+  "address": "R62 between Ashton and Montagu",
   "geo": {
-   "lat": -33.7935,
-   "lng": 20.1102
+   "lat": -33.803062,
+   "lng": 20.095769
   },
-  "image": "/assets/img/farm-3.svg",
-  "blurb": "SAMPLE text. A farm-road loop through the fruit orchards, prettiest in spring."
+  "image": "/assets/img/outdoors-1.svg",
+  "blurb": "Thomas Bain's pass and short tunnel through the Langeberg, with the ruins of an Anglo-Boer War fort on the rock above. Park at the picnic spot to walk up."
+ },
+ {
+  "id": "long-street-montagu",
+  "name": "Long Street",
+  "type": "Heritage street",
+  "address": "Long Street, Montagu",
+  "geo": {
+   "lat": -33.78925,
+   "lng": 20.1196
+  },
+  "image": "/assets/img/history-3.svg",
+  "blurb": "Montagu's heritage street, lined with Cape Dutch and Victorian houses, many of them provincial heritage sites."
  }
 ]

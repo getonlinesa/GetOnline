@@ -23,8 +23,10 @@
    "name": "McGregor Saturday Market",
    "town": "McGregor",
    "type": "Market",
-   "geo": null,
-   "geoTodo": "TODO: on the NG Kerk grounds, corner of Voortrekker and Church Streets. Look up on Google Maps.",
+   "geo": {
+    "lat": -33.949013,
+    "lng": 19.827446
+   },
    "note": "Makers, bakers and growers on the church grounds on Saturday mornings.",
    "days": "Sat",
    "suggestedTime": "09:00",
@@ -33,7 +35,9 @@
     "alt": "The white gabled Dutch Reformed Church in McGregor, whose grounds host the Saturday market",
     "credit": "A3alb, CC BY-SA 3.0",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Dutch_Reformed_Church,_McGregor._Corner_of_Church_and_Voortrekker_Streets._01.JPG"
-   }
+   },
+   "address": "Behind the NG Kerk church hall, Church Street, McGregor",
+   "addressSource": "Getaway magazine and the church's map listing"
   },
   {
    "businessSlug": null,

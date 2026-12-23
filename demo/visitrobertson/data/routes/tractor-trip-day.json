@@ -4,15 +4,90 @@
   "seoTitle": "Tractor trip day: Cogmanskloof to Montagu | Visit Robertson",
   "intro": "Drive through Cogmanskloof to Montagu's Koo Valley for the famous tractor ride up the Langeberg, then soak it off in the hot springs. The tractor runs on Wednesdays and Saturdays only, so book ahead.",
   "description": "A day trip from Robertson through Cogmanskloof to the Protea Farm tractor trip in Montagu's Koo Valley, ending at Avalon Springs.",
-  "goodFor": ["Families", "Groups", "Road trippers"],
-  "heroImage": { "src": "/assets/routes/tractor-trip-day/placeholder-hero.webp", "alt": "Placeholder artwork of a farm road and mountains", "placeholder": true },
-  "stops": [
-    { "name": "Cogmanskloof Pass", "photo": {"src": "/assets/routes/tractor-trip-day/stop-cogmanskloof.webp", "alt": "Route 62 winding through Cogmanskloof below folded red and grey cliffs", "credit": "fabulousfabs, CC BY 2.0", "creditUrl": "https://commons.wikimedia.org/wiki/File:Cogmanskloof.jpg"}, "town": "Between Ashton and Montagu", "type": "Mountain pass", "businessSlug": null, "geo": { "lat": -33.803032, "lng": 20.09458 }, "note": "The 1877 pass and short road tunnel through the Langeberg on Route 62.", "suggestedTime": "08:45", "featured": false },
-    { "name": "Montagu Tractor Trip, Protea Farm", "photo": {"src": "/assets/routes/tractor-trip-day/stop-tractor-trip.webp", "alt": "A tractor pulling a trailer of visitors high above the Montagu valley", "credit": "South African Tourism, CC BY 2.0", "creditUrl": "https://commons.wikimedia.org/wiki/File:Tractor_Ride_Montagu_-_Cape_Town,_South_Africa_(3881566758).jpg"}, "town": "Koo Valley, Montagu", "type": "Tractor trip", "businessSlug": null, "geo": null, "geoTodo": "TODO: Protea Farm is in the Koo Valley, about 29 km from Montagu. The listing's coordinates point at Montagu town centre, so they were not used. Look up the farm on Google Maps.", "note": "Tractor ride up the Langeberg to about 1 500 m, with views over the Koo Valley and the Robertson valley.", "days": "Wed & Sat, booking essential", "suggestedTime": "10:00", "featured": false },
-    { "name": "Avalon Springs", "town": "Montagu", "type": "Hot springs", "businessSlug": null, "geo": { "lat": -33.765883, "lng": 20.117475 }, "note": "Hot springs resort in Montagu, a good place to end the day.", "suggestedTime": "14:30", "featured": false }
+  "goodFor": [
+    "Families",
+    "Groups",
+    "Road trippers"
   ],
-  "featuredStops": { "max": 2, "entries": [] },
+  "heroImage": {
+    "src": "/assets/routes/tractor-trip-day/placeholder-hero.webp",
+    "alt": "Illustration of a farm road and mountains",
+    "placeholder": true
+  },
+  "stops": [
+    {
+      "name": "Cogmanskloof Pass",
+      "photo": {
+        "src": "/assets/routes/tractor-trip-day/stop-cogmanskloof.webp",
+        "alt": "Route 62 winding through Cogmanskloof below folded red and grey cliffs",
+        "credit": "fabulousfabs, CC BY 2.0",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Cogmanskloof.jpg"
+      },
+      "town": "Between Ashton and Montagu",
+      "type": "Mountain pass",
+      "businessSlug": null,
+      "geo": {
+        "lat": -33.803032,
+        "lng": 20.09458
+      },
+      "note": "The 1877 pass and short road tunnel through the Langeberg on Route 62.",
+      "suggestedTime": "08:45",
+      "featured": false
+    },
+    {
+      "name": "Montagu Tractor Trip, Protea Farm",
+      "photo": {
+        "src": "/assets/routes/tractor-trip-day/stop-tractor-trip.webp",
+        "alt": "A tractor pulling a trailer of visitors high above the Montagu valley",
+        "credit": "South African Tourism, CC BY 2.0",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Tractor_Ride_Montagu_-_Cape_Town,_South_Africa_(3881566758).jpg"
+      },
+      "town": "Koo Valley, Montagu",
+      "type": "Tractor trip",
+      "businessSlug": null,
+      "geo": {
+        "lat": -33.702764,
+        "lng": 19.881616
+      },
+      "note": "Tractor ride up the Langeberg to about 1 500 m, with views over the Koo Valley and the Robertson valley.",
+      "days": "Wed & Sat, booking essential",
+      "suggestedTime": "10:00",
+      "featured": false,
+      "website": "https://www.proteafarm.co.za/",
+      "address": "Protea Farm, Koo Valley, about 29 km from Montagu",
+      "addressSource": "Google Business listing and the farm website"
+    },
+    {
+      "name": "Avalon Springs",
+      "town": "Montagu",
+      "type": "Hot springs",
+      "businessSlug": null,
+      "geo": {
+        "lat": -33.765883,
+        "lng": 20.117475
+      },
+      "note": "Hot springs resort in Montagu, a good place to end the day.",
+      "suggestedTime": "14:30",
+      "featured": false,
+      "website": "https://www.avalonsprings.co.za/",
+      "address": "Uitvlucht Street, Montagu",
+      "addressSource": "Google Business listing"
+    }
+  ],
+  "featuredStops": {
+    "max": 2,
+    "entries": []
+  },
   "tips": [],
-  "crossTown": [ { "town": "Montagu", "site": "https://montagutown.co.za" } ],
-  "sources": ["https://sa-venues.com/things-to-do/westerncape/montagu-tractor-ride/", "https://capewinelands.net/en/routes/cogmanskloof/", "https://whatsonincapetown.com/6-kid-friendly-adventures-in-robertson/"]
+  "crossTown": [
+    {
+      "town": "Montagu",
+      "site": "https://montagutown.co.za"
+    }
+  ],
+  "sources": [
+    "https://sa-venues.com/things-to-do/westerncape/montagu-tractor-ride/",
+    "https://capewinelands.net/en/routes/cogmanskloof/",
+    "https://whatsonincapetown.com/6-kid-friendly-adventures-in-robertson/"
+  ]
 }

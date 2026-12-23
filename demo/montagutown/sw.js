@@ -3,7 +3,7 @@
 // when there is no signal (a page never opened before shows a short offline note).
 // Styles, scripts, fonts and pictures: served from the cache once fetched, refreshed in the background.
 // Other sites (WhatsApp, Google Maps, map tiles) are never touched.
-const CACHE = 'visit-town-v1';
+const CACHE = 'visit-town-v2';
 
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => {

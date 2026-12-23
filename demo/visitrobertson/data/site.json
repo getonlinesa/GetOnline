@@ -122,13 +122,13 @@
     "heroTitle": "Visit Robertson: the Valley of Wine and Roses",
     "heroIntro": "Vineyards, mountain views and slow Route 62 days. Find where to eat, stay and play, then plan your day in a few taps.",
     "about": [
-      "SAMPLE text. Robertson is a Breede River Valley town on Route 62, ringed by mountains and known for wine, roses and an easy country pace.",
-      "Come for a tasting, stay for the weekend. This paragraph is placeholder copy to be replaced with the town's own story."
+      "Robertson sits in the Breede River Valley on Route 62, with the Langeberg rising behind it. The town was laid out in 1853 and named after Dr William Robertson, a Scottish minister of the Dutch Reformed Church.",
+      "They call it the Valley of Wine and Roses. Wine farms line every road out of town, racehorses are bred on the farms around it, and nobody is in a hurry."
     ],
     "thingsDescription": "Wine route, outdoors, history and places to visit in and around Robertson.",
     "thingsIntro": [
-      "SAMPLE text. Robertson is a Breede River Valley town on Route 62, ringed by mountains and known for wine, roses and an easy country pace.",
-      "Come for a tasting, stay for the weekend. This paragraph is placeholder copy to be replaced with the town's own story."
+      "Robertson suits a slow day or a busy one: cellars for tastings, the Breede River for a cruise or a paddle, and the Langeberg for a proper hike.",
+      "Here is the wine route, the outdoors and a short history of the town, with a few places worth a stop below."
     ],
     "thingsSections": [
       {
@@ -136,7 +136,7 @@
         "title": "Wine route",
         "image": "/assets/img/vineyard-2.svg",
         "paragraphs": [
-          "SAMPLE text. Spend the day moving from cellar to cellar: tastings, cellar lunches and vineyard views.",
+          "Wine took over the valley after the ostrich-feather trade collapsed around the First World War. Today cellars line the R60 towards Ashton and the R317 towards Bonnievale, from big-name Cap Classique houses to small family farms.",
           "Always check tasting hours and book ahead over holidays. Never drink and drive: arrange a designated driver or a tour."
         ],
         "link": {
@@ -149,7 +149,8 @@
         "title": "Outdoors",
         "image": "/assets/img/outdoors-3.svg",
         "paragraphs": [
-          "SAMPLE text. Walking and hiking in the hills, cycling the farm roads and lazy hours next to the river."
+          "Dassieshoek Nature Reserve climbs into the Langeberg just north of town. It is the start of the Arangieskop trail, a tough two-day hike to a peak of about 1,700 m that hikers call the Kilimanjaro of the Cape.",
+          "For something gentler, Vrolijkheid Nature Reserve, about 15 km south on the McGregor road, has short trails, bird hides and more than 175 bird species. Down on the Breede River you can take a cruise, paddle or simply picnic on the bank."
         ]
       },
       {
@@ -157,7 +158,9 @@
         "title": "History",
         "image": "/assets/img/history-4.svg",
         "paragraphs": [
-          "SAMPLE text. A short story of how the town grew, its older streets and buildings, and the people who shaped it. To be written with a local historian or museum."
+          "Robertson began in 1853, when the Dutch Reformed Church bought farmland here, had a town surveyed and put the first plots up for sale on 4 May. The church's cornerstone went down the same year, and the new town took the name of Dr William Robertson, a Scottish minister of the church.",
+          "Early Robertson built wagons. Wheelwrights and blacksmiths kept the trade going until the railways took over after the Anglo-Boer War. Ostrich feathers made the district rich in the early 1900s, and when that market crashed around the First World War, farmers turned to wine and fruit.",
+          "See it for yourself at the Robertson Museum on Paul Kruger Street: an 1860 house furnished as it was in the late 1800s, with a lace collection. It's open Monday to Saturday mornings."
         ]
       }
     ]

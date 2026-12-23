@@ -404,23 +404,12 @@ body{background:#fff;color:#000;font-size:11pt}
 .event-float{position:fixed;left:1rem;bottom:calc(1rem + env(safe-area-inset-bottom));z-index:30;display:inline-flex;align-items:center;gap:.35rem;background-color:var(--highlight);color:#23201b;text-decoration:none;font-weight:800;border-radius:99px;padding:.8rem 1.2rem;border:2px solid #fff;box-shadow:0 6px 20px #0006}
 .event-float span{font-size:1.25em;line-height:1}
 .event-float.away{opacity:0;pointer-events:none;translate:0 12px}
-body.biz-page .event-float{display:none}
 @media(max-width:420px){.event-float,.myday-float{padding:.6rem .85rem;font-size:.88rem}.event-float{left:.6rem}.myday-float{right:.6rem}}
 @media print{.event-float{display:none!important}}
 
-/* "List your business free": a floating button just under the header, on the left (it moved out of the menu).
-   It rides with the sticky header, so it stays in view while scrolling and never covers the logo or the menu. */
-.list-float{position:absolute;top:calc(100% + .6rem);left:max(1rem,calc((100% - 1140px) / 2));z-index:19;display:inline-flex;align-items:center;min-height:40px;background-color:var(--highlight);color:#23201b;text-decoration:none;font-weight:800;font-size:.9rem;line-height:1.1;border-radius:99px;padding:.45rem 1rem;border:2px solid #fff;box-shadow:0 6px 18px #0005;transition:transform var(--pop-duration,.2s) var(--pop-ease,ease),box-shadow var(--pop-duration,.2s) var(--pop-ease,ease)}
-.list-float:hover{transform:translateY(-3px) scale(1.015);box-shadow:0 4px 10px -2px rgba(24,20,18,.14),0 12px 24px -6px rgba(24,20,18,.3)}
-.list-float:active{transform:translateY(-1px) scale(.985)}
-.site-header:has(.menu-btn[aria-expanded="true"]) .list-float{display:none}
-@media(max-width:520px){.list-float{left:.6rem;top:calc(100% + .45rem);min-height:34px;font-size:.78rem;padding:.3rem .75rem;border-width:1.5px;box-shadow:0 3px 10px #0004}}
-@media(prefers-reduced-motion:reduce){.list-float{transition:none;transform:none!important}}
-@media print{.list-float{display:none!important}}
-/* room for the floating button above page titles */
-body:has(.list-float) .page-head{padding-top:4.4rem}
-@media(max-width:520px){body:has(.list-float) .page-head{padding-top:3.4rem}}
-body.biz-page:has(.list-float) #main{padding-top:2.4rem}
+/* "List your business free" floats bottom left on every page; on the Events page "Add your event" takes that spot. */
+.event-float.list-float{font-size:.95rem}
+@media(max-width:420px){.event-float.list-float{font-size:.82rem}}
 /* pet-friendly stays: tag on listing cards, pet details on the pet-friendly page */
 .pet-tag{display:inline-block;margin-left:.35rem;padding:.05rem .5rem;border-radius:99px;background:color-mix(in srgb,var(--accent) 14%,#fff);color:var(--primary-dark);letter-spacing:.02em;text-transform:none;font-size:.72rem;vertical-align:1px}
 .pet-facts{list-style:none;padding:0;margin:.6rem 0 .4rem;display:flex;flex-wrap:wrap;gap:.35rem}
