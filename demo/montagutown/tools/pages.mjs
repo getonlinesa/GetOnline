@@ -8,7 +8,8 @@
 //   <!--events:home|featured|months|types-->, <!--things:sections-->, <!--places:grid--> are filled here;
 //   <!--biz:...--> and <!--routes:...--> are filled later by build.mjs.
 import { readFile, readdir } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 
 const DAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -153,6 +154,12 @@ function blocks(events, places, site, root, esc, today) {
   };
 }
 
+// Adds ?v=<content hash> to a local asset so browsers and the home-screen app fetch a changed file straight away.
+const withVersion = (ROOT, rel) => {
+  if (/^https?:|[?#]/.test(rel)) return rel;
+  try { return `${rel}?v=${createHash('sha1').update(readFileSync(join(ROOT, rel))).digest('hex').slice(0, 8)}`; } catch { return rel; }
+};
+
 export async function renderPages(ROOT, ctx) {
   const { site, esc, frameHead, frameFoot, events, places, today, versions } = ctx;
   const dir = join(ROOT, 'templates');
@@ -173,7 +180,7 @@ export async function renderPages(ROOT, ctx) {
       const v = {
         siteName: site.siteName, town: site.town, sponsor: site.sponsor.name, sponsorLogo: (site.sponsor.logo || '/assets/img/patron.png').replace(/^\//, ''), root, whatsapp: site.whatsapp,
         whatsappDisplay: site.whatsappDisplay || site.whatsapp, siteNameUrl: encodeURIComponent(site.siteName),
-        heroImage: (site.heroImage || '/assets/img/hero.svg').replace(/^\//, ''),
+        heroImage: withVersion(ROOT, (site.heroImage || '/assets/img/hero.svg').replace(/^\//, '')),
         email: site.email || 'letsgo@getonlinesa.co.za', updated: ctx.today,
       }[a];
       if (v == null) { ctx.warn(`templates/${f}`, `unknown token ${all}`); return all; }
