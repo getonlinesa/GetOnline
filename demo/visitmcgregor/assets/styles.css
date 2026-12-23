@@ -433,3 +433,14 @@ body.biz-page:has(.list-float) #main{padding-top:2.4rem}
 /* Mid-width desktop (tablets, small laptops): brand and sponsor logo on the first row, Towns and menu on the second, so the logo never drops below on its own */
 @media(min-width:900px) and (max-width:1199.98px){.site-header .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"brand . sponsor" "towns nav nav";column-gap:.7rem;row-gap:.35rem;align-items:center}.site-header .brand{grid-area:brand;margin-right:0}.site-header .site-patron{grid-area:sponsor;margin-left:0}.site-header .town-btn{grid-area:towns;justify-self:start}.site-header .wrap>#menu{grid-area:nav;justify-self:end}.site-header .wrap:not(:has(.town-btn))>#menu{grid-column:1/-1}}
 @media(min-width:900px){#menu a{white-space:nowrap}}
+
+/* Wildman photos on the sponsor page */
+.store-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.9rem}
+.store-gallery figure,.find-store figure{margin:0}
+.store-gallery img,.find-store img{display:block;width:100%;height:auto;border-radius:12px;object-fit:cover}
+.store-gallery img{aspect-ratio:4/3}
+.store-gallery figcaption,.find-store figcaption{font-size:.85rem;color:var(--muted);margin-top:.35rem}
+.find-store{display:grid;grid-template-columns:16fr 9fr;gap:.9rem;margin:1rem 0;max-width:860px}
+.find-store figure:first-child img{aspect-ratio:4/3}
+.find-store figure:last-child img{aspect-ratio:3/4}
+@media(max-width:520px){.store-gallery{grid-template-columns:1fr 1fr;gap:.6rem}.store-gallery figure:first-child{grid-column:1/-1}.store-gallery figcaption,.find-store figcaption{font-size:.78rem}.find-store{gap:.6rem}}
