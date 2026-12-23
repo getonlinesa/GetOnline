@@ -86,8 +86,8 @@
  "themeColour": "#2D6A4F",
  "heroImage": "/assets/img/hero.svg",
  "sponsor": {
-  "name": "[Sponsor]",
-  "logo": "/assets/img/sponsor.svg",
+  "name": "Wildman Hunting & Outdoor",
+  "logo": "/assets/img/sponsor.png",
   "page": "/sponsor/"
  },
  "whatsapp": "27727535744",

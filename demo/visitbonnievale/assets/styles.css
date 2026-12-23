@@ -25,7 +25,7 @@ a{color:var(--accent)}
 .brand{display:flex;align-items:center;gap:.5rem;text-decoration:none;font-family:Georgia,serif;font-weight:700;font-size:1.1rem;color:var(--primary-dark);margin-right:auto}
 .header-sponsor{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--muted);line-height:1}
 .header-sponsor small{font-size:.6rem;margin-bottom:2px}
-.header-sponsor img{width:66px}
+.header-sponsor img{width:112px;height:auto;max-height:36px;object-fit:contain;border-radius:6px}
 @media(max-width:420px){.brand{font-size:.98rem!important}.brand img{width:32px}}
 .menu-btn{min-height:42px;border:1px solid var(--primary);background:none;color:var(--primary);border-radius:8px;padding:.4rem .6rem;font:inherit;font-weight:600;cursor:pointer}
 #menu{display:none;width:100%;flex-direction:column}
@@ -34,10 +34,11 @@ a{color:var(--accent)}
 #menu a[aria-current]{color:var(--accent)}
 @media(min-width:900px){
 .menu-btn{display:none}
-#menu{display:flex;width:auto;flex-direction:row;gap:1.1rem;order:2}
+#menu{display:flex;width:auto;flex-direction:row;gap:.7rem;order:2}
 #menu a{border:0;padding:.3rem 0}
 #menu a[aria-current]{border-bottom:2px solid var(--accent)}
-.header-sponsor{order:3;margin-left:.75rem}
+.header-sponsor{order:3;margin-left:.45rem}
+.header-sponsor img{width:104px;max-height:34px}
 }
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;border:2px solid transparent;border-radius:999px;padding:.6rem 1.15rem;min-height:44px;font:inherit;font-weight:700;font-size:.95rem;text-decoration:none;cursor:pointer;text-align:center}
@@ -99,7 +100,7 @@ a{color:var(--accent)}
 .sponsor-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 1.5rem;text-align:center;border:2px dashed var(--accent);border-radius:16px;background:var(--surface);padding:1rem;margin-bottom:1.5rem}
 .sponsor-banner p{margin:0;font-family:Georgia,serif;font-size:1.1rem;font-weight:700}
 .sponsor-banner .more{font-size:.85rem}
-.sponsor-banner img{width:150px}
+.sponsor-banner img{width:min(240px,78vw);height:auto;border-radius:6px}
 .split{display:grid;gap:1.75rem;align-items:center}
 @media(min-width:820px){.split{grid-template-columns:1fr 1fr}.split.flip>img{order:2}}
 .rounded{border-radius:18px;width:100%}
@@ -176,7 +177,8 @@ input,select,textarea{font:inherit;width:100%;padding:.7rem .85rem;border:1px so
 .price{font-size:2rem;font-weight:800;color:var(--accent);margin:0;font-family:Georgia,serif}
 .period{color:var(--muted);font-size:.88rem;min-height:2.8em}
 .plan .btn{margin-top:auto}
-.sponsor-big{margin-bottom:1.25rem;width:240px}
+.sponsor-logo-panel{display:flex;align-items:center;justify-content:center}
+.sponsor-big{margin:0;width:min(340px,100%);height:auto;border-radius:6px}
 
 .planner{display:grid;gap:1.5rem}
 @media(min-width:900px){.planner{grid-template-columns:1fr 330px;align-items:start}}
@@ -210,7 +212,7 @@ input,select,textarea{font:inherit;width:100%;padding:.7rem .85rem;border:1px so
 .site-footer .fine{color:#d8d2c4}
 .site-footer ul{list-style:none;padding:0;margin:0}
 .site-footer li{padding:.15rem 0}
-.footer-sponsor img{background:#fff;border-radius:10px;width:180px}
+.footer-sponsor img{background:transparent;border-radius:6px;width:200px;height:auto;padding:0}
 .credit{text-align:center;font-size:.85rem;margin:2rem 1rem 0}
 
 .myday-float{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom));z-index:30;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;border-radius:99px;padding:.8rem 1.2rem;box-shadow:0 6px 20px #0006;border:2px solid #fff}
@@ -229,7 +231,7 @@ body{background:#fff;color:#000;font-size:11pt}
 .print-sheet a{color:#000;word-break:break-all;font-size:9pt}
 }
 .planner-page .sponsor-banner{padding:.6rem .8rem;gap:.35rem 1rem}
-.planner-page .sponsor-banner img{width:110px}
+.planner-page .sponsor-banner img{width:min(200px,64vw);height:auto;border-radius:6px}
 .planner-page .sponsor-banner p{font-size:.95rem}
 @media(max-width:520px){
 .planner-page .page-head{padding-block:1.25rem .5rem}
@@ -341,7 +343,7 @@ body{background:#fff;color:#000;font-size:11pt}
 /* phones: Towns stays labelled (icon over a small word), and the menu also lists it */
 @media(max-width:520px){.town-btn{flex-direction:column;gap:0;min-height:44px;padding:.2rem .55rem;border-radius:12px;line-height:1}.town-btn span{font-size:.68rem;font-weight:700}.town-btn svg{width:17px;height:17px}}
 @media(max-width:520px){.site-header .wrap>#menu{position:absolute;left:0;right:0;top:100%;background:var(--surface);padding:0 1rem .5rem;box-shadow:0 8px 16px #0000001f}.brand{flex:1 1 auto;min-width:0}.brand span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.brand img{flex:none}}
-@media(max-width:420px){.site-header .wrap{gap:.4rem}.header-sponsor img{width:54px}.menu-btn{padding:.4rem .5rem}}
+@media(max-width:420px){.site-header .wrap{gap:.4rem}.header-sponsor img{width:96px;max-height:32px}.menu-btn{padding:.4rem .5rem}}
 #menu .nav-towns{display:block;width:100%;text-align:left;padding:.65rem .2rem;border:0;border-top:1px solid #0000000f;background:none;font:inherit;font-weight:700;color:var(--accent);cursor:pointer}
 @media(min-width:900px){#menu .nav-towns{display:none}}
 /* below desktop: Towns on top and Menu under it, both on the right, on every town */
