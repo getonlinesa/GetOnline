@@ -12,11 +12,26 @@
     "Friendly advice in store"
   ],
   "products": [
-    { "name": "Hunting clothing and hats", "note": "Camo, field wear and hats" },
-    { "name": "Rods, reels and tackle", "note": "For the Breede River and further afield" },
-    { "name": "Knives, optics and accessories", "note": "" },
-    { "name": "Camping chairs, tables and trolleys", "note": "" },
-    { "name": "Gun safes", "note": "" }
+    {
+      "name": "Hunting clothing and hats",
+      "note": "Camo, field wear and hats"
+    },
+    {
+      "name": "Rods, reels and tackle",
+      "note": "For the Breede River and further afield"
+    },
+    {
+      "name": "Knives, optics and accessories",
+      "note": ""
+    },
+    {
+      "name": "Camping chairs, tables and trolleys",
+      "note": ""
+    },
+    {
+      "name": "Gun safes",
+      "note": ""
+    }
   ],
   "photos": [
     "/assets/businesses/wildman-hunting-outdoor/shop-front.webp",
@@ -35,14 +50,33 @@
   "phone": "+27230360000",
   "email": "info@wildmanrob.co.za",
   "address": "8 Voortrekker Street, Robertson, 6705",
-  "featured": { "active": false, "until": null },
+  "featured": {
+    "active": false,
+    "until": null
+  },
   "theme": {
     "style": "bold",
-    "palette": { "primary": "#1c1c1c", "accent": "#d9531e", "background": "#f6f3ee", "text": "#1c1c1c" },
-    "fonts": { "heading": "Anton", "body": "Barlow" },
+    "palette": {
+      "primary": "#1c1c1c",
+      "accent": "#d9531e",
+      "background": "#f6f3ee",
+      "text": "#1c1c1c"
+    },
+    "fonts": {
+      "heading": "Anton",
+      "body": "Barlow"
+    },
     "hero": "collage",
     "logo": null
   },
-  "highlights": ["Hunting, fishing and camping under one roof", "Firearms and ammunition", "Mon-Fri 09:00-17:00, Sat 09:00-14:00"],
-  "social": { "facebook": "https://www.facebook.com/RobertsonWildman", "instagram": null }
+  "highlights": [
+    "Hunting, fishing and camping under one roof",
+    "Firearms and ammunition",
+    "Mon-Fri 09:00-17:00, Sat 09:00-14:00"
+  ],
+  "social": {
+    "facebook": "https://www.facebook.com/RobertsonWildman",
+    "instagram": null
+  },
+  "quote": "Gear up for the bush and the river."
 }
