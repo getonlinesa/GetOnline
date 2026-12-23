@@ -100,9 +100,12 @@
       const plan = load();
       const at = plan.stops.findIndex((s) => s.id === id);
       if (at >= 0) {
-        plan.stops.splice(at, 1);
+        const [gone] = plan.stops.splice(at, 1);
+        if (gone.route && window.track) window.track('route_stop_removed', { slug: id, route: gone.route });
         toast('Removed from My Day');
       } else if (CATALOG[id]) {
+        const fromRoute = plan.stops.filter((s) => s.route).pop();
+        if (fromRoute && window.track) window.track('route_stop_added', { slug: id, route: fromRoute.route });
         plan.stops.push(newStop(id));
         if (!plan.date && CATALOG[id].date) plan.date = CATALOG[id].date < today ? today : CATALOG[id].date;
         toast(plan.stops.length > 10 ? 'Added. Note: a Google Maps route takes at most 10 stops.' : `Added to My Day (${plan.stops.length})`);
@@ -175,7 +178,7 @@
       const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
       let shown = 0;
       $$('#listings .card').forEach((card) => {
-        const ok = (category === 'All' || card.dataset.cat === category) && words.every((w) => card.dataset.search.includes(w));
+        const ok = (category === 'All' || card.dataset.cat === category || (category === 'Pets' && card.dataset.pets === '1')) && words.every((w) => card.dataset.search.includes(w));
         card.hidden = !ok;
         if (ok) shown++;
       });
