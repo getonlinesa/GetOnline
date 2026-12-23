@@ -2,8 +2,8 @@
   "slug": "outdoor-nature",
   "title": "Outdoor and nature day",
   "seoTitle": "Outdoor and nature day in Robertson | Visit Robertson",
-  "intro": "A riverside bird trail, easy walks to the bird hides at Vrolijkheid, an afternoon ride along the river and a round of golf to finish.",
-  "description": "An outdoor day in Robertson: the Van Loveren Fish Eagle trail, Vrolijkheid Nature Reserve, a horse trail along the Breede River and Robertson Golf Club.",
+  "intro": "A riverside bird trail at sunrise, a horse ride along the river, easy walks to the bird hides at Vrolijkheid and a round of golf to finish.",
+  "description": "An outdoor day in Robertson: the Van Loveren Fish Eagle trail, a horse trail along the Breede River, Vrolijkheid Nature Reserve and Robertson Golf Club.",
   "goodFor": [
     "Walkers",
     "Birders",
@@ -32,6 +32,22 @@
       "address": "Van Loveren, R317, Robertson"
     },
     {
+      "name": "Robertson Horse Adventures",
+      "town": "Robertson",
+      "type": "Horse riding",
+      "businessSlug": null,
+      "geo": {
+        "lat": -33.828884,
+        "lng": 19.903467
+      },
+      "note": "Horse trails through vineyards and orchards and along the Breede River.",
+      "suggestedTime": "10:00",
+      "featured": false,
+      "website": "https://www.robertsonhorseadventures.co.za/",
+      "address": "Klipdrift Farm, Robertson",
+      "addressSource": "its website and Google Business listing"
+    },
+    {
       "name": "Wildman Hunting & Outdoor",
       "town": "Robertson",
       "type": "Outdoor shop",
@@ -42,7 +58,7 @@
       },
       "address": "8 Voortrekker Street, Robertson",
       "note": "Grab a hat, binoculars for the bird hides or tackle for the river.",
-      "suggestedTime": "09:30",
+      "suggestedTime": "12:00",
       "featured": true,
       "days": "Mon to Fri 09:00 to 17:00, Sat 09:00 to 14:00, closed Sun"
     },
@@ -56,27 +72,11 @@
         "lng": 19.878272
       },
       "note": "Reserve about 15 km south of Robertson on the McGregor road, with short trails to bird hides and longer hikes.",
-      "suggestedTime": "10:30",
+      "suggestedTime": "13:00",
       "featured": false,
       "website": "https://www.capenature.co.za/reserves/vrolijkheid-nature-reserve",
       "address": "Langverwagten Road, between Robertson and McGregor",
       "addressSource": "Google Business listing"
-    },
-    {
-      "name": "Robertson Horse Adventures",
-      "town": "Robertson",
-      "type": "Horse riding",
-      "businessSlug": null,
-      "geo": {
-        "lat": -33.828884,
-        "lng": 19.903467
-      },
-      "note": "Horse trails through vineyards and orchards and along the Breede River.",
-      "suggestedTime": "13:30",
-      "featured": false,
-      "website": "https://www.robertsonhorseadventures.co.za/",
-      "address": "Klipdrift Farm, Robertson",
-      "addressSource": "its website and Google Business listing"
     },
     {
       "name": "Robertson Golf Club",
