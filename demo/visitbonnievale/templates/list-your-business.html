@@ -1,22 +1,24 @@
 <!--page {"out": "list-your-business/index.html", "root": "../", "current": "/list-your-business/", "title": "List your {{town}} business free | {{siteName}}", "description": "Get your own page on {{siteName}} for free: photos, hours, WhatsApp and directions. About five minutes on your phone, no account needed.", "bodyClass": "", "css": [], "js": []} -->
 <main id="main">
-<section class="page-head"><div class="wrap"><h1>List your business free</h1><p>Your own page on {{siteName}} with photos, opening hours, WhatsApp, call and directions buttons. It takes about five minutes on your phone. No account, no contract, no cost.</p></div></section>
+<section class="page-head"><div class="wrap"><h1>List your business free</h1><p>Your own page on {{siteName}} with your logo, slogan, 3 to 6 photos, opening hours, Facebook and Instagram links, and WhatsApp, call and directions buttons. Visitors can add you to My Day and get directions straight to your door. It takes about five minutes on your phone. No account, no contract, no cost.</p></div></section>
 <section class="wrap section"><ol class="steps-row"><li><strong>Send your details</strong><span>Fill in the form below.</span></li><li><strong>We check them</strong><span>Usually within two working days. We may WhatsApp you a question.</span></li><li><strong>Your page goes live</strong><span>We send you the link to share.</span></li></ol></section>
 <section class="section band" id="form"><div class="wrap narrow"><h2>Your business</h2>
 <form class="form" data-form="listing" data-subject="Free listing">
 <label>Business name<input name="Business name" required maxlength="100" autocomplete="organization"></label>
+<label>Slogan (optional)<input name="Slogan" maxlength="80" placeholder="One short line that says what you are about"></label>
 <label>Category<select name="Category" required><option value="">Choose one</option><option value="Eat">Eat: restaurants, cafés, farm stalls</option><option value="Stay">Stay: guesthouses, self-catering, camping</option><option value="Shop">Shop: shops and markets</option><option value="Do">Do: activities, tours, wine farms</option><option value="Services">Services: trades and local services</option><option value="Events">Events: venues and organisers</option></select></label>
 <label>Street address<input name="Address" required maxlength="150" autocomplete="street-address"></label>
 <div class="two-col"><label>Phone<input type="tel" name="Business phone" required></label><label>WhatsApp number (optional)<input type="tel" name="WhatsApp"></label></div>
-<div class="two-col"><label>Email (optional)<input type="email" name="Business email"></label><label>Website (optional)<input type="url" name="Website" placeholder="https://"></label></div>
+<div class="two-col"><label>Email<input type="email" name="Business email" required autocomplete="email"></label><label>Website (optional)<input type="url" name="Website" placeholder="https://"></label></div>
+<div class="two-col"><label>Facebook page (optional)<input type="url" name="Facebook" placeholder="https://facebook.com/..."></label><label>Instagram (optional)<input name="Instagram" maxlength="100" placeholder="@yourbusiness"></label></div>
 <label>Opening hours<textarea name="Opening hours" rows="3" maxlength="300" placeholder="e.g. Mon-Fri 08:00-17:00, Sat 09:00-13:00, Sun closed"></textarea></label>
 <label>Short description<textarea name="Description" rows="4" required maxlength="300" data-count-max="300" placeholder="What you do, what makes you worth a visit."></textarea></label>
-<fieldset class="choice"><legend>Photos (up to 3)</legend><label class="check"><input type="radio" name="Photos" value="I will send photos on WhatsApp" checked> I will send photos on WhatsApp</label><label class="check"><input type="radio" name="Photos" value="Use the links below"> I have links to photos</label></fieldset>
-<label>Photo links (optional, one per line)<textarea name="Photo links" rows="2" maxlength="600" placeholder="https://"></textarea></label>
+<fieldset class="choice"><legend>Your logo and 3 to 6 photos</legend><p class="fine">Start with your shopfront or entrance, then the inside, your products or food, and people at work. Landscape photos in daylight look best.</p><label class="check"><input type="radio" name="Logo and photos" value="I will send my logo and photos on WhatsApp" checked> I will send my logo and photos on WhatsApp to {{whatsappDisplay}}</label><label class="check"><input type="radio" name="Logo and photos" value="Use the links below"> I have links to my logo and photos</label></fieldset>
+<label>Logo and photo links (optional, one per line)<textarea name="Photo links" rows="2" maxlength="600" placeholder="https://"></textarea></label>
 <label>Contact person<input name="Contact person" required maxlength="80" autocomplete="name"></label>
-<label class="check"><input type="checkbox" name="Business confirms details and photos" value="Yes" required> <span>I am the owner or manager, the details are correct and I may share these photos</span></label>
+<label class="check"><input type="checkbox" name="Business confirms details and photos" value="Yes" required> <span>I am the owner or manager, the details are correct and I may share this logo and these photos</span></label>
 {{terms}}
 <button class="btn btn-gold">Send my free listing</button><p class="form-status" role="status"></p>
 <p class="fine">{{useLine}}</p></form>
-<p>Want more than a free page? A <a href="{{root}}advertise/">featured listing</a> puts you at the top, and Get Online SA can build you a <a href="https://getonlinesa.co.za" target="_blank" rel="noopener">website of your own</a>.</p></div></section>
+<p>Want more than a free page? <a href="{{root}}advertise/">Paid extras</a> such as a featured listing or a featured route stop put you in front of more visitors, and Get Online SA can build you a <a href="https://getonlinesa.co.za" target="_blank" rel="noopener">website of your own</a>.</p></div></section>
 </main>
