@@ -4,15 +4,83 @@
   "seoTitle": "Family day out in Robertson | Visit Robertson",
   "intro": "Horses in the morning, a slow boat on the Breede River after lunch and the friendliest donkeys in the valley to end the day. Book the river cruise ahead.",
   "description": "A family day out in Robertson: Robertson Horse Adventures, the Viljoensdrift river cruise and the Eseltjiesrus Donkey Sanctuary near McGregor.",
-  "goodFor": ["Families", "Kids", "Animal lovers"],
-  "heroImage": { "src": "/assets/routes/family-day-out/placeholder-hero.webp", "alt": "Placeholder artwork of a river through the vineyards", "placeholder": true },
-  "stops": [
-    { "name": "Robertson Horse Adventures", "town": "Robertson", "type": "Horse riding", "businessSlug": null, "geo": null, "geoTodo": "TODO: sources only say 'Klipdrift farm, Robertson'. Look up the farm on Google Maps.", "note": "Horse trails through vineyards and along the Breede River, pony rides for young children and carriage rides.", "suggestedTime": "09:30", "featured": false },
-    { "name": "Viljoensdrift river cruise (Uncle Ben 2)", "town": "Robertson", "type": "River cruise", "businessSlug": null, "geo": { "lat": -33.868853, "lng": 19.986217 }, "note": "Flat-bottomed river boat on the Breede River. Booking essential; check in before departure.", "days": "Daily, booking essential", "suggestedTime": "13:00", "featured": false },
-    { "name": "Eseltjiesrus Donkey Sanctuary", "town": "Near McGregor", "type": "Animal sanctuary", "businessSlug": null, "geo": { "lat": -33.925792, "lng": 19.866200 }, "geoNote": "From the sanctuary's own GPS (S33 55 32.85, E19 51 58.32). The OpenStreetMap point was about 350 m away.", "note": "Refuge for rescued donkeys on the road between Robertson and McGregor, with guided visits.", "days": "Thu–Sun", "suggestedTime": "14:30", "featured": false }
+  "goodFor": [
+    "Families",
+    "Kids",
+    "Animal lovers"
   ],
-  "featuredStops": { "max": 2, "entries": [] },
+  "heroImage": {
+    "src": "/assets/routes/family-day-out/placeholder-hero.webp",
+    "alt": "Illustration of a river through the vineyards",
+    "placeholder": true
+  },
+  "stops": [
+    {
+      "name": "Robertson Horse Adventures",
+      "town": "Robertson",
+      "type": "Horse riding",
+      "businessSlug": null,
+      "geo": {
+        "lat": -33.828884,
+        "lng": 19.903467
+      },
+      "note": "Horse trails through vineyards and along the Breede River, pony rides for young children and carriage rides.",
+      "suggestedTime": "09:30",
+      "featured": false,
+      "website": "https://www.robertsonhorseadventures.co.za/",
+      "address": "Klipdrift Farm, Robertson",
+      "addressSource": "its website and Google Business listing"
+    },
+    {
+      "name": "Viljoensdrift river cruise (Uncle Ben 2)",
+      "town": "Robertson",
+      "type": "River cruise",
+      "businessSlug": null,
+      "geo": {
+        "lat": -33.868853,
+        "lng": 19.986217
+      },
+      "note": "Flat-bottomed river boat on the Breede River. Booking essential; check in before departure.",
+      "days": "Daily, booking essential",
+      "suggestedTime": "13:00",
+      "featured": false,
+      "website": "https://www.viljoensdrift.co.za/",
+      "address": "R317, between Robertson and Bonnievale",
+      "addressSource": "Bonnievale tourism listing"
+    },
+    {
+      "name": "Eseltjiesrus Donkey Sanctuary",
+      "town": "Near McGregor",
+      "type": "Animal sanctuary",
+      "businessSlug": null,
+      "geo": {
+        "lat": -33.925792,
+        "lng": 19.8662
+      },
+      "geoNote": "From the sanctuary's own GPS (S33 55 32.85, E19 51 58.32). The OpenStreetMap point was about 350 m away.",
+      "note": "Refuge for rescued donkeys on the road between Robertson and McGregor, with guided visits.",
+      "days": "Thu–Sun",
+      "suggestedTime": "14:30",
+      "featured": false,
+      "website": "https://www.donkeysanctuary.co.za/",
+      "address": "Langverwagten Road, McGregor",
+      "addressSource": "Google Business listing"
+    }
+  ],
+  "featuredStops": {
+    "max": 2,
+    "entries": []
+  },
   "tips": [],
-  "crossTown": [ { "town": "McGregor", "site": "https://visitmcgregor.co.za" } ],
-  "sources": ["https://whatsonincapetown.com/6-kid-friendly-adventures-in-robertson/", "https://viljoensdrift.co.za/river/", "https://donkeysanctuary.co.za/how-you-can-help/come-and-visit-us"]
+  "crossTown": [
+    {
+      "town": "McGregor",
+      "site": "https://visitmcgregor.co.za"
+    }
+  ],
+  "sources": [
+    "https://whatsonincapetown.com/6-kid-friendly-adventures-in-robertson/",
+    "https://viljoensdrift.co.za/river/",
+    "https://donkeysanctuary.co.za/how-you-can-help/come-and-visit-us"
+  ]
 }

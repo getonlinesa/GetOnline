@@ -11,7 +11,7 @@
  ],
  "heroImage": {
   "src": "/assets/routes/tractor-trip-day/placeholder-hero.webp",
-  "alt": "Placeholder artwork of a farm below the mountains",
+  "alt": "Illustration of a farm below the mountains",
   "placeholder": true
  },
  "stops": [
@@ -26,16 +26,27 @@
    "featured": false
   },
   {
-   "name": "Montagu Tractor Trip, Protea Farm", "photo": {"src": "/assets/routes/tractor-trip-day/stop-tractor-trip.webp", "alt": "A tractor pulling a trailer of visitors high above the Montagu valley", "credit": "South African Tourism, CC BY 2.0", "creditUrl": "https://commons.wikimedia.org/wiki/File:Tractor_Ride_Montagu_-_Cape_Town,_South_Africa_(3881566758).jpg"},
+   "name": "Montagu Tractor Trip, Protea Farm",
+   "photo": {
+    "src": "/assets/routes/tractor-trip-day/stop-tractor-trip.webp",
+    "alt": "A tractor pulling a trailer of visitors high above the Montagu valley",
+    "credit": "South African Tourism, CC BY 2.0",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Tractor_Ride_Montagu_-_Cape_Town,_South_Africa_(3881566758).jpg"
+   },
    "town": "Koo Valley, Montagu",
    "type": "Tractor trip",
    "businessSlug": null,
-   "geo": null,
-   "geoTodo": "TODO: Protea Farm is in the Koo Valley, about 29 km from Montagu. The listing's coordinates point at Montagu town centre, so they were not used. Look up the farm on Google Maps.",
+   "geo": {
+    "lat": -33.702764,
+    "lng": 19.881616
+   },
    "note": "Tractor ride up the Langeberg to about 1 500 m, with views over the Koo Valley and the Robertson valley.",
    "days": "Wed & Sat, booking essential",
    "suggestedTime": "10:00",
-   "featured": false
+   "featured": false,
+   "website": "https://www.proteafarm.co.za/",
+   "address": "Protea Farm, Koo Valley, about 29 km from Montagu",
+   "addressSource": "Google Business listing and the farm website"
   },
   {
    "name": "Avalon Springs",
@@ -48,7 +59,10 @@
    },
    "note": "Hot springs resort in Montagu, a good place to end the day.",
    "suggestedTime": "14:30",
-   "featured": false
+   "featured": false,
+   "website": "https://www.avalonsprings.co.za/",
+   "address": "Uitvlucht Street, Montagu",
+   "addressSource": "Google Business listing"
   }
  ],
  "featuredStops": {

@@ -11,12 +11,18 @@
  ],
  "heroImage": {
   "src": "/assets/routes/route-62-to-robertson/placeholder-hero.webp",
-  "alt": "Placeholder artwork of a road through the mountains",
+  "alt": "Illustration of a road through the mountains",
   "placeholder": true
  },
  "stops": [
   {
-   "name": "Montagu", "photo": {"src": "/assets/routes/route-62-to-robertson/stop-montagu.webp", "alt": "Whitewashed Victorian houses on the main road in Montagu, with the mountains behind", "credit": "Chris Eason, CC BY 2.0", "creditUrl": "https://commons.wikimedia.org/wiki/File:Montagu_architecture.jpg"},
+   "name": "Montagu",
+   "photo": {
+    "src": "/assets/routes/route-62-to-robertson/stop-montagu.webp",
+    "alt": "Whitewashed Victorian houses on the main road in Montagu, with the mountains behind",
+    "credit": "Chris Eason, CC BY 2.0",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Montagu_architecture.jpg"
+   },
    "town": "Montagu",
    "type": "Town",
    "businessSlug": null,
@@ -29,7 +35,13 @@
    "featured": false
   },
   {
-   "name": "Cogmanskloof Pass, tunnel and Fort Sidney ruins", "photo": {"src": "/assets/routes/route-62-to-robertson/stop-cogmanskloof-tunnel.webp", "alt": "The Cogmanskloof road tunnel through red rock, with the Fort Sidney ruins on the cliff above", "credit": "Col André Kritzinger, CC BY-SA 3.0", "creditUrl": "https://commons.wikimedia.org/wiki/File:Cogmanskloof_Tunnel,_Montagu.jpg"},
+   "name": "Cogmanskloof Pass, tunnel and Fort Sidney ruins",
+   "photo": {
+    "src": "/assets/routes/route-62-to-robertson/stop-cogmanskloof-tunnel.webp",
+    "alt": "The Cogmanskloof road tunnel through red rock, with the Fort Sidney ruins on the cliff above",
+    "credit": "Col André Kritzinger, CC BY-SA 3.0",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Cogmanskloof_Tunnel,_Montagu.jpg"
+   },
    "town": "Between Montagu and Ashton",
    "type": "Mountain pass",
    "businessSlug": null,
@@ -42,7 +54,13 @@
    "featured": false
   },
   {
-   "name": "Ashton", "photo": {"src": "/assets/routes/route-62-to-robertson/stop-ashton.webp", "alt": "A restored black steam locomotive on display beside the main street in Ashton", "credit": "South African Tourism, CC BY 2.0", "creditUrl": "https://commons.wikimedia.org/wiki/File:Locomotive_-_Ashton_-_Western_Cape,_South_Africa_(3880731745).jpg"},
+   "name": "Ashton",
+   "photo": {
+    "src": "/assets/routes/route-62-to-robertson/stop-ashton.webp",
+    "alt": "A restored black steam locomotive on display beside the main street in Ashton",
+    "credit": "South African Tourism, CC BY 2.0",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Locomotive_-_Ashton_-_Western_Cape,_South_Africa_(3880731745).jpg"
+   },
    "town": "Ashton",
    "type": "Town",
    "businessSlug": null,
@@ -55,7 +73,13 @@
    "featured": false
   },
   {
-   "name": "Robertson Museum", "photo": {"src": "/assets/routes/route-62-to-robertson/stop-robertson-museum.webp", "alt": "Druid's Lodge, the thatched 1860 house of the Robertson Museum, under flowering jacarandas on a street corner", "credit": "A3alb, CC BY-SA 4.0", "creditUrl": "https://commons.wikimedia.org/wiki/File:Druid's_Lodge,_Robertson_Museum._Built_in_1860._06.jpg"},
+   "name": "Robertson Museum",
+   "photo": {
+    "src": "/assets/routes/route-62-to-robertson/stop-robertson-museum.webp",
+    "alt": "Druid's Lodge, the thatched 1860 house of the Robertson Museum, under flowering jacarandas on a street corner",
+    "credit": "A3alb, CC BY-SA 4.0",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Druid's_Lodge,_Robertson_Museum._Built_in_1860._06.jpg"
+   },
    "town": "Robertson",
    "type": "Museum",
    "businessSlug": null,
@@ -66,12 +90,41 @@
    "geoNote": "From the museum's map listing (50 Paul Kruger St). Check on Google Maps before going live.",
    "note": "Local history museum on Paul Kruger Street in Robertson.",
    "suggestedTime": "11:30",
-   "featured": false
+   "featured": false,
+   "website": "https://robertsonmuseum.wordpress.com/",
+   "address": "Corner of Paul Kruger and Le Roux Streets, Robertson",
+   "addressSource": "museum website"
+  },
+  {
+   "name": "Wildman Hunting & Outdoor",
+   "town": "Robertson",
+   "type": "Outdoor shop",
+   "businessSlug": null,
+   "geo": {
+    "lat": -33.81066,
+    "lng": 19.881192
+   },
+   "address": "8 Voortrekker Street, Robertson",
+   "note": "Ending the drive in Robertson? This site's sponsor has hats, camping gear and fishing tackle for the rest of your trip, a few streets from the museum.",
+   "suggestedTime": "12:15",
+   "featured": true,
+   "days": "Mon to Fri 09:00 to 17:00, Sat 09:00 to 14:00, closed Sun",
+   "website": "https://visitrobertson.co.za/wildman-hunting-outdoor/",
+   "photo": {
+    "src": "/assets/img/wildman/shop-front.webp",
+    "alt": "The black Wildman Hunting & Outdoor shopfront in Robertson",
+    "credit": "Wildman Hunting & Outdoor"
+   }
   }
  ],
  "featuredStops": {
   "max": 2,
-  "entries": []
+  "entries": [
+   {
+    "name": "Wildman Hunting & Outdoor",
+    "until": "2027-03-31"
+   }
+  ]
  },
  "tips": [],
  "crossTown": [

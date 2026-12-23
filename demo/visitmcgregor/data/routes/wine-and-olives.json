@@ -10,7 +10,7 @@
  ],
  "heroImage": {
   "src": "/assets/routes/wine-and-olives/placeholder-hero.webp",
-  "alt": "Placeholder artwork of olive trees and vines below the mountains",
+  "alt": "Illustration of olive trees and vines below the mountains",
   "placeholder": true
  },
  "stops": [
@@ -34,7 +34,8 @@
    "geoTodo": "TODO: olive estate near McGregor. Look up on Google Maps.",
    "note": "An olive farm with grove walks, olive tastings and farm meals. Visits by appointment.",
    "days": "Mon–Sat, by appointment",
-   "suggestedTime": "11:30"
+   "suggestedTime": "11:30",
+   "website": "https://rhebokskraalolives.co.za/"
   },
   {
    "businessSlug": "sample-business-mountain-view-cellar",

@@ -194,13 +194,13 @@
     "heroTitle": "Visit Montagu: hot springs and kloof country",
     "heroIntro": "Through the Cogmanskloof tunnel to old streets, warm springs and red rock. Find where to eat, stay and play, then plan your day in a few taps.",
     "about": [
-      "SAMPLE text. Montagu sits at the eastern end of Cogmanskloof, where Route 62 squeezes through the Langeberg and opens into a valley of orchards, vineyards and folded rock.",
-      "Walk the old streets, soak in the hot springs or head into the kloofs for a climb or a hike. This paragraph is placeholder copy to be replaced with the town's own story."
+      "Montagu sits at the eastern end of Cogmanskloof, where Route 62 squeezes through the Langeberg and opens into a valley of orchards, vineyards and folded red rock. It was founded in 1851 and named after John Montagu, the Cape's Colonial Secretary.",
+      "Come for the hot springs and stay for the rest: old houses on Long Street, some of the country's best-known climbing cliffs, fruit from the Koo valley and a glass of Montagu muscadel to end the day."
     ],
     "thingsDescription": "Hot springs, hiking and climbing, history and places to visit in and around Montagu.",
     "thingsIntro": [
-      "SAMPLE text. Montagu is a Route 62 town on the far side of Cogmanskloof, known for its hot springs, its climbing cliffs and a centre full of old houses.",
-      "Plan a slow day in town or a busy one in the mountains. This paragraph is placeholder copy to be replaced with the town's own story."
+      "Montagu is a Route 62 town on the far side of Cogmanskloof, known for its hot springs, its climbing cliffs and a town centre full of 19th-century houses.",
+      "Plan a slow day in town or a busy one in the mountains. Here are the springs, the outdoors and the town's story."
     ],
     "thingsSections": [
       {
@@ -208,7 +208,7 @@
         "title": "Hot springs",
         "image": "/assets/img/river-0.svg",
         "paragraphs": [
-          "SAMPLE text. Warm water rises in the kloof just outside town. Spend a morning in the pools, or walk there along the river.",
+          "Warm mineral water rises in the kloof just outside town, and the springs have drawn bathers since they were formally opened up in 1873. Avalon Springs, the resort there today, says the water comes out at 43 °C.",
           "Check opening times and day-visitor rules before you go."
         ],
         "link": {
@@ -221,7 +221,8 @@
         "title": "Hiking and climbing",
         "image": "/assets/img/outdoors-3.svg",
         "paragraphs": [
-          "SAMPLE text. Trails climb into the Langeberg from the edge of town, and the folded sandstone cliffs draw climbers all year. Go with a guide if you are new to it."
+          "Bloupunt peak, 1,266 m, looks down on the village, and several hiking trails start from town. The folded sandstone makes Montagu one of South Africa's main rock-climbing venues, with crags like the Steeple and Legoland.",
+          "Lover's Walk, the path through the kloof to the springs, was rebuilt after the 1981 flood. Check that trails are open before you set out, and go with a guide if climbing is new to you."
         ]
       },
       {
@@ -229,7 +230,9 @@
         "title": "History",
         "image": "/assets/img/history-4.svg",
         "paragraphs": [
-          "SAMPLE text. A short story of the town's older streets and buildings, and the people who shaped them. To be written with a local historian or the museum."
+          "Montagu was founded in 1851 on the farm Uitvlucht and named after John Montagu, Colonial Secretary of the Cape. Getting in from Ashton meant a wagon track along the Kingna River, which flooded often.",
+          "Thomas Bain changed that. In 1873 his team started blasting a road and a short tunnel through Cogmanskloof, and the job took about four years. During the Anglo-Boer War, British troops built Fort Sidney on the rock above the tunnel, and its ruins are still there.",
+          "Long Street holds many of the town's heritage houses. Joubert House at No. 25, from the 1850s, is the oldest house in town, and the Montagu Museum at No. 41 fills the old Mission Church of 1907."
         ]
       }
     ]

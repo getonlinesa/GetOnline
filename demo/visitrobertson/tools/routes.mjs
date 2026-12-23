@@ -5,8 +5,8 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 
-const ROUTE_KEYS = new Set(['slug', 'title', 'seoTitle', 'intro', 'description', 'goodFor', 'heroImage', 'stops', 'featuredStops', 'tips', 'crossTown', 'sources', '$comment']);
-const STOP_KEYS = new Set(['name', 'town', 'type', 'businessSlug', 'geo', 'geoTodo', 'geoNote', 'note', 'suggestedTime', 'featured', 'days', 'photo', '$comment']);
+const ROUTE_KEYS = new Set(['slug', 'title', 'seoTitle', 'intro', 'description', 'goodFor', 'heroImage', 'stops', 'featuredStops', 'tips', 'crossTown', 'sources', 'sponsor', '$comment']);
+const STOP_KEYS = new Set(['name', 'town', 'type', 'businessSlug', 'geo', 'geoTodo', 'geoNote', 'note', 'suggestedTime', 'featured', 'days', 'photo', 'website', 'address', 'addressSource', '$comment']);
 
 export const slugify = (s) => String(s).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
 // Stops without a business page get a catalogue id of their own, the same in every route.
@@ -58,6 +58,7 @@ export function validateRoute(r, file, { site, businesses, fail, warn }) {
       if (!s.photo.alt) fail(at, '"photo" needs "alt" text describing the picture.');
       if (!s.photo.credit && !s.photo.illustration) fail(at, '"photo" needs "credit" (who took it, and the licence if it is not yours). Only use photos you have the right to use.');
     }
+    if (s.website && !/^https:\/\/[^\s"<>]+$/.test(s.website)) fail(at, '"website" must be a full https:// address.');
     if (s.businessSlug && !businesses.has(s.businessSlug)) fail(at, `businessSlug "${s.businessSlug}" has no file in data/businesses/.`);
     const id = stopId(s);
     if (seen.has(id)) fail(at, 'this stop is in the route twice.');
@@ -71,6 +72,11 @@ export function validateRoute(r, file, { site, businesses, fail, warn }) {
       if (!e?.until || e.until >= site._today) featured++;
     }
   });
+  if (r.sponsor) {
+    if (!r.sponsor.name || !r.sponsor.logo || !r.sponsor.line) fail(where, '"sponsor" needs "name", "logo" and "line".');
+    else if (!existsSync(join(site._root, r.sponsor.logo.replace(/^\//, '')))) fail(where, `sponsor logo not found: ${r.sponsor.logo}.`);
+    if (r.sponsor.until && !/^\d{4}-\d{2}-\d{2}$/.test(r.sponsor.until)) fail(where, 'sponsor "until" must be like 2027-03-31.');
+  }
   if (featured > limit) fail(where, `${featured} featured stops are live; the most allowed is ${limit}.`);
   const times = (r.stops || []).map((s) => s?.suggestedTime).filter(Boolean);
   if (times.some((t, i) => i && t < times[i - 1])) warn(where, 'suggested times are out of order.');
@@ -105,7 +111,7 @@ function stopPhotoHtml(s, name, root) {
   const p = s._photo && !s._photo.placeholder ? s._photo : null;
   const art = `<img src="${root}assets/img/stops/${esc(s.id)}.svg" alt="" width="800" height="600" loading="lazy">`;
   if (!p) return `<figure class="rt-stop-photo" aria-hidden="true">${art}</figure>`;
-  return `<figure class="rt-stop-photo rt-flip"><button type="button" class="rt-flip-card" data-flip aria-pressed="false" aria-label="Show a real photo of ${name}"><span class="rt-flip-face rt-flip-front">${art}<span class="rt-flip-hint" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M20 12a8 8 0 1 1-2.34-5.66" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M20 4v4.5h-4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><span class="rt-flip-face rt-flip-back"><img src="${root}${esc(p.src)}" alt="${esc(p.alt || name)}" width="800" height="600" loading="lazy"></span></button>${p.credit || p.illustration ? `<figcaption>${creditHtml(p, esc)}</figcaption>` : ''}</figure>`;
+  return `<figure class="rt-stop-photo rt-flip"><button type="button" class="rt-flip-card" data-flip aria-pressed="false" aria-label="Show a real photo of ${name}"><span class="rt-flip-face rt-flip-front">${art}<span class="rt-flip-hint" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M20 12a8 8 0 1 1-2.34-5.66" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M20 4v4.5h-4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><span class="rt-flip-face rt-flip-back"><img src="${root}${esc(p.src)}" alt="${p.alt ? esc(p.alt) : name}" width="800" height="600" loading="lazy"></span></button>${p.credit || p.illustration ? `<figcaption>${creditHtml(p, esc)}</figcaption>` : ''}</figure>`;
 }
 export function prepareRoute(r, { site, businessBySlug }) {
   const entries = r.featuredStops?.entries || [];
@@ -154,7 +160,7 @@ export function placeEntries(routes, site) {
     for (const s of r._stops) {
       if (s.businessSlug || out[s.id]) continue;
       out[s.id] = {
-        name: s.name, type: s.type || 'Place', address: s.town, phone: '',
+        name: s.name, type: s.type || 'Place', address: s.address || s.town, phone: '',
         ...(s.geo ? { lat: s.geo.lat, lng: s.geo.lng } : { mapQuery: mapsPlace(s, site) }),
         url: r._url, img: r._heroSmall, blurb: s.note || '', place: true, ...(s.days ? { when: s.days } : {}),
       };
@@ -251,7 +257,8 @@ export function routePage(r, ctx) {
             ...(s.note ? { description: s.note } : {}),
             address: { '@type': 'PostalAddress', addressLocality: s.town, addressRegion: site.region || 'Western Cape', addressCountry: 'ZA' },
             ...(s.geo ? { geo: { '@type': 'GeoCoordinates', latitude: s.geo.lat, longitude: s.geo.lng } } : {}),
-            ...(s.businessSlug ? { url: `${site.domain}/${s.businessSlug}/` } : {}),
+            ...(s.address ? { address: { '@type': 'PostalAddress', streetAddress: s.address, addressLocality: s.town, addressRegion: site.region || 'Western Cape', addressCountry: 'ZA' } } : {}),
+            ...(s.businessSlug ? { url: `${site.domain}/${s.businessSlug}/` } : s.website ? { url: s.website } : {}),
           },
         })),
       },
@@ -261,7 +268,7 @@ export function routePage(r, ctx) {
   const stops = r._stops.map((s, i) => {
     const sample = /^Sample Business/i.test(s.name);
     const name = esc(plainName(s.name));
-    const link = s.businessSlug ? `<a href="${root}${s.businessSlug}/" data-route-stop="${s.businessSlug}">${name}</a>` : name;
+    const link = s.businessSlug ? `<a href="${root}${s.businessSlug}/" data-route-stop="${s.businessSlug}">${name}</a>` : s.website ? `<a href="${esc(s.website)}" target="_blank" rel="noopener">${name}<span class="sr"> (opens their website)</span></a>` : name;
     return `<li class="rt-stop${s.featured ? ' is-featured' : ''}" data-stop="${esc(s.id)}"${s.until ? ` data-featured-until="${s.until}"` : ''}>
 <span class="rt-num" aria-hidden="true">${i + 1}</span>
 <div class="rt-stop-body">
@@ -269,9 +276,10 @@ ${s.suggestedTime ? `<p class="rt-time">${icon('clock')}<span>Suggested <time>${
 <h3>${link}${sample ? '<span class="sr"> (Sample Business)</span>' : ''}</h3>
 ${s.featured || sample ? `<p class="rt-labels">${s.featured ? `<span class="rt-featured">${icon('star')}Featured</span>` : ''}${sample ? '<span class="rt-sample">Sample Business</span>' : ''}</p>` : ''}
 <p class="meta">${esc(s.type || 'Stop')} · ${esc(s.town)}</p>
+${s.address ? `<p class="rt-addr">${icon('pin')}<span>${esc(s.address)}</span></p>` : ''}
 ${s.note ? `<p>${esc(s.note)}</p>` : ''}
 <p class="rt-check">${s.days ? `<strong>${esc(s.days)}.</strong> ` : ''}Check times with the venue.</p>
-<div class="actions"><button type="button" class="btn btn-add" data-add="${esc(s.id)}" aria-pressed="false">Add to my day</button>${s.businessSlug ? `<a class="btn btn-line" href="${root}${s.businessSlug}/" data-route-stop="${s.businessSlug}">View page</a>` : ''}</div>
+<div class="actions"><button type="button" class="btn btn-add" data-add="${esc(s.id)}" aria-pressed="false">Add to my day</button>${s.businessSlug ? `<a class="btn btn-line" href="${root}${s.businessSlug}/" data-route-stop="${s.businessSlug}">View page</a>` : s.website ? `<a class="btn btn-line" href="${esc(s.website)}" target="_blank" rel="noopener">Website</a>` : ''}</div>
 </div>
 ${stopPhotoHtml(s, name, root)}
 </li>`;
@@ -318,10 +326,11 @@ ${stopPhotoHtml(s, name, root)}
 <p class="rt-kicker">Route · ${esc(site.town)}</p>
 <h1>${esc(r.title)}</h1>
 <p class="rt-intro">${esc(r.intro)}</p>
+${r.sponsor && (!r.sponsor.until || r.sponsor.until >= site._today) ? `<aside class="rt-sponsor" aria-label="Route sponsor"><p class="rt-sponsor-tag">Route sponsor</p><a class="rt-sponsor-logo" href="${/^https:/.test(r.sponsor.href || '') ? esc(r.sponsor.href) : root + esc((r.sponsor.href || 'sponsor/').replace(/^\//, ''))}"><img src="${root}${esc(r.sponsor.logo.replace(/^\//, ''))}" alt="${esc(r.sponsor.name)} logo" width="160" height="50" loading="lazy"></a><p class="rt-sponsor-line">${esc(r.sponsor.line)}</p></aside>` : ''}
 <ul class="rt-tags" aria-label="Good for">${(r.goodFor || []).map((g) => `<li>${esc(g)}</li>`).join('')}</ul>
 <p class="rt-facts">${facts(r, esc)}</p>
 </div>
-<figure class="rt-hero-img"><img src="${root}${r._hero}" srcset="${root}${r._heroSmall} 800w, ${root}${r._hero} 1600w" sizes="(min-width: 900px) 50vw, 100vw" alt="${esc(r.heroImage.alt)}" width="1600" height="1000" fetchpriority="high">${r.heroImage.placeholder ? '<figcaption>Placeholder artwork</figcaption>' : r.heroImage.illustration ? `<figcaption>${ILLUS_TAG}</figcaption>` : r.heroImage.credit ? `<figcaption>${creditHtml({ credit: r.heroImage.credit, creditUrl: /^https:\/\//.test(r.heroImage.creditUrl || '') ? r.heroImage.creditUrl : '' }, esc)}</figcaption>` : ''}</figure>
+<figure class="rt-hero-img"><img src="${root}${r._hero}" srcset="${root}${r._heroSmall} 800w, ${root}${r._hero} 1600w" sizes="(min-width: 900px) 50vw, 100vw" alt="${esc(r.heroImage.alt)}" width="1600" height="1000" fetchpriority="high">${r.heroImage.placeholder ? '' : r.heroImage.illustration ? `<figcaption>${ILLUS_TAG}</figcaption>` : r.heroImage.credit ? `<figcaption>${creditHtml({ credit: r.heroImage.credit, creditUrl: /^https:\/\//.test(r.heroImage.creditUrl || '') ? r.heroImage.creditUrl : '' }, esc)}</figcaption>` : ''}</figure>
 </header>
 <nav class="rt-actions wrap" aria-label="Route actions">
 <button type="button" class="btn btn-gold" data-route-load="${r.slug}">Load this route</button>

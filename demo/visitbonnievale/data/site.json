@@ -193,13 +193,13 @@
   "heroTitle": "Visit Bonnievale: wine, cheese and the river",
   "heroIntro": "Vineyards and green farmland along the Breede, with mountains on both sides. Find where to taste, stay and paddle, then plan your day in a few taps.",
   "about": [
-   "SAMPLE text. Bonnievale is a farming town on the Breede River, set between the Langeberg to the north and the Riviersonderend mountains to the south. River water and a web of canals keep the valley green through the dry Karoo-edge summers.",
-   "Wine estates and cellars line the river roads, the town is known for its cheese, and the river itself is for cruising, paddling and fishing. This paragraph is placeholder copy to be replaced with the town's own story."
+   "Bonnievale is a farming town on the Breede River, between the Langeberg to the north and the Riviersonderend mountains to the south. Water from a 35 km canal, dug more than a century ago, still keeps much of the town green.",
+   "It's known as the valley of cheese and wine: estates and cellars line the river roads, the town's dairies make cheese, and the river is there for cruising, paddling and fishing."
   ],
   "thingsDescription": "Wine estates, cheese, river cruises, kayaking and fishing on the Breede River in and around Bonnievale.",
   "thingsIntro": [
-   "SAMPLE text. A Bonnievale day usually swings between the cellars and the river: a tasting in the morning, a picnic or a cruise in the afternoon, and a cheese stop on the way home.",
-   "The R317 links the town to Robertson through a string of wine farms. This paragraph is placeholder copy to be replaced with the town's own story."
+   "A Bonnievale day usually swings between the cellars and the river: a tasting in the morning, a cruise or a picnic in the afternoon, and a cheese stop on the way home.",
+   "The R317 links the town to Robertson through a string of wine farms."
   ],
   "thingsSections": [
    {
@@ -207,7 +207,7 @@
     "title": "Wine and cheese",
     "image": "/assets/routes/wine-and-cheese/hero-800.webp",
     "paragraphs": [
-     "SAMPLE text. Estates and co-operative cellars sit on both sides of the river, and Bonnievale is home to cheese makers large and small. Pair the two in one easy day.",
+     "Co-operative cellars, estates and small private producers sit on both sides of the river, and Bonnievale's two cheese factories, Parmalat and Mooivallei, make it a natural place to pair the two.",
      "Check tasting times with each venue before you go."
     ],
     "link": {
@@ -223,7 +223,7 @@
     "title": "On the Breede River",
     "image": "/assets/routes/breede-river-day/hero-800.webp",
     "paragraphs": [
-     "SAMPLE text. The Breede is slow and wide here. Take a river cruise, hire a kayak or a canoe, or find a shady bank for a picnic and a fishing rod."
+     "The Breede is slow and wide here. Take a trip on the Breede River Goose, paddle a canoe, or find a shady bank for a picnic and a fishing rod."
     ],
     "alt": "A canoe on the Breede River at Bonnievale",
     "credit": "Carosaun, CC BY-SA 4.0",
@@ -234,11 +234,21 @@
     "title": "The R317 to Robertson",
     "image": "/assets/routes/r317-goudmyn-to-robertson/hero-800.webp",
     "paragraphs": [
-     "SAMPLE text. The R317 runs west from Bonnievale to Robertson through vineyards and past well-known cellars. It makes an easy half-day drive with a stop or two along the way."
+     "The R317 runs west from Bonnievale to Robertson through vineyards and past well-known cellars. Viljoensdrift, along the way, runs one-hour river cruises; book ahead. It makes an easy half-day drive."
     ],
     "alt": "Vineyards and the river beside the road to Bonnievale",
     "credit": "Danie van der Merwe, CC BY 2.0",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Road_ashton_bonnievale.jpg"
+   },
+   {
+    "id": "history",
+    "title": "History",
+    "image": "/assets/img/history-4.svg",
+    "paragraphs": [
+     "Bonnievale grew around one determined Scot. Christopher Forrest Rigg settled here in 1900 and built a 35 km water channel that turned dry land into farms. Most of the town still draws water from his canals.",
+     "In 1902 the railway opened a halt here called Vale. At Rigg's request it became a full station in 1917 and was renamed Bonnievale. A village management board followed in 1922, and full municipal status in 1953.",
+     "Rigg's daughter, Mary Myrtle, died of meningitis in 1911, and on her deathbed asked him to build her a small church. The Myrtle Rigg Memorial Church, with a 1921 cornerstone, is said to be the only church in the world built at a child's request."
+    ]
    }
   ]
  }

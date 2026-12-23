@@ -193,13 +193,13 @@
   "heroTitle": "Visit McGregor: the village at the end of the road",
   "heroIntro": "Thatched cottages, quiet gardens and the Riviersonderend mountains on the doorstep. Find where to eat, stay and wander, then plan your day in a few taps.",
   "about": [
-   "SAMPLE text. McGregor lies at the end of the \"Road to Nowhere\", the quiet road south from Robertson that stops at the foot of the Riviersonderend mountains. The village was laid out in 1862, first as Lady Grey, and took its present name in 1906 after the Reverend Andrew McGregor.",
-   "Its long streets of whitewashed, thatched cottages, galleries and potters' studios are why many call it one of the best-kept 19th-century villages in the Cape. This paragraph is placeholder copy to be replaced with the village's own story."
+   "McGregor lies at the end of the road south from Robertson, at the foot of the Riviersonderend mountains. The tar simply stops past the village, because the pass over the mountains to Greyton was started and never finished.",
+   "That dead end kept the village small and quiet. Its whitewashed, thatched cottages make it one of the best-preserved 19th-century villages in the Cape, and today it is full of artists, potters and gardens."
   ],
   "thingsDescription": "Galleries and pottery, the Saturday market, a donkey sanctuary, nature reserves, hikes, wine and olives in and around McGregor.",
   "thingsIntro": [
-   "SAMPLE text. McGregor is a walking village: park once and spend the morning on foot between studios, cottage gardens and the church square where the Saturday market sets up.",
-   "Further out there are nature reserves, mountain trails, small wineries and olive farms. This paragraph is placeholder copy to be replaced with the village's own story."
+   "McGregor is a walking village: park once and spend the morning on foot between studios, cottage gardens and the church square, where the Saturday morning market sets up.",
+   "Further out there are nature reserves, mountain trails and small wineries."
   ],
   "thingsSections": [
    {
@@ -207,8 +207,8 @@
     "title": "Village, art and the market",
     "image": "/assets/routes/village-market-and-heritage-walk/stop-dr-church-800.webp",
     "paragraphs": [
-     "SAMPLE text. Follow the self-guided heritage walk past the old cottages, then browse the galleries and pottery studios along the main road. On Saturday mornings makers, bakers and growers set up on the church grounds on the corner of Voortrekker and Church Streets.",
-     "Check market times with McGregor Tourism before you go."
+     "Stroll Voortrekker Street past the old cottages, galleries and pottery studios. Water still runs down the streets in open furrows, and each property gets a set time to take its share from the village dam.",
+     "On Saturday mornings the village market sets up on the corner of Voortrekker and Church Streets, from 09:00 to 12:00."
     ],
     "link": {
      "label": "Browse shops and galleries",
@@ -223,8 +223,8 @@
     "title": "Donkeys, reserves and hikes",
     "image": "/assets/routes/donkeys-and-nature/hero-800.webp",
     "paragraphs": [
-     "SAMPLE text. Eseltjiesrus Donkey Sanctuary sits on the road in from Robertson. Vrolijkheid Nature Reserve has an easy trail for birders, the Kleinberg walk starts near the village, and the Boesmanskloof trail crosses the mountains to Greyton for experienced hikers.",
-     "Check opening days and trail permits with the venue before you go."
+     "Eseltjiesrus Donkey Sanctuary, on the road in from Robertson, is home to rescued donkeys and has a tea garden. Vrolijkheid Nature Reserve has short walks and bird hides, with more than 175 bird species recorded, plus the 19 km Rooikat Trail.",
+     "The Boesmanskloof trail crosses the mountains to Greyton: 14 km on foot, with a swimming hole at Oakes Falls about halfway. You need a CapeNature permit. Check opening days and trail conditions before you go."
     ],
     "alt": "McGregor village among trees, with the mountains beyond",
     "credit": "Dplanet::, CC BY 2.0",
@@ -235,7 +235,17 @@
     "title": "Wine and olives",
     "image": "/assets/img/vineyard-2.svg",
     "paragraphs": [
-     "SAMPLE text. Small cellars and olive farms dot the valley around the village. Most are quiet, family-run places: book ahead, and ask about tastings and farm walks."
+     "Small cellars and olive groves dot the valley around the village, among them McGregor Winery, Tanagra and Lord's, all on the Robertson wine route. Book ahead and ask about tastings."
+    ]
+   },
+   {
+    "id": "history",
+    "title": "History",
+    "image": "/assets/img/history-4.svg",
+    "paragraphs": [
+     "Farmers settled here in the late 1700s. In 1861 the village of Lady Grey was laid out, and it was proclaimed in 1862 with generous plots of about 2.5 ha each.",
+     "There was already a Lady Grey in the Eastern Cape, so in the early 1900s the village took the name of Rev Andrew McGregor, Dutch Reformed minister in Robertson for 40 years. His great-grandson Chris McGregor went on to become a well-known jazz musician.",
+     "The road over the mountains to Greyton was started from both ends in the 1800s and tried again in the 1920s, but never finished. The McGregor Museum on Voortrekker Street tells the story."
     ]
    }
   ]

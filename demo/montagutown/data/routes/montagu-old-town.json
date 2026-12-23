@@ -11,20 +11,31 @@
  ],
  "heroImage": {
   "src": "/assets/routes/montagu-old-town/placeholder-hero.webp",
-  "alt": "Placeholder artwork of an old town house below the mountains",
+  "alt": "Illustration of an old town house below the mountains",
   "placeholder": true
  },
  "stops": [
   {
-   "name": "Joubert House", "photo": {"src": "/assets/routes/montagu-old-town/stop-joubert-house.webp", "alt": "Joubert House, a long whitewashed thatched cottage behind tall cypress trees, with the mountains behind", "credit": "A3alb, CC BY-SA 3.0", "creditUrl": "https://commons.wikimedia.org/wiki/File:Joubert_House,_Long_Street,_Montagu._1853._Believed_to_be_the_oldest_dwelling_in_Montagu._01.jpg"},
+   "name": "Joubert House",
+   "photo": {
+    "src": "/assets/routes/montagu-old-town/stop-joubert-house.webp",
+    "alt": "Joubert House, a long whitewashed thatched cottage behind tall cypress trees, with the mountains behind",
+    "credit": "A3alb, CC BY-SA 3.0",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Joubert_House,_Long_Street,_Montagu._1853._Believed_to_be_the_oldest_dwelling_in_Montagu._01.jpg"
+   },
    "town": "Montagu",
    "type": "Museum",
    "businessSlug": null,
-   "geo": null,
-   "geoTodo": "TODO: part of the Montagu Museum complex. Look up the house on Google Maps.",
+   "geo": {
+    "lat": -33.789508,
+    "lng": 20.11841
+   },
    "note": "Built in 1853 and part of the Montagu Museum; shows rural life in the 1850s.",
    "suggestedTime": "09:30",
-   "featured": false
+   "featured": false,
+   "website": "https://montagumuseum.co.za/",
+   "address": "25 Long Street, Montagu",
+   "addressSource": "Google Business listing"
   },
   {
    "name": "Indigenous Medicinal Plant Garden",
@@ -35,18 +46,31 @@
    "geoTodo": "TODO: directly behind Joubert House. Use the same pin once Joubert House is confirmed.",
    "note": "A garden of indigenous medicinal plants directly behind Joubert House.",
    "suggestedTime": "10:30",
-   "featured": false
+   "featured": false,
+   "website": "https://montagumuseum.co.za/",
+   "address": "Joubert House, 25 Long Street, Montagu"
   },
   {
-   "name": "Old Mission Church", "photo": {"src": "/assets/routes/montagu-old-town/stop-old-mission-church.webp", "alt": "The white gabled Old Mission Church on Long Street, between two tall cypress trees", "credit": "A3alb, CC BY-SA 3.0", "creditUrl": "https://commons.wikimedia.org/wiki/File:Old_Mission_Church._Montagu_Museum,_1907._Long_Street,_Montagu._12.jpg"},
+   "name": "Old Mission Church",
+   "photo": {
+    "src": "/assets/routes/montagu-old-town/stop-old-mission-church.webp",
+    "alt": "The white gabled Old Mission Church on Long Street, between two tall cypress trees",
+    "credit": "A3alb, CC BY-SA 3.0",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Old_Mission_Church._Montagu_Museum,_1907._Long_Street,_Montagu._12.jpg"
+   },
    "town": "Montagu",
    "type": "Museum",
    "businessSlug": null,
-   "geo": null,
-   "geoTodo": "TODO: part of the Montagu Museum complex. Look up on Google Maps.",
+   "geo": {
+    "lat": -33.78896,
+    "lng": 20.120752
+   },
    "note": "A neo-Gothic church from 1907, a museum since 1975 and now a historical research centre.",
    "suggestedTime": "11:15",
-   "featured": false
+   "featured": false,
+   "website": "https://montagumuseum.co.za/",
+   "address": "41 Long Street, Montagu",
+   "addressSource": "Google Business listing"
   },
   {
    "name": "Sample Business: Bath Street Bistro",

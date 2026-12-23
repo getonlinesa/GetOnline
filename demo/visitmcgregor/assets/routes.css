@@ -129,3 +129,12 @@
 .rt-flip-card[aria-pressed=true] .rt-flip-back{transform:rotateY(0)}
 @media(hover:hover){.rt-flip-card[aria-pressed=true]:hover .rt-flip-front{transform:rotateY(0)}.rt-flip-card[aria-pressed=true]:hover .rt-flip-back{transform:rotateY(180deg)}}
 @media(prefers-reduced-motion:reduce){.rt-flip-face{transition:opacity .3s;transform:none!important}.rt-flip-back{opacity:0}.rt-flip-card[aria-pressed=true] .rt-flip-back{opacity:1}@media(hover:hover){.rt-flip-card:hover .rt-flip-back{opacity:1}}}
+
+/* Stop address, and the route sponsor box under the route intro */
+.rt-addr{display:flex;gap:.35rem;align-items:flex-start;font-size:.9rem;color:var(--muted);margin:.1rem 0 .4rem}
+.rt-addr .ic{width:1em;height:1em;flex:none;margin-top:.2em}
+.rt-sponsor{display:grid;grid-template-columns:auto 1fr;gap:.35rem .9rem;align-items:center;margin:1rem 0;padding:.75rem .9rem;border-radius:12px;background:var(--surface);border:2px solid var(--highlight)}
+.rt-sponsor-tag{grid-column:1/-1;margin:0;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.rt-sponsor-logo img{display:block;width:140px;height:auto;border-radius:6px;background:#1c1c1c}
+.rt-sponsor-line{margin:0;font-weight:600}
+@media(max-width:420px){.rt-sponsor{grid-template-columns:1fr}.rt-sponsor-logo img{width:130px}}

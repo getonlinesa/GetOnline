@@ -29,7 +29,10 @@
    },
    "note": "A sanctuary for rescued donkeys, with a coffee shop and a bookshop.",
    "days": "Thu–Sun",
-   "suggestedTime": "10:00"
+   "suggestedTime": "10:00",
+   "website": "https://www.donkeysanctuary.co.za/",
+   "address": "Langverwagten Road, McGregor",
+   "addressSource": "Google Business listing"
   },
   {
    "businessSlug": null,
@@ -42,7 +45,10 @@
     "lng": 19.878272
    },
    "note": "A reserve about 5 km outside the village with an easy 8 km trail and good birding.",
-   "suggestedTime": "11:30"
+   "suggestedTime": "11:30",
+   "website": "https://www.capenature.co.za/reserves/vrolijkheid-nature-reserve",
+   "address": "Langverwagten Road, between Robertson and McGregor",
+   "addressSource": "Google Business listing"
   },
   {
    "businessSlug": "sample-business-village-tearoom",
@@ -63,5 +69,12 @@
  "sources": [
   "https://www.robertsonr62.com/mcgregor",
   "https://tourismmcgregor.co.za/"
- ]
+ ],
+ "sponsor": {
+  "name": "Wildman Hunting & Outdoor",
+  "logo": "/assets/img/patron.png",
+  "line": "Heading for the trails? Wildman Hunting & Outdoor in Robertson, about 20 minutes up the road, has the hats and outdoor kit.",
+  "href": "sponsor/",
+  "until": "2027-03-31"
+ }
 }
