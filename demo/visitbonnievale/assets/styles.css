@@ -420,3 +420,4 @@ body.biz-page .event-float{display:none}
 /* room for the floating button above page titles */
 body:has(.list-float) .page-head{padding-top:4.4rem}
 @media(max-width:520px){body:has(.list-float) .page-head{padding-top:3.4rem}}
+body.biz-page:has(.list-float) #main{padding-top:2.4rem}
