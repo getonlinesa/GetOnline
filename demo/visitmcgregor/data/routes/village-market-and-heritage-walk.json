@@ -28,7 +28,7 @@
     "lng": 19.827446
    },
    "note": "Makers, bakers and growers on the church grounds on Saturday mornings.",
-   "days": "Sat",
+   "days": "Sat 09:00 to 12:00",
    "suggestedTime": "09:00",
    "photo": {
     "src": "/assets/routes/village-market-and-heritage-walk/stop-dr-church.webp",
@@ -36,8 +36,9 @@
     "credit": "A3alb, CC BY-SA 3.0",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Dutch_Reformed_Church,_McGregor._Corner_of_Church_and_Voortrekker_Streets._01.JPG"
    },
-   "address": "Behind the NG Kerk church hall, Church Street, McGregor",
-   "addressSource": "Getaway magazine and the church's map listing"
+   "address": "Corner of Voortrekker and Church Streets, McGregor",
+   "addressSource": "McGregor Tourism",
+   "website": "https://tourismmcgregor.co.za/listing/mcgregor-village-market-every-saturday/"
   },
   {
    "businessSlug": null,
@@ -54,7 +55,8 @@
     "alt": "A long whitewashed cottage with a thatched roof and a stoep on Voortrekker Street, McGregor, in 1988",
     "credit": "Janek Szymanowski, CC BY-SA 3.0",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:9_2_080_0002-317-Thatch_Cottage-44_Voortrekker_st-McGregor-s.jpg"
-   }
+   },
+   "website": "https://voicemap.me/tour/cape-winelands/a-walk-in-old-mcgregor-its-heart-and-history"
   },
   {
    "businessSlug": "sample-business-village-pottery",

@@ -97,13 +97,15 @@
       "type": "Wine cellar",
       "businessSlug": null,
       "geo": {
-        "lat": -33.808563,
-        "lng": 19.876143
+        "lat": -33.81066,
+        "lng": 19.881192
       },
       "note": "The town's long-standing cellar, close to the centre of Robertson.",
       "suggestedTime": "15:15",
       "featured": false,
-      "website": "https://www.robertsonwinery.co.za/"
+      "website": "https://www.robertsonwinery.co.za/",
+      "address": "8 Voortrekker Street, Robertson",
+      "addressSource": "Francois (same premises as Wildman)"
     },
     {
       "name": "Viljoensdrift",

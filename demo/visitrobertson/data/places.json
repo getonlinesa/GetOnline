@@ -3,7 +3,7 @@
   "id": "robertson-museum",
   "name": "Robertson Museum",
   "type": "Museum",
-  "address": "50 Paul Kruger Street, Robertson",
+  "address": "Corner of Paul Kruger and Le Roux Streets, Robertson",
   "geo": {
    "lat": -33.800198,
    "lng": 19.885723
