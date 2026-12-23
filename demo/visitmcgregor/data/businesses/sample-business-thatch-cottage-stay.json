@@ -2,7 +2,7 @@
  "slug": "sample-business-thatch-cottage-stay",
  "name": "Sample Business: Thatch Cottage Stay",
  "category": "Stay",
- "pets": {"allowed": true, "dogs": true, "cats": false, "enclosedYard": true, "sizeLimit": "Sample: small dogs only", "maxPets": 1, "fee": "Sample: R100 per night", "notes": "Sample pet rules. Dogs may not be left alone in the cottage.", "sample": true},
+ "pets": {"allowed": true, "dogs": true, "cats": false, "enclosedYard": true, "sizeLimit": "small dogs only", "maxPets": 1, "fee": "R100 per night", "notes": "Sample pet rules. Dogs may not be left alone in the cottage.", "sample": true},
  "tagline": "A restored thatched cottage with a garden and mountain views.",
  "about": "Sample text. Three rooms in a whitewashed cottage on a quiet village street, with a rose garden, a pool and the mountains at the end of the road. Replace this with the business's own words.",
  "services": [
