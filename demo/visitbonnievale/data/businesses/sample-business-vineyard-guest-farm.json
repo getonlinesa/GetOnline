@@ -2,6 +2,7 @@
  "slug": "sample-business-vineyard-guest-farm",
  "name": "Sample Business: Vineyard Guest Farm",
  "category": "Stay",
+ "pets": {"allowed": false, "notes": "Sample: no pets, but assistance dogs are welcome.", "sample": true},
  "tagline": "Farm rooms among the vines.",
  "about": "Sample text. Rooms on a working wine farm, a short drive from town. Replace this with the business's own words.",
  "services": [

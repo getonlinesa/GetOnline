@@ -2,6 +2,7 @@
   "slug": "sample-business-rose-cottage",
   "name": "Sample Business: Rose Cottage Guesthouse",
   "category": "Stay",
+  "pets": {"allowed": true, "dogs": true, "cats": false, "enclosedYard": true, "sizeLimit": "small and medium dogs", "maxPets": 2, "fee": "R100 per pet per night", "notes": "Sample pet rules. Dogs stay off beds and couches. Please bring their own bedding.", "sample": true},
   "tagline": "Quiet garden rooms a short walk from town.",
   "about": "Sample text. Four garden rooms around an old rose garden, five minutes' walk from the main road. Breakfast is served on the stoep, and the hosts know every cellar door in the valley. Replace this with the business's own words.",
   "services": ["Sample breakfast on the stoep", "Sample secure off-street parking", "Sample wine route planning", "Sample airport shuttle on request"],

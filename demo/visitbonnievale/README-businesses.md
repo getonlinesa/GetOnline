@@ -43,6 +43,13 @@ Town settings (name, domain, logo letter and colours, sponsor, menu, tracking an
 Each item is `{ "name": "...", "note": "...", "price": "..." }`. Also optional on every page: `highlights` (3 short
 selling points), `quote` (pull quote; the tagline is used if missing), `social.facebook`, `social.instagram`, `priceRange`.
 
+### Pet-friendly stays
+Stay listings can say whether pets are welcome with `pets`:
+`"pets": { "allowed": true, "dogs": true, "cats": false, "enclosedYard": true, "sizeLimit": "small and medium dogs", "maxPets": 2, "fee": "R100 per pet per night", "notes": "Dogs stay off the beds." }`.
+Only `allowed` is required. With `allowed: true` the stay gets a "Pet-friendly" tag on its card, a "Pet-friendly stay" section on its page,
+a place on `/pet-friendly/` and in the directory's "Pet-friendly stays" filter (`/directory/?cat=Pets`). With `allowed: false` its page says no pets.
+`"sample": true` marks made-up sample details; remove it when the real stay's own rules are filled in.
+
 ### Booking
 `booking.methods` can hold `whatsapp` (default: a small form, then WhatsApp opens with the message filled in),
 `email` (same form, sent by email: needs the booking endpoint below) and `external` (a "Book online" button to
