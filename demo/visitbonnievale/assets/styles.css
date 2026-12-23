@@ -443,4 +443,4 @@ body.biz-page:has(.list-float) #main{padding-top:2.4rem}
 .find-store{display:grid;grid-template-columns:16fr 9fr;gap:.9rem;margin:1rem 0;max-width:860px}
 .find-store figure:first-child img{aspect-ratio:4/3}
 .find-store figure:last-child img{aspect-ratio:3/4}
-@media(max-width:520px){.store-gallery{grid-template-columns:1fr 1fr;gap:.6rem}.store-gallery figcaption,.find-store figcaption{font-size:.78rem}.find-store{gap:.6rem}}
+@media(max-width:520px){.store-gallery{grid-template-columns:1fr 1fr;gap:.6rem}.store-gallery figure:first-child{grid-column:1/-1}.store-gallery figcaption,.find-store figcaption{font-size:.78rem}.find-store{gap:.6rem}}
