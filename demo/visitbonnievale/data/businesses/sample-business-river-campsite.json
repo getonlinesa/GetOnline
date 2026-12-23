@@ -2,6 +2,7 @@
  "slug": "sample-business-river-campsite",
  "name": "Sample Business: River Campsite",
  "category": "Stay",
+ "pets": {"allowed": true, "dogs": true, "cats": false, "enclosedYard": false, "sizeLimit": "Sample: any size", "maxPets": 2, "fee": "Sample: R40 per pet per night", "notes": "Sample pet rules. Dogs on a lead near the river and other campers.", "sample": true},
  "tagline": "Shady camping on the Breede.",
  "about": "Sample text. Grassy sites under the trees beside the river, with a slipway for canoes. Replace this with the business's own words.",
  "services": [

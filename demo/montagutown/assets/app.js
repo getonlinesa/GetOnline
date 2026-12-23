@@ -175,7 +175,7 @@
       const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
       let shown = 0;
       $$('#listings .card').forEach((card) => {
-        const ok = (category === 'All' || card.dataset.cat === category) && words.every((w) => card.dataset.search.includes(w));
+        const ok = (category === 'All' || card.dataset.cat === category || (category === 'Pets' && card.dataset.pets === '1')) && words.every((w) => card.dataset.search.includes(w));
         card.hidden = !ok;
         if (ok) shown++;
       });

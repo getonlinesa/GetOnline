@@ -2,6 +2,7 @@
   "slug": "sample-business-river-bend-camp",
   "name": "Sample Business: River Bend Camp",
   "category": "Stay",
+  "pets": {"allowed": true, "dogs": true, "cats": false, "enclosedYard": false, "sizeLimit": "Sample: any size", "maxPets": 2, "fee": "Sample: R50 per pet per night", "notes": "Sample pet rules. Dogs on a lead in the camp, and owners clean up after them.", "sample": true},
   "tagline": "Shady camp sites and simple cabins by the river.",
   "about": "Sample text. Grassy camp sites and a few simple cabins under the trees, a short drive from town. Replace this with the business's own words.",
   "services": [

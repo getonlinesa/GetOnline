@@ -2,6 +2,7 @@
   "slug": "sample-business-route-62-lodge",
   "name": "Sample Business: Route 62 Lodge",
   "category": "Stay",
+  "pets": {"allowed": false, "notes": "Sample: no pets, but assistance dogs are welcome.", "sample": true},
   "tagline": "An easy overnight stop for road trippers.",
   "about": "Sample text. An easy overnight stop for road trippers. This placeholder copy shows how a business tells visitors who they are and what makes them worth a stop. Replace it with the business's own words.",
   "services": [

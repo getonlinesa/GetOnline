@@ -22,7 +22,7 @@ const GENERATOR = 'visit-town business build';
 // Hand-made pages that link the shared CSS and JS; the build keeps their ?v= cache-busting numbers current.
 const HAND_MADE = ['index.html', 'directory/index.html', 'events/index.html', 'things-to-do/index.html', 'my-day/index.html', 'advertise/index.html', 'sponsor/index.html'];
 // Site pages that no business slug may use, on top of data/site.json "reservedSlugs".
-const BUILT_IN_SLUGS = ['list-your-business', 'terms', 'privacy', 'contact', 'map', 'manifest.webmanifest', 'sw.js'];
+const BUILT_IN_SLUGS = ['pet-friendly', 'list-your-business', 'terms', 'privacy', 'contact', 'map', 'manifest.webmanifest', 'sw.js'];
 
 // ---------------------------------------------------------------- helpers
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -81,7 +81,7 @@ const FALLBACK = { serif: 'Georgia,"Times New Roman",serif', sans: 'system-ui,-a
 const SERIFS = new Set(['Zilla Slab', 'Cormorant Garamond', 'Fraunces']);
 const BOOKING_METHODS = ['whatsapp', 'email', 'external'];
 const BOOKING_TYPES = { table: 'a table', room: 'a room', tickets: 'tickets', appointment: 'an appointment' };
-const KNOWN_KEYS = new Set(['slug', 'name', 'category', 'tagline', 'about', 'services', 'photos', 'hours', 'phone', 'whatsapp', 'email', 'address', 'geo', 'website', 'booking', 'featured', 'theme', 'highlights', 'social', 'quote', 'menu', 'rooms', 'amenities', 'checkIn', 'checkOut', 'products', 'experiences', 'steps', 'lineup', 'gallery', 'schemaType', 'priceRange', '$comment']);
+const KNOWN_KEYS = new Set(['slug', 'name', 'category', 'tagline', 'about', 'services', 'photos', 'hours', 'phone', 'whatsapp', 'email', 'address', 'geo', 'website', 'booking', 'featured', 'theme', 'highlights', 'social', 'quote', 'menu', 'rooms', 'amenities', 'checkIn', 'checkOut', 'products', 'experiences', 'steps', 'lineup', 'gallery', 'schemaType', 'priceRange', 'pets', '$comment']);
 const SCHEMA = { Eat: 'FoodEstablishment', Stay: 'LodgingBusiness', Shop: 'Store', Do: 'LocalBusiness', Services: 'LocalBusiness', Events: 'LocalBusiness' };
 // Category sections: which list to show and how to head it.
 const OFFER = {
@@ -200,6 +200,15 @@ function validate(b, file, site, existingDirs) {
   if (!b.photos?.length) warn(where, 'no photos: the page uses a category placeholder.');
   for (const k of ['phone', 'whatsapp']) if (b[k] && !/^\+?[\d\s()-]{9,}$/.test(b[k])) fail(where, `"${k}" does not look like a phone number: ${b[k]}`);
   if (b.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(b.email)) fail(where, `bad email: ${b.email}`);
+  if (b.pets != null) {
+    if (typeof b.pets !== 'object' || Array.isArray(b.pets)) fail(where, '"pets" must be an object, e.g. { "allowed": true, "dogs": true }.');
+    else {
+      if (typeof b.pets.allowed !== 'boolean') fail(where, '"pets.allowed" must be true or false.');
+      const known = ['allowed', 'dogs', 'cats', 'enclosedYard', 'sizeLimit', 'maxPets', 'fee', 'notes', 'sample'];
+      for (const k of Object.keys(b.pets)) if (!known.includes(k)) warn(where, `unknown field "pets.${k}" (typo?). It is ignored.`);
+      if (b.category !== 'Stay') warn(where, '"pets" is only shown for Stay listings.');
+    }
+  }
   if (b.website && !/^https?:\/\//.test(b.website)) fail(where, '"website" must start with https://');
   if (b.geo && (typeof b.geo.lat !== 'number' || typeof b.geo.lng !== 'number')) fail(where, '"geo" needs numeric lat and lng.');
   if (b.hours) {
@@ -344,14 +353,34 @@ ${scripts}
 `;
 }
 
+// ---------------------------------------------------------------- pet-friendly stays
+const petFriendly = (b) => b.category === 'Stay' && b.pets?.allowed === true;
+function petFacts(p) {
+  const facts = [];
+  if (p.dogs === true) facts.push('Dogs welcome');
+  if (p.dogs === false) facts.push('No dogs');
+  if (p.cats === true) facts.push('Cats welcome');
+  if (p.cats === false) facts.push('No cats');
+  if (p.enclosedYard === true) facts.push('Enclosed yard or garden');
+  if (p.enclosedYard === false) facts.push('No enclosed yard');
+  if (p.sizeLimit) facts.push(`Size: ${p.sizeLimit}`);
+  if (Number.isInteger(p.maxPets)) facts.push(`Up to ${p.maxPets} ${p.maxPets === 1 ? 'pet' : 'pets'}`);
+  if (p.fee) facts.push(`Pet fee: ${p.fee}`);
+  return facts;
+}
+function petCard(b, root) {
+  const facts = petFacts(b.pets);
+  return card(b, root).replace('<div class="actions">', `<ul class="pet-facts" aria-label="Pet details">${facts.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>${b.pets.notes ? `<p class="pet-note">${esc(b.pets.notes)}</p>` : ''}<div class="actions">`);
+}
+
 // ---------------------------------------------------------------- listing cards (directory, home, planner, More in ...)
 function card(b, root, { eager = false } = {}) {
   const img = b._cardImg;
-  const search = [b.name, b.category, b.tagline, ...(b.services || [])].join(' ').toLowerCase();
-  return `<article class="card${b._featured ? ' is-featured' : ''}" data-cat="${esc(b.category)}" data-search="${esc(search)}"${b._featured && b.featured.until ? ` data-featured-until="${b.featured.until}"` : ''} data-name="${esc(plainName(b.name).toLowerCase())}">
+  const search = [b.name, b.category, b.tagline, ...(b.services || []), petFriendly(b) ? 'pet-friendly pets dogs welcome' : ''].join(' ').toLowerCase();
+  return `<article class="card${b._featured ? ' is-featured' : ''}" data-cat="${esc(b.category)}"${petFriendly(b) ? ' data-pets="1"' : ''} data-search="${esc(search)}"${b._featured && b.featured.until ? ` data-featured-until="${b.featured.until}"` : ''} data-name="${esc(plainName(b.name).toLowerCase())}">
 <a class="card-img" href="${root}${b.slug}/" tabindex="-1" aria-hidden="true"><img src="${root}${img.src}" alt="" width="${img.w}" height="${img.h}" ${eager ? '' : 'loading="lazy"'}></a>
 ${b._featured ? '<span class="badge">Featured</span>' : ''}
-<div class="card-body"><p class="cat">${esc(b.category)}</p><h3><a href="${root}${b.slug}/">${esc(b.name)}</a></h3><p>${esc(b.tagline || '')}</p>
+<div class="card-body"><p class="cat">${esc(b.category)}${petFriendly(b) ? ' <span class="pet-tag">Pet-friendly</span>' : ''}</p><h3><a href="${root}${b.slug}/">${esc(b.name)}</a></h3><p>${esc(b.tagline || '')}</p>
 <div class="actions"><a class="btn btn-line" href="${root}${b.slug}/">View page</a><button type="button" class="btn btn-add " data-add="${b.slug}" aria-pressed="false">Add to my day</button></div></div></article>`;
 }
 
@@ -459,6 +488,12 @@ ${website ? `<p><a class="bz-btn bz-btn-primary" href="${esc(website)}" target="
 <h2 id="h-offer">${offerHead}</h2><ul class="bz-list">${listItems(offer, offerKey)}</ul>
 ${b.category === 'Stay' && (b.checkIn || b.checkOut) ? `<p class="bz-times">${b.checkIn ? `Check-in from <strong>${esc(b.checkIn)}</strong>` : ''}${b.checkIn && b.checkOut ? ' · ' : ''}${b.checkOut ? `Check-out by <strong>${esc(b.checkOut)}</strong>` : ''}</p>` : ''}
 ${b.amenities?.length ? `<ul class="bz-chips" aria-label="Amenities">${b.amenities.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>` : ''}
+</div></section>`);
+  if (b.category === 'Stay' && b.pets) sections.push(`<section class="bz-sec bz-pets reveal" id="pets" aria-labelledby="h-pets"><div class="bz-sec-in">
+<h2 id="h-pets">${b.pets.allowed ? 'Pet-friendly stay' : 'Pets'}</h2>
+${b.pets.allowed ? `<ul class="bz-ticks">${petFacts(b.pets).map((f) => `<li>${icon('check')}<span>${esc(f)}</span></li>`).join('')}</ul>` : '<p>Sorry, no pets at this stay.</p>'}
+${b.pets.notes ? `<p class="bz-times">${esc(b.pets.notes)}</p>` : ''}
+${b.pets.allowed ? `<p><a href="${root}pet-friendly/">More pet-friendly stays in ${esc(site.town)}</a></p>` : ''}
 </div></section>`);
   if (b.services?.length) sections.push(`<section class="bz-sec bz-services reveal" aria-labelledby="h-services"><div class="bz-sec-in">
 <h2 id="h-services">${SERVICES_HEAD[b.category]}</h2><ul class="bz-ticks">${b.services.map((s) => `<li>${icon('check')}<span>${esc(s)}</span></li>`).join('')}</ul>
@@ -789,6 +824,14 @@ async function main() {
     ['directory/index.html', 'all', sorted, '../'],
     ['my-day/index.html', 'suggested', featuredList.slice(0, 4), '../'],
   ];
+  {
+    const file = 'pet-friendly/index.html';
+    const pets = sorted.filter(petFriendly);
+    const html = await read(file);
+    const re = /(<!--biz:pets-->)[\s\S]*?(<!--\/biz:pets-->)/;
+    if (!re.test(html)) warn(file, 'marker <!--biz:pets--> not found; listing not updated.');
+    else await writeFile(join(ROOT, file), html.replace(re, `$1${pets.length ? pets.map((x) => petCard(x, '../')).join('') : `<p class="empty">No pet-friendly stays are listed in ${esc(site.town)} yet. Run one? <a href="../list-your-business/">List it free</a> and tell us your pet rules.</p>`}$2`));
+  }
   for (const [file, name, list, root] of grids) {
     const html = await read(file);
     const re = new RegExp(`(<!--biz:${name}-->)[\\s\\S]*?(<!--/biz:${name}-->)`);
@@ -819,7 +862,7 @@ async function main() {
   await writeFile(join(ROOT, 'robots.txt'), site.previewNoindex ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\n\nSitemap: ${site.domain}/sitemap.xml\n`);
 
   // --- sitemap
-  const pages = ['', 'directory/', 'events/', 'map/', 'things-to-do/', 'routes/', 'my-day/', 'advertise/', 'list-your-business/', 'sponsor/', 'contact/', 'terms/', 'privacy/'];
+  const pages = ['', 'directory/', 'events/', 'map/', 'things-to-do/', 'routes/', 'my-day/', 'advertise/', 'pet-friendly/', 'list-your-business/', 'sponsor/', 'contact/', 'terms/', 'privacy/'];
   const urls = [...pages, ...[...seriesMap.keys()].map((id) => `events/${id}/`), ...routes.map((r) => r._url), ...sorted.map((b) => `${b.slug}/`)].map((p) => `<url><loc>${site.domain}/${p}</loc></url>`);
   await writeFile(join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
 

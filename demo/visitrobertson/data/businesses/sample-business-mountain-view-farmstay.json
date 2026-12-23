@@ -2,6 +2,7 @@
   "slug": "sample-business-mountain-view-farmstay",
   "name": "Sample Business: Mountain View Farm Stay",
   "category": "Stay",
+  "pets": {"allowed": true, "dogs": true, "cats": true, "enclosedYard": false, "sizeLimit": "Sample: any size", "maxPets": 3, "fee": "Sample: no extra fee", "notes": "Sample pet rules. Dogs on a lead near the farm animals.", "sample": true},
   "tagline": "Self-catering cottages between the vineyards.",
   "about": "Sample text. Self-catering cottages between the vineyards. This placeholder copy shows how a business tells visitors who they are and what makes them worth a stop. Replace it with the business's own words.",
   "services": [

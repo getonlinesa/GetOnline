@@ -2,6 +2,7 @@
  "slug": "sample-business-river-cottages",
  "name": "Sample Business: River Cottages",
  "category": "Stay",
+ "pets": {"allowed": true, "dogs": true, "cats": false, "enclosedYard": true, "sizeLimit": "Sample: small and medium dogs", "maxPets": 2, "fee": "Sample: R120 per pet per night", "notes": "Sample pet rules. Dogs stay off the furniture.", "sample": true},
  "tagline": "Cottages on the bank of the Breede.",
  "about": "Sample text. Three cottages on a farm beside the river, with a jetty, canoes and vineyard views. Replace this with the business's own words.",
  "services": [

@@ -2,6 +2,7 @@
   "slug": "sample-business-hot-springs-guesthouse",
   "name": "Sample Business: Hot Springs Guesthouse",
   "category": "Stay",
+  "pets": {"allowed": false, "notes": "Sample: no pets, but assistance dogs are welcome.", "sample": true},
   "tagline": "Quiet rooms on the road to the springs.",
   "about": "Sample text. Five rooms in an old town house with a shady courtyard, a short drive from the hot springs and a walk from the historic centre. The hosts will point you to the best trails and the quietest pools. Replace this with the business's own words.",
   "services": [

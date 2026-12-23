@@ -2,6 +2,7 @@
   "slug": "sample-business-kloof-lodge",
   "name": "Sample Business: Kloof Lodge",
   "category": "Stay",
+  "pets": {"allowed": true, "dogs": true, "cats": false, "enclosedYard": true, "sizeLimit": "Sample: dogs up to 25 kg", "maxPets": 2, "fee": "Sample: R150 per stay", "notes": "Sample pet rules. Tell us about your dog when you book.", "sample": true},
   "tagline": "Rooms with a view of the cliffs, close to town.",
   "about": "Sample text. A lodge at the edge of town where the mountains start, with a pool, braai areas and early-morning light on the rock faces. Replace this with the business's own words.",
   "services": [
