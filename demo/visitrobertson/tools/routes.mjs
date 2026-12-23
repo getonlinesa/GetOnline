@@ -12,6 +12,12 @@ export const slugify = (s) => String(s).toLowerCase().normalize('NFKD').replace(
 // Stops without a business page get a catalogue id of their own, the same in every route.
 export const placeId = (stop) => `place-${slugify(stop.name)}`;
 const stopId = (stop) => stop.businessSlug || placeId(stop);
+// Every stop opens a page on a town site: its business page, the business page on a neighbouring town site
+// ("website" pointing at one of the town domains), or a stop page of its own at /places/<name>/ built from the route data.
+const TOWN_HOSTS = /^https:\/\/(www\.)?(visitrobertson|montagutown|visitmcgregor|visitbonnievale)\.co\.za\//;
+const townPage = (s) => !s.businessSlug && s.website && TOWN_HOSTS.test(s.website);
+export const placePath = (s) => `places/${s.id.replace(/^place-/, '')}/`;
+export const stopHref = (s, root) => (s.businessSlug ? `${root}${s.businessSlug}/` : townPage(s) ? s.website : `${root}${placePath(s)}`);
 
 // Straight-line distance in km (haversine).
 function km(a, b) {
@@ -162,7 +168,7 @@ export function placeEntries(routes, site) {
       out[s.id] = {
         name: s.name, type: s.type || 'Place', address: s.address || s.town, phone: '',
         ...(s.geo ? { lat: s.geo.lat, lng: s.geo.lng } : { mapQuery: mapsPlace(s, site) }),
-        url: r._url, img: r._heroSmall, blurb: s.note || '', place: true, ...(s.days ? { when: s.days } : {}),
+        url: townPage(s) ? s.website : placePath(s), img: r._heroSmall, blurb: s.note || '', place: true, ...(s.days ? { when: s.days } : {}),
       };
     }
   }
@@ -258,7 +264,7 @@ export function routePage(r, ctx) {
             address: { '@type': 'PostalAddress', addressLocality: s.town, addressRegion: site.region || 'Western Cape', addressCountry: 'ZA' },
             ...(s.geo ? { geo: { '@type': 'GeoCoordinates', latitude: s.geo.lat, longitude: s.geo.lng } } : {}),
             ...(s.address ? { address: { '@type': 'PostalAddress', streetAddress: s.address, addressLocality: s.town, addressRegion: site.region || 'Western Cape', addressCountry: 'ZA' } } : {}),
-            ...(s.businessSlug ? { url: `${site.domain}/${s.businessSlug}/` } : s.website ? { url: s.website } : {}),
+            url: s.businessSlug ? `${site.domain}/${s.businessSlug}/` : townPage(s) ? s.website : `${site.domain}/${placePath(s)}`,
           },
         })),
       },
@@ -268,7 +274,8 @@ export function routePage(r, ctx) {
   const stops = r._stops.map((s, i) => {
     const sample = /^Sample Business/i.test(s.name);
     const name = esc(plainName(s.name));
-    const link = s.businessSlug ? `<a href="${root}${s.businessSlug}/" data-route-stop="${s.businessSlug}">${name}</a>` : s.website ? `<a href="${esc(s.website)}" target="_blank" rel="noopener">${name}<span class="sr"> (opens their website)</span></a>` : name;
+    const href = esc(stopHref(s, root));
+    const link = `<a href="${href}" data-route-stop="${esc(s.businessSlug || s.id)}">${name}</a>`;
     return `<li class="rt-stop${s.featured ? ' is-featured' : ''}" data-stop="${esc(s.id)}"${s.until ? ` data-featured-until="${s.until}"` : ''}>
 <span class="rt-num" aria-hidden="true">${i + 1}</span>
 <div class="rt-stop-body">
@@ -279,7 +286,7 @@ ${s.featured || sample ? `<p class="rt-labels">${s.featured ? `<span class="rt-f
 ${s.address ? `<p class="rt-addr">${icon('pin')}<span>${esc(s.address)}</span></p>` : ''}
 ${s.note ? `<p>${esc(s.note)}</p>` : ''}
 <p class="rt-check">${s.days ? `<strong>${esc(s.days)}.</strong> ` : ''}Check times with the venue.</p>
-<div class="actions"><button type="button" class="btn btn-add" data-add="${esc(s.id)}" aria-pressed="false">Add to my day</button>${s.businessSlug ? `<a class="btn btn-line" href="${root}${s.businessSlug}/" data-route-stop="${s.businessSlug}">View page</a>` : s.website ? `<a class="btn btn-line" href="${esc(s.website)}" target="_blank" rel="noopener">Website</a>` : ''}</div>
+<div class="actions"><button type="button" class="btn btn-add" data-add="${esc(s.id)}" aria-pressed="false">Add to my day</button><a class="btn btn-line" href="${href}" data-route-stop="${esc(s.businessSlug || s.id)}">View page</a></div>
 </div>
 ${stopPhotoHtml(s, name, root)}
 </li>`;
@@ -403,4 +410,69 @@ ${routes[0] ? `<meta property="og:image" content="${esc(`${site.domain}/${routes
 <script src="${root}assets/app.js?v=${versions.app}" defer></script>
 <script src="${root}assets/routes.js?v=${versions.routesjs}" defer></script>`;
   return frameHead(site, { title, description: desc, canonical, root, extraHead: head, bodyClass: 'routes-index', current: '/routes/' }) + '\n' + body + '\n' + frameFoot(site, root, scripts);
+}
+
+// ---------------------------------------------------------------- stop pages (/places/<name>/)
+// One page for every route stop that has no business page on a town site. Their own website is linked from here.
+export function placeStops(routes) {
+  const out = new Map();
+  for (const r of routes) for (const s of r._stops) {
+    if (s.businessSlug || townPage(s)) continue;
+    const p = out.get(s.id) || { ...s, _routes: [] };
+    for (const k of ['website', 'address', 'days', 'geo', 'note']) if (!p[k] && s[k]) p[k] = s[k];
+    if (!p._photo?.src || p._photo.placeholder) p._photo = s._photo;
+    p._routes.push(r);
+    out.set(s.id, p);
+  }
+  return [...out.values()];
+}
+export function placePage(p, ctx) {
+  const { site, root, esc, icon, frameHead, frameFoot, versions, plainName } = ctx;
+  const name = plainName(p.name);
+  const canonical = `${site.domain}/${placePath(p)}`;
+  const title = `${name}, ${p.town} | ${site.siteName}`;
+  const description = (p.note || `${p.type || 'Stop'} in ${p.town}, on the ${p._routes[0].title}.`).slice(0, 158);
+  const photo = p._photo && !p._photo.placeholder ? p._photo : null;
+  const img = photo ? `${root}${esc(photo.src)}` : `${root}assets/img/stops/${esc(p.id)}.svg`;
+  const gMaps = `https://www.google.com/maps/search/?${new URLSearchParams({ api: '1', query: p.geo ? `${p.geo.lat},${p.geo.lng}` : `${name}, ${p.town}, ${site.region || 'Western Cape'}` })}`;
+  const host = p.website ? p.website.replace(/^https:\/\/(www\.)?/, '').replace(/\/.*$/, '') : '';
+  const ld = {
+    '@context': 'https://schema.org', '@type': 'TouristAttraction', name, url: canonical, ...(p.note ? { description: p.note } : {}),
+    address: { '@type': 'PostalAddress', ...(p.address ? { streetAddress: p.address } : {}), addressLocality: p.town, addressRegion: site.region || 'Western Cape', addressCountry: 'ZA' },
+    ...(p.geo ? { geo: { '@type': 'GeoCoordinates', latitude: p.geo.lat, longitude: p.geo.lng } } : {}),
+    ...(p.website ? { sameAs: [p.website] } : {}),
+  };
+  const head = `<link rel="stylesheet" href="${root}assets/styles.css?v=${versions.site}">
+<link rel="stylesheet" href="${root}assets/routes.css?v=${versions.routescss}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="${esc(site.siteName)}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:url" content="${esc(canonical)}">
+<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`;
+  const body = `<main id="main">
+<div class="wrap"><p class="crumbs"><a href="${root}">Home</a> › <a href="${root}routes/">Routes</a> › <a href="${root}${p._routes[0]._url}">${esc(p._routes[0].title)}</a></p></div>
+<section class="wrap section pl-page">
+<div class="pl-text">
+<p class="eyebrow">${esc(p.type || 'Stop')} · ${esc(p.town)}</p>
+<h1>${esc(name)}</h1>
+${p.address ? `<p class="rt-addr">${icon('pin')}<span>${esc(p.address)}</span></p>` : ''}
+${p.note ? `<p class="pl-note">${esc(p.note)}</p>` : ''}
+<p class="rt-check">${p.days ? `<strong>${esc(p.days)}.</strong> ` : ''}Check times with the venue before you go.</p>
+<div class="actions">
+<button type="button" class="btn btn-add" data-add="${esc(p.id)}" aria-pressed="false">Add to my day</button>
+${p.website ? `<a class="btn btn-gold" href="${esc(p.website)}" target="_blank" rel="noopener" data-stop-website="${esc(p.id)}">Visit their website<span class="sr"> (${esc(host)}, opens in a new tab)</span></a>` : ''}
+<a class="btn btn-line" href="${esc(gMaps)}" target="_blank" rel="noopener">${icon('pin')} Open in Google Maps</a>
+</div>
+</div>
+<figure class="pl-photo"><img src="${img}" alt="${photo?.alt ? esc(photo.alt) : ''}" width="800" height="600">${photo && (photo.credit || photo.illustration) ? `<figcaption>${photo.illustration ? '' : `Photo: ${photo.creditUrl ? `<a href="${esc(photo.creditUrl)}" target="_blank" rel="noopener">${esc(photo.credit)}</a>` : esc(photo.credit)}`}</figcaption>` : ''}</figure>
+</section>
+<section class="wrap section" aria-labelledby="h-on"><div class="head"><h2 id="h-on">On ${p._routes.length > 1 ? 'these routes' : 'this route'}</h2></div>
+<div class="rt-grid">${p._routes.map((r) => routeCard(r, root, { esc })).join('')}</div></section>
+</main>`;
+  const scripts = `<script src="${root}assets/data.js?v=${versions.data}" defer></script>
+<script src="${root}assets/track.js?v=${versions.track}" defer></script>
+<script src="${root}assets/app.js?v=${versions.app}" defer></script>
+<script src="${root}assets/routes.js?v=${versions.routesjs}" defer></script>`;
+  return frameHead(site, { title, description, canonical, root, extraHead: head, bodyClass: 'place-page', current: '/routes/' }) + '\n' + body + '\n' + frameFoot(site, root, scripts);
 }
