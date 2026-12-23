@@ -150,7 +150,11 @@ ${stops.length ? `<p><strong>Google Maps route${stops.length > LIMIT ? ` (first 
     if (!li) return;
     const stepper = e.target.closest('[data-step]');
     if (stepper) step(li.dataset.id, Number(stepper.dataset.step));
-    if (e.target.closest('[data-remove]')) reorder(order().filter((id) => id !== li.dataset.id));
+    if (e.target.closest('[data-remove]')) {
+      const gone = load().stops.find((s) => s.id === li.dataset.id);
+      if (gone?.route) track('route_stop_removed', { slug: gone.id, route: gone.route });
+      reorder(order().filter((id) => id !== li.dataset.id));
+    }
   });
   list.addEventListener('keydown', (e) => {
     if (!e.target.matches('.handle') || !['ArrowUp', 'ArrowDown'].includes(e.key)) return;
@@ -198,10 +202,30 @@ ${stops.length ? `<p><strong>Google Maps route${stops.length > LIMIT ? ` (first 
   });
 
   $('#trip-date').addEventListener('change', (e) => { const plan = load(); plan.date = e.target.value; save(plan); update(); });
-  $('#print').addEventListener('click', () => window.print());
+  // ---------- anonymous counts when the day is used (Google Maps, WhatsApp, link, print) ----------
+  // Which route stops were kept, and which stops end up in the same day. Each version of the day counts once per page view.
+  const usedDays = new Set();
+  function dayUsed(how) {
+    const stops = current().slice(0, LIMIT).filter((s) => /^[a-z0-9-]+$/.test(s.id));
+    if (!stops.length || !track.many) return;
+    const list = [];
+    if (how === 'maps') list.push(['day_opened_in_maps', { slug: stops.filter((s) => s.route).pop()?.route || 'own-day', method: stops.some((s) => s.route) ? 'route' : 'own' }]);
+    const sig = `${how}:${stops.map((s) => s.id).join()}`;
+    if (!usedDays.has(sig)) {
+      usedDays.add(sig);
+      for (const s of stops) if (s.route) list.push(['route_stop_kept', { slug: s.id, route: s.route, method: how }]);
+      const ids = [...new Set(stops.map((s) => s.id))].sort();
+      for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) list.push(['stop_pair_kept', { slug: ids[i], route: ids[j], method: how }]);
+    }
+    track.many(list);
+  }
+  $('#open-maps').addEventListener('click', () => dayUsed('maps'));
+  $('#share-wa').addEventListener('click', () => dayUsed('whatsapp'));
+  $('#print').addEventListener('click', () => { dayUsed('print'); window.print(); });
   $('#clear').addEventListener('click', () => { if (confirm('Remove all stops from My Day?')) { save({ date: '', stops: [] }); render(); } });
 
   $('#copy-link').addEventListener('click', async () => {
+    dayUsed('link');
     const url = planUrl();
     try {
       await navigator.clipboard.writeText(url);
@@ -214,7 +238,7 @@ ${stops.length ? `<p><strong>Google Maps route${stops.length > LIMIT ? ` (first 
     const button = $('#share-native');
     button.hidden = false;
     button.addEventListener('click', async () => {
-      try { await navigator.share({ title: `My day in ${SITE.town}`, text: shareText() }); } catch { /* closed by the visitor */ }
+      try { await navigator.share({ title: `My day in ${SITE.town}`, text: shareText() }); dayUsed('link'); } catch { /* closed by the visitor */ }
     });
   }
 

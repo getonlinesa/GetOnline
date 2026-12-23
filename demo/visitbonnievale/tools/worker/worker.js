@@ -6,7 +6,7 @@
 //   3. In data/site.json set endpoints.track to https://<worker>/t, endpoints.booking to https://<worker>/booking,
 //      and endpoints.turnstileSiteKey to the Turnstile site key. Rebuild.
 // Routes: POST /t (count an event), GET /t/export.json and /t/export.csv (counts per business or route per month), POST /booking.
-const EVENTS = new Set(['page_view', 'whatsapp_click', 'call_click', 'website_click', 'booking_request', 'add_to_my_day', 'share_click', 'route_view', 'route_loaded_to_my_day', 'route_opened_in_maps', 'route_shared', 'route_stop_click']);
+const EVENTS = new Set(['page_view', 'whatsapp_click', 'call_click', 'website_click', 'booking_request', 'add_to_my_day', 'share_click', 'route_view', 'route_loaded_to_my_day', 'route_opened_in_maps', 'route_shared', 'route_stop_click', 'route_stop_kept', 'route_stop_removed', 'route_stop_added', 'day_opened_in_maps', 'stop_pair_kept']);
 
 export default {
   async fetch(req, env) {
@@ -17,13 +17,14 @@ export default {
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
 
     if (url.pathname === '/t' && req.method === 'POST') {
-      let r; try { r = JSON.parse(await req.text()); } catch { return new Response('bad', { status: 400, headers: cors }); }
-      if (!EVENTS.has(r.event) || !/^[a-z0-9-]{1,80}$/.test(r.slug || '') || !/^[a-z0-9-]{1,40}$/.test(r.site || '')) return new Response('bad', { status: 400, headers: cors });
+      // One record, or a list of up to 60 (My Day sends its route and stop-pair counts together).
+      let body; try { body = JSON.parse(await req.text()); } catch { return new Response('bad', { status: 400, headers: cors }); }
+      const list = (Array.isArray(body) ? body : [body]).slice(0, 60);
       const date = new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Johannesburg' });
-      const method = String(r.method || '').replace(/[^a-z]/g, '').slice(0, 20);
-      const route = /^[a-z0-9-]{1,80}$/.test(r.route || '') ? r.route : '';
-      await env.DB.prepare('INSERT INTO counts (site, slug, event, method, route, day, n) VALUES (?1, ?2, ?3, ?4, ?5, ?6, 1) ON CONFLICT (site, slug, event, method, route, day) DO UPDATE SET n = n + 1')
-        .bind(r.site, r.slug, r.event, method, route, date).run();
+      const good = list.filter((r) => r && EVENTS.has(r.event) && /^[a-z0-9-]{1,80}$/.test(r.slug || '') && /^[a-z0-9-]{1,40}$/.test(r.site || ''));
+      if (!good.length) return new Response('bad', { status: 400, headers: cors });
+      const sql = 'INSERT INTO counts (site, slug, event, method, route, day, n) VALUES (?1, ?2, ?3, ?4, ?5, ?6, 1) ON CONFLICT (site, slug, event, method, route, day) DO UPDATE SET n = n + 1';
+      await env.DB.batch(good.map((r) => env.DB.prepare(sql).bind(r.site, r.slug, r.event, String(r.method || '').replace(/[^a-z]/g, '').slice(0, 20), /^[a-z0-9-]{1,80}$/.test(r.route || '') ? r.route : '', date)));
       return new Response(null, { status: 204, headers: cors });
     }
 

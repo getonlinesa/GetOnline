@@ -49,7 +49,7 @@
 
   async function loadRoute(slug) {
     const route = ROUTES[slug];
-    const incoming = live(slug).map((s) => newStop(s.id, s.time));
+    const incoming = live(slug).map((s) => ({ ...newStop(s.id, s.time), route: slug }));
     if (!route || !incoming.length) return false;
     const plan = load();
     const same = plan.stops.map((s) => s.id).join() === incoming.map((s) => s.id).join();

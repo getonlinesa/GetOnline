@@ -25,8 +25,15 @@ thead th{background:var(--primary);color:#fff;position:sticky;top:0}
 <div class="controls"><label>Month<select id="month"></select></label><button class="btn btn-gold" id="csv" type="button">Download CSV</button></div>
 <div style="overflow-x:auto"><table><thead><tr><th>Business</th><th>Page views</th><th>WhatsApp</th><th>Calls</th><th>Website</th><th>Booking requests</th><th>by WhatsApp</th><th>by email</th><th>online</th><th>Added to My Day</th><th>Shares</th><th>Clicks from routes</th></tr></thead><tbody id="rows"></tbody></table></div>
 <h2>Routes</h2>
-<div style="overflow-x:auto"><table><thead><tr><th>Route</th><th>Views</th><th>Loaded into My Day</th><th>Opened in Maps</th><th>Shared</th><th>Stop clicks</th></tr></thead><tbody id="route-rows"></tbody></table></div>
-<p class="fine">Anonymous counts only: business or route, event, date and method. No names, numbers or IP addresses.</p>
+<div style="overflow-x:auto"><table><thead><tr><th>Route</th><th>Views</th><th>Loaded into My Day</th><th>Opened in Maps</th><th>Shared</th><th>Stop clicks</th><th>Stops kept</th><th>Stops removed</th><th>Stops added by visitors</th><th>My Day opened in Maps</th></tr></thead><tbody id="route-rows"></tbody></table></div>
+<h2>Route stops</h2>
+<p>For each route: how often each stop was still in the visitor's day when they used it (opened it in Google Maps, shared or printed it), how often it was taken out, and the stops visitors added themselves. Use it to drop stops people remove and to add the ones they add.</p>
+<div id="route-stops"></div>
+<h2>Stops often in the same day</h2>
+<p>Pairs of stops that were in the same day when visitors used it. Popular pairs are ideas for new routes, and proof of demand when you offer a featured stop.</p>
+<div style="overflow-x:auto"><table><thead><tr><th>Stop</th><th>With</th><th>Opened in Maps</th><th>Used in total</th></tr></thead><tbody id="pair-rows"></tbody></table></div>
+<p class="fine">Days built without a route show in the "own day" counts and in the pairs above.</p>
+<p class="fine">Anonymous counts only: business, stop or route, event, date and method. No names, numbers or IP addresses.</p>
 </main>
 <script src="../assets/data.js"></script>
 <script>
@@ -53,7 +60,32 @@ thead th{background:var(--primary);color:#fff;position:sticky;top:0}
   const RCOLS = [['route_view'], ['route_loaded_to_my_day'], ['route_opened_in_maps'], ['route_shared']];
   const sum = (month, slug, ev, m, field = 1) => rows.filter((r) => r[0] === month && r[field] === slug && r[2] === ev && (!m || r[3] === m)).reduce((a, r) => a + Number(r[r.length - 1]), 0);
   const ROUTES = window.ROUTES || {};
-  const routeTable = (month) => Object.keys(ROUTES).map((slug) => [slug, ...RCOLS.map(([ev]) => sum(month, slug, ev)), sum(month, slug, 'route_stop_click', '', 4)]);
+  const NEARBY = (window.NEARBY && window.NEARBY.stops) || {};
+  const name = (id) => String((CATALOG[id] || NEARBY[id] || {}).name || id).replace(/[<>&]/g, '');
+  const routeTable = (month) => Object.keys(ROUTES).map((slug) => [slug, ...RCOLS.map(([ev]) => sum(month, slug, ev)), sum(month, slug, 'route_stop_click', '', 4),
+    sum(month, slug, 'route_stop_kept', '', 4), sum(month, slug, 'route_stop_removed', '', 4), sum(month, slug, 'route_stop_added', '', 4), sum(month, slug, 'day_opened_in_maps')]);
+  // Per route: each stop's kept and removed counts, and the stops visitors added to that route's day.
+  const inMonth = (month, ev) => rows.filter((r) => r[0] === month && r[2] === ev);
+  const routeStops = (month) => Object.keys(ROUTES).map((slug) => {
+    const of = (ev, id) => inMonth(month, ev).filter((r) => r[4] === slug && r[1] === id).reduce((a, r) => a + Number(r[5]), 0);
+    const stops = (ROUTES[slug].stops || []).map((st) => {
+      const kept = of('route_stop_kept', st.id), removed = of('route_stop_removed', st.id);
+      return [st.id, kept, removed, kept + removed ? Math.round((100 * kept) / (kept + removed)) + '%' : ''];
+    });
+    const added = {};
+    for (const r of inMonth(month, 'route_stop_added')) if (r[4] === slug) added[r[1]] = (added[r[1]] || 0) + Number(r[5]);
+    return [slug, stops, Object.entries(added).sort((a, b) => b[1] - a[1])];
+  });
+  const pairs = (month) => {
+    const all = {};
+    for (const r of inMonth(month, 'stop_pair_kept')) {
+      const k = `${r[1]}|${r[4]}`;
+      all[k] = all[k] || [r[1], r[4], 0, 0];
+      if (r[3] === 'maps') all[k][2] += Number(r[5]);
+      all[k][3] += Number(r[5]);
+    }
+    return Object.values(all).sort((a, b) => b[3] - a[3] || b[2] - a[2]);
+  };
   const table = (month) => {
     const slugs = Object.keys(CATALOG).filter((id) => ['Eat', 'Stay', 'Shop', 'Do', 'Services', 'Events'].includes(CATALOG[id].type)).sort();
     return slugs.map((slug) => [slug, ...COLS.map(([ev, m]) => sum(month, slug, ev, m))]);
@@ -61,6 +93,11 @@ thead th{background:var(--primary);color:#fff;position:sticky;top:0}
   const draw = () => {
     document.getElementById('rows').innerHTML = table(sel.value).map(([slug, ...n]) => `<tr><td>${CATALOG[slug].name.replace(/[<>&]/g, '')}</td>${n.map((x) => `<td>${x}</td>`).join('')}</tr>`).join('');
     document.getElementById('route-rows').innerHTML = routeTable(sel.value).map(([slug, ...n]) => `<tr><td>${ROUTES[slug].title.replace(/[<>&]/g, '')}</td>${n.map((x) => `<td>${x}</td>`).join('')}</tr>`).join('');
+    document.getElementById('route-stops').innerHTML = routeStops(sel.value).map(([slug, stops, added]) => `<details><summary><strong>${ROUTES[slug].title.replace(/[<>&]/g, '')}</strong></summary>
+<div style="overflow-x:auto"><table><thead><tr><th>Stop on the route</th><th>Kept</th><th>Removed</th><th>Kept rate</th></tr></thead><tbody>${stops.map(([id, ...n]) => `<tr><td>${name(id)}</td>${n.map((x) => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+<p>${added.length ? `Added by visitors: ${added.slice(0, 8).map(([id, n]) => `${name(id)} (${n})`).join(', ')}` : 'No stops added by visitors this month.'}</p></details>`).join('');
+    const p = pairs(sel.value);
+    document.getElementById('pair-rows').innerHTML = p.length ? p.slice(0, 20).map(([a, b, maps, n]) => `<tr><td>${name(a)}</td><td>${name(b)}</td><td>${maps}</td><td>${n}</td></tr>`).join('') : '<tr><td colspan="4">No days used yet this month.</td></tr>';
   };
   sel.addEventListener('change', draw);
   draw();
@@ -68,8 +105,15 @@ thead th{background:var(--primary);color:#fff;position:sticky;top:0}
     const head = ['month', 'business', 'slug', 'page_views', 'whatsapp_clicks', 'call_clicks', 'website_clicks', 'booking_requests', 'bookings_whatsapp', 'bookings_email', 'bookings_external', 'added_to_my_day', 'shares', 'route_stop_clicks'];
     const q = (s) => `"${String(s).replace(/"/g, '""')}"`;
     const body = table(sel.value).map(([slug, ...n]) => [sel.value, q(CATALOG[slug].name), slug, ...n].join(','));
-    body.push('', ['month', 'route', 'slug', 'route_views', 'loaded_to_my_day', 'opened_in_maps', 'shared', 'stop_clicks'].join(','));
+    body.push('', ['month', 'route', 'slug', 'route_views', 'loaded_to_my_day', 'opened_in_maps', 'shared', 'stop_clicks', 'stops_kept', 'stops_removed', 'stops_added', 'my_day_opened_in_maps'].join(','));
     for (const [slug, ...n] of routeTable(sel.value)) body.push([sel.value, q(ROUTES[slug].title), slug, ...n].join(','));
+    body.push('', ['month', 'route', 'stop', 'stop_slug', 'kept', 'removed', 'kept_rate', 'type'].join(','));
+    for (const [slug, stops, added] of routeStops(sel.value)) {
+      for (const [id, kept, removed, rate] of stops) body.push([sel.value, slug, q(name(id)), id, kept, removed, rate, 'route stop'].join(','));
+      for (const [id, n] of added) body.push([sel.value, slug, q(name(id)), id, n, '', '', 'added by visitors'].join(','));
+    }
+    body.push('', ['month', 'stop', 'stop_slug', 'with', 'with_slug', 'opened_in_maps', 'used_in_total'].join(','));
+    for (const [a, b, maps, n] of pairs(sel.value)) body.push([sel.value, q(name(a)), a, q(name(b)), b, maps, n].join(','));
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([[head.join(','), ...body].join('\n')], { type: 'text/csv' }));
     a.download = `${SITE.id}-listing-stats-${sel.value}.csv`;
