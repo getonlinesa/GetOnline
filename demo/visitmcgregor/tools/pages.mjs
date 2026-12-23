@@ -171,7 +171,7 @@ export async function renderPages(ROOT, ctx) {
       if (a === 'terms') return ctx.termsBox(root);
       if (a === 'useLine') return esc(ctx.USE_LINE);
       const v = {
-        siteName: site.siteName, town: site.town, sponsor: site.sponsor.name, sponsorLogo: (site.sponsor.logo || '/assets/img/sponsor.png').replace(/^\//, ''), root, whatsapp: site.whatsapp,
+        siteName: site.siteName, town: site.town, sponsor: site.sponsor.name, sponsorLogo: (site.sponsor.logo || '/assets/img/patron.png').replace(/^\//, ''), root, whatsapp: site.whatsapp,
         whatsappDisplay: site.whatsappDisplay || site.whatsapp, siteNameUrl: encodeURIComponent(site.siteName),
         heroImage: (site.heroImage || '/assets/img/hero.svg').replace(/^\//, ''),
         email: site.email || 'letsgo@getonlinesa.co.za', updated: ctx.today,
