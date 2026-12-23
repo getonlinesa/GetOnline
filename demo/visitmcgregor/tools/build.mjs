@@ -308,7 +308,7 @@ ${extraHead}
 <a class="skip" href="#main">Skip to content</a>
 ${site.sampleMode ? `<div class="preview-bar">${esc(site.previewBar || 'Preview: all listings, events and photos are SAMPLES')}</div>\n` : ''}<header class="site-header"><div class="wrap">
 <a class="brand" href="${root}"><img src="${root}assets/img/favicon.svg" alt="" width="38" height="38"><span>${esc(site.siteName)}</span></a>
-<a class="header-sponsor" href="${root}${site.sponsor.page.replace(/^\//, '')}"><small>Sponsored by</small><img src="${root}${site.sponsor.logo.replace(/^\//, '')}" alt="${esc(site.sponsor.name)}" width="104" height="32"></a>
+<a class="site-patron" href="${root}${site.sponsor.page.replace(/^\//, '')}"><small>Sponsored by</small><img src="${root}${site.sponsor.logo.replace(/^\//, '')}" alt="${esc(site.sponsor.name)}" width="104" height="32"></a>
 ${site.nearby?.length ? `<button type="button" class="town-btn" data-towns aria-haspopup="dialog" aria-controls="town-picker" aria-label="Choose a town"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg><span>Towns</span></button>` : ''}
 <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
 <nav id="menu" aria-label="Main">${site.nearby?.length ? '<button type="button" class="nav-towns" data-towns>Choose a town · Kies \'n dorp</button>' : ''}${site.nav.map((n) => `<a href="${root}${n.href.replace(/^\//, '')}"${n.href === current ? ' aria-current="page"' : ''}>${esc(n.label)}</a>`).join('')}</nav>
@@ -335,7 +335,7 @@ function townPicker(site, root) {
 function frameFoot(site, root, scripts) {
   const year = new Date().getFullYear();
   return `<footer class="site-footer"><div class="wrap">
-<div class="footer-sponsor"><p>${esc(site.siteName)} is proudly supported by</p><a href="${root}${site.sponsor.page.replace(/^\//, '')}"><img src="${root}${site.sponsor.logo.replace(/^\//, '')}" alt="${esc(site.sponsor.name)}" width="200" height="62" loading="lazy"></a></div>
+<div class="footer-patron"><p>${esc(site.siteName)} is proudly supported by</p><a href="${root}${site.sponsor.page.replace(/^\//, '')}"><img src="${root}${site.sponsor.logo.replace(/^\//, '')}" alt="${esc(site.sponsor.name)}" width="200" height="62" loading="lazy"></a></div>
 <div><h2>Newsletter</h2><form class="newsletter" data-form="newsletter" data-subject="Newsletter sign-up">
 <label for="footer-email">Email address</label>
 <div class="row"><input id="footer-email" name="Email" type="email" autocomplete="email" required placeholder="you@example.com"><button class="btn btn-gold">Sign up</button></div>
