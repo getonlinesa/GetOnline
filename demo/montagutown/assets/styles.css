@@ -417,3 +417,6 @@ body.biz-page .event-float{display:none}
 @media(max-width:520px){.list-float{left:.6rem;top:calc(100% + .45rem);min-height:34px;font-size:.78rem;padding:.3rem .75rem;border-width:1.5px;box-shadow:0 3px 10px #0004}}
 @media(prefers-reduced-motion:reduce){.list-float{transition:none;transform:none!important}}
 @media print{.list-float{display:none!important}}
+/* room for the floating button above page titles */
+body:has(.list-float) .page-head{padding-top:4.4rem}
+@media(max-width:520px){body:has(.list-float) .page-head{padding-top:3.4rem}}
