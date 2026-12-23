@@ -97,7 +97,7 @@ a{color:var(--accent)}
 .cta div{max-width:60ch}
 .cta p{margin:0}
 .cta.slim{padding:1.1rem 1.4rem;margin-top:2rem}
-.patron-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 1.5rem;text-align:center;border:2px dashed var(--accent);border-radius:16px;background:var(--surface);padding:1rem;margin-bottom:1.5rem}
+.patron-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 1.5rem;text-align:center;border:0;border-radius:16px;background:var(--surface);padding:1rem;margin-bottom:1.5rem}
 .patron-banner p{margin:0;font-family:Georgia,serif;font-size:1.1rem;font-weight:700}
 .patron-banner .more{font-size:.85rem}
 .patron-banner img{width:min(240px,78vw);height:auto;border-radius:6px}
