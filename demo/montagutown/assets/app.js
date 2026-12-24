@@ -345,9 +345,7 @@
   }
 
   // ---------- picture uploads (List your business free) ----------
-  // The logo and photos go to /api/listing-upload (functions/api/listing-upload.js), which keeps them for 120 days
-  // and answers with a private link for each. The links are added to the message. If uploads aren't available
-  // (no server here, or it fails), the message says the pictures will follow on WhatsApp.
+  // The logo and photos are shrunk in the browser and sent with the listing to /api/listing-submit.
   const UP_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
   const UP_MAX_RAW = 15 * 1024 * 1024;
   const UP_MAX_PHOTOS = 6;
@@ -393,28 +391,50 @@
     };
     $$('[data-upload]', box).forEach((inp) => inp.addEventListener('change', show));
   });
-  async function uploadPictures(form, data, status) {
+  async function addPictures(form, body, status) {
     const { logo, photos } = pickedFiles(form);
-    if (!logo && !photos.length) return 'none';
-    const body = new FormData();
-    body.set('business', data.get('Business name') || '');
-    body.set('town', SITE.town);
-    body.set('website_url', data.get('website_url') || '');
+    if (!logo && !photos.length) return;
     status.textContent = `Preparing ${photos.length + (logo ? 1 : 0)} pictures…`;
     if (logo) body.append('logo', await shrink(logo, true));
     for (const f of photos) body.append('photos', await shrink(f, false));
-    status.textContent = 'Uploading your pictures…';
+  }
+  const saTime = () => new Date().toLocaleString('en-ZA', { timeZone: 'Africa/Johannesburg', dateStyle: 'medium', timeStyle: 'short' });
+  // The free listing form posts to /api/listing-submit (functions/api/listing-submit.js), which stores the pictures
+  // and passes everything to the Get Online SA Google Form. The visitor only sees a thank-you message.
+  // Returns true when handled; false when the site has no such endpoint (e.g. a static copy), so WhatsApp takes over.
+  async function submitListing(form, status) {
+    const body = new FormData();
+    for (const [k, v] of new FormData(form)) if (typeof v === 'string') body.append(k, v);
+    body.set('Town', SITE.town);
+    if (body.get('Terms accepted') === 'Yes') body.set('Terms accepted', `Yes, ${saTime()} (SA time)`);
+    await addPictures(form, body, status);
+    status.textContent = 'Sending your listing…';
+    const btn = $('button:not([type]), button[type="submit"]', form);
+    if (btn) btn.disabled = true;
     try {
-      const res = await fetch(`${ROOT}api/listing-upload`, { method: 'POST', body, headers: { accept: 'application/json' } });
+      const res = await fetch(`${ROOT}api/listing-submit`, { method: 'POST', body, headers: { accept: 'application/json' } });
+      if (res.status === 404 || res.status === 405) return false;
       const out = await res.json().catch(() => ({}));
-      if (!res.ok) return { error: out.error || 'The pictures did not upload.' };
-      const files = out.files || [];
-      const logoUrl = files.filter((f) => f.role === 'logo').map((f) => f.url);
-      const photoUrls = files.filter((f) => f.role === 'photo').map((f) => f.url);
-      if (logoUrl.length) data.set('Logo', logoUrl[0]);
-      if (photoUrls.length) data.set('Photos', `\n${photoUrls.join('\n')}`);
-      return 'ok';
-    } catch { return { error: 'The pictures did not upload.' }; }
+      if (!res.ok || !out.ok) {
+        status.textContent = out.error || 'Your listing did not send. Please try again in a minute.';
+        return true;
+      }
+      const name = body.get('Business name') || 'your business';
+      const done = document.createElement('div');
+      done.className = 'form-done';
+      done.setAttribute('role', 'status');
+      done.tabIndex = -1;
+      done.innerHTML = `<h3>Thank you!</h3><p>We have received the details for ${esc(name)}. We check every listing, usually within two working days, and may WhatsApp you a question. We will send you the link once your page is live.</p>`;
+      form.replaceWith(done);
+      done.focus();
+      if (window.track) window.track('listing_submitted', {});
+      return true;
+    } catch {
+      status.textContent = 'Your listing did not send. Please check your connection and try again.';
+      return true;
+    } finally {
+      if (btn) btn.disabled = false;
+    }
   }
 
   // ---------- forms ----------
@@ -429,12 +449,10 @@
       if ($('[data-uploads]', form)) {
         const err = checkFiles(form);
         if (err) { status.textContent = err; return; }
-        const up = await uploadPictures(form, data, status);
-        if (up === 'none') data.set('Logo and photos', 'I will send them on WhatsApp');
-        else if (up !== 'ok') {
-          data.set('Logo and photos', 'Upload failed, I will send them on WhatsApp');
-          upNote = `${up.error} Please send your pictures on WhatsApp after your message. `;
-        }
+        if (await submitListing(form, status)) return;
+        // No sign-up endpoint here: fall back to WhatsApp, with the pictures to follow.
+        if (pickedFiles(form).logo || pickedFiles(form).photos.length) upNote = 'Please send your logo and photos on WhatsApp after your message. ';
+        data.set('Logo and photos', 'I will send them on WhatsApp');
         data.delete('logo'); data.delete('photos'); data.delete('website_url');
       }
       // The terms box is required (the browser will not send the form unticked); record when it was accepted.

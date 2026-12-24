@@ -236,7 +236,9 @@ getonlinesa.co.za/demo/<town>/ (preview) and at the root of its own domain.
 
 ## Logo and photo uploads (List your business free)
 
-The form sends pictures to `functions/api/listing-upload.js`, a Cloudflare Pages Function. It needs the
+The form posts to `functions/api/listing-submit.js`, a Cloudflare Pages Function. It sends the details and
+picture links to the Get Online SA Google Form "Free listing sign-ups (town sites)", which emails
+getonlinesa@gmail.com. Pictures need the
 Workers KV namespace **listing-uploads** bound as `UPLOADS` on this Pages project, for Production and Preview
-(Settings > Bindings in the Get Online SA Cloudflare account). Files are kept for 120 days; the WhatsApp
-message carries a private link to each. Without the binding the form says the pictures will follow on WhatsApp.
+(Settings > Bindings in the Get Online SA Cloudflare account). Files are kept for 120 days; the Google Form
+answer carries a private link to each. A copy of every sign-up is kept in KV for a year.
