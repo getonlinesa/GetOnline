@@ -38,7 +38,8 @@ export default {
       if (!OK_TYPES.has(type) || !/^[A-Za-z0-9+/=]+$/.test(content)) { skipped.push(name); continue; }
       if (total + bytes > MAX_ATTACH_BYTES) { skipped.push(name); continue; }
       total += bytes;
-      attachments.push({ content, filename: name, type, disposition: "attachment" });
+      // Inline, so the pictures show inside the email under the details; Gmail can still download each one.
+      attachments.push({ content, filename: name, type, disposition: "inline", contentId: `pic${attachments.length}` });
     }
 
     const text = [
@@ -46,7 +47,7 @@ export default {
       "",
       ...lines.map(([k, v]) => `${k}: ${v}`),
       "",
-      attachments.length ? `${attachments.length} picture(s) attached.` : "No pictures attached.",
+      attachments.length ? `${attachments.length} picture(s) in this email.` : "No pictures sent.",
       skipped.length ? `Too large to attach, use the links below: ${skipped.join(", ")}` : "",
       links.length ? "Picture links (kept for 120 days):\n" + links.join("\n") : "",
     ].filter((x) => x !== "").join("\n");
@@ -56,9 +57,12 @@ export default {
       `<table style="font-family:Arial,sans-serif;font-size:14px;border-collapse:collapse">` +
       lines.map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;vertical-align:top;color:#555"><b>${esc(k)}</b></td><td style="padding:4px 0;white-space:pre-wrap">${esc(v)}</td></tr>`).join("") +
       `</table>` +
-      `<p style="font-family:Arial,sans-serif;font-size:14px">${attachments.length ? attachments.length + " picture(s) attached." : "No pictures attached."}` +
-      (skipped.length ? `<br>Too large to attach: ${esc(skipped.join(", "))}` : "") + `</p>` +
-      (links.length ? `<p style="font-family:Arial,sans-serif;font-size:14px">Picture links (kept for 120 days):<br>${links.map((u) => `<a href="${esc(u)}">${esc(u)}</a>`).join("<br>")}</p>` : "");
+      (attachments.length
+        ? `<h3 style="font-family:Arial,sans-serif;margin:24px 0 8px">Pictures</h3>` +
+          attachments.map((a) => `<p style="font-family:Arial,sans-serif;font-size:13px;color:#555;margin:12px 0 4px">${/-logo\./.test(a.filename) ? "Logo" : "Photo"}: ${esc(a.filename)}</p>` +
+            `<img src="cid:${a.contentId}" alt="${esc(a.filename)}" style="display:block;${/-logo\./.test(a.filename) ? "max-width:240px;width:auto" : "max-width:600px;width:100%"};height:auto;border:1px solid #ddd;border-radius:6px">`).join("")
+        : `<p style="font-family:Arial,sans-serif;font-size:14px">No pictures sent.</p>`) +
+      (skipped.length ? `<p style="font-family:Arial,sans-serif;font-size:14px">Too large for the email, use the links below: ${esc(skipped.join(", "))}<br>${links.map((u) => `<a href="${esc(u)}">${esc(u)}</a>`).join("<br>")}</p>` : "");
 
     const msg = { to: TO, from: FROM, subject: `New listing: ${business} (${town})`, text, html };
     const reply = clean(data.replyTo, 200);
