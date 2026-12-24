@@ -344,6 +344,128 @@
     });
   }
 
+  // ---------- picture uploads (List your business free) ----------
+  // The logo and photos are shrunk in the browser and sent with the listing to /api/listing-submit.
+  const UP_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+  const UP_MAX_RAW = 15 * 1024 * 1024;
+  const UP_MAX_PHOTOS = 6;
+  function pickedFiles(form) {
+    const logo = $('[data-upload="logo"]', form)?.files?.[0] || null;
+    const photos = [...($('[data-upload="photos"]', form)?.files || [])];
+    return { logo, photos };
+  }
+  function checkFiles(form) {
+    const { logo, photos } = pickedFiles(form);
+    const all = [...(logo ? [logo] : []), ...photos];
+    if (photos.length > UP_MAX_PHOTOS) return `Please choose at most ${UP_MAX_PHOTOS} photos.`;
+    for (const f of all) {
+      if (f.type && !UP_TYPES.includes(f.type)) return `${f.name} is not a JPEG, PNG or WebP picture.`;
+      if (f.size > UP_MAX_RAW) return `${f.name} is larger than 15 MB.`;
+    }
+    return '';
+  }
+  // Shrink a photo to 1600 px on its longest side (logos to 1000 px, PNG kept for see-through backgrounds).
+  async function shrink(file, isLogo) {
+    try {
+      const max = isLogo ? 1000 : 1600;
+      const bmp = await createImageBitmap(file);
+      const k = Math.min(1, max / Math.max(bmp.width, bmp.height));
+      if (k === 1 && file.size < 1.5 * 1024 * 1024) return file;
+      const c = document.createElement('canvas');
+      c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+      c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+      const png = isLogo && file.type === 'image/png';
+      const blob = await new Promise((ok) => c.toBlob(ok, png ? 'image/png' : 'image/jpeg', 0.85));
+      if (!blob) return file;
+      return new File([blob], file.name.replace(/\.[^.]+$/, '') + (png ? '.png' : '.jpg'), { type: blob.type });
+    } catch { return file; }
+  }
+  $$('[data-uploads]').forEach((box) => {
+    const form = box.closest('form');
+    const list = $('[data-upload-list]', box);
+    const show = () => {
+      const { logo, photos } = pickedFiles(form);
+      const items = [...(logo ? [['Logo', logo]] : []), ...photos.map((f, i) => [`Photo ${i + 1}`, f])];
+      list.innerHTML = items.map(([label, f]) => `<li><img alt="" src="${URL.createObjectURL(f)}" width="64" height="48"><span>${esc(label)}: ${esc(f.name)}</span></li>`).join('');
+      $('.form-status', form).textContent = checkFiles(form);
+    };
+    $$('[data-upload]', box).forEach((inp) => inp.addEventListener('change', show));
+  });
+  async function addPictures(form, body, status) {
+    const { logo, photos } = pickedFiles(form);
+    if (!logo && !photos.length) return;
+    status.textContent = `Preparing ${photos.length + (logo ? 1 : 0)} pictures…`;
+    if (logo) body.append('logo', await shrink(logo, true));
+    for (const f of photos) body.append('photos', await shrink(f, false));
+  }
+  const saTime = () => new Date().toLocaleString('en-ZA', { timeZone: 'Africa/Johannesburg', dateStyle: 'medium', timeStyle: 'short' });
+  // The free listing form posts to /api/listing-submit (functions/api/listing-submit.js), which stores the pictures
+  // and passes everything to the Get Online SA Google Form. The visitor only sees a thank-you message.
+  // Returns true when handled; false when the site has no such endpoint (e.g. a static copy), so WhatsApp takes over.
+  async function submitListing(form, status) {
+    const body = new FormData();
+    for (const [k, v] of new FormData(form)) if (typeof v === 'string') body.append(k, v);
+    body.set('Town', SITE.town);
+    if (body.get('Terms accepted') === 'Yes') body.set('Terms accepted', `Yes, ${saTime()} (SA time)`);
+    await addPictures(form, body, status);
+    status.textContent = 'Sending your listing…';
+    const btn = $('button:not([type]), button[type="submit"]', form);
+    if (btn) btn.disabled = true;
+    try {
+      const res = await fetch(`${ROOT}api/listing-submit`, { method: 'POST', body, headers: { accept: 'application/json' } });
+      if (res.status === 404 || res.status === 405) return false;
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok || !out.ok) {
+        status.textContent = out.error || 'Your listing did not send. Please try again in a minute.';
+        return true;
+      }
+      const name = body.get('Business name') || 'your business';
+      const done = document.createElement('div');
+      done.className = 'form-done';
+      done.setAttribute('role', 'status');
+      done.tabIndex = -1;
+      done.innerHTML = `<h3>Thank you!</h3><p>We have received the details for ${esc(name)}. We check every listing, usually within two working days, and may WhatsApp you a question. We will send you the link once your page is live.</p>`;
+      form.replaceWith(done);
+      done.focus();
+      if (window.track) window.track('listing_submitted', {});
+      return true;
+    } catch {
+      status.textContent = 'Your listing did not send. Please check your connection and try again.';
+      return true;
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  }
+
+  // ---------- free listing: page questions that change with the category ----------
+  const OFFER_LABELS = {
+    Eat: ['Signature dishes or menu items. One per line, with a price if you like', 'e.g. Karoo lamb pie - slow-cooked, with salad - R145'],
+    Stay: ['Rooms or units. One per line, with a price if you like', 'e.g. Garden suite - sleeps 2, private stoep - from R950 per night'],
+    Shop: ['Products you sell. One per line, with a price if you like', 'e.g. Local olive oil - 500 ml - R120'],
+    Do: ['Experiences or tours. One per line, with a price if you like', 'e.g. Cellar tour and tasting - 1 hour - R150 per person'],
+    Services: ['Services you offer. One per line, with a price if you like', 'e.g. Geyser repairs - same-day call-outs'],
+    Events: ['Upcoming events. One per line, with the date', 'e.g. 14 Feb - Jazz evening - R250'],
+  };
+  $$('form[data-form="listing"]').forEach((form) => {
+    const extras = $('[data-page-extras]', form);
+    if (!extras) return;
+    const cat = $('select[name="Category"]', form);
+    const booking = $('select[name="Booking"]', form);
+    const linkBox = $('[data-booking-link]', form);
+    const show = (el, on) => { el.hidden = !on; $$('input, select, textarea', el).forEach((f) => { f.disabled = !on; }); };
+    const sync = () => {
+      const c = cat ? cat.value : '';
+      $$('[data-for]', form).forEach((el) => show(el, el.dataset.for === c));
+      const [label, hint] = OFFER_LABELS[c] || ['What do you offer? One per line, with a price if you like', 'e.g. Item name - short note - R120'];
+      $('[data-offer-label]', form).textContent = label;
+      $('[data-offer-text]', form).placeholder = hint;
+      if (linkBox) show(linkBox, Boolean(booking) && booking.value === 'Online booking link');
+    };
+    if (cat) cat.addEventListener('change', sync);
+    if (booking) booking.addEventListener('change', sync);
+    sync();
+  });
+
   // ---------- forms ----------
   // With contact.formEndpoint set, forms are posted there. Without it, the details open in WhatsApp.
   $$('form[data-form]').forEach((form) => {
@@ -352,6 +474,16 @@
       const status = $('.form-status', form);
       const data = new FormData(form);
       data.set('Subject', `${form.dataset.subject}: ${SITE.siteName}`);
+      let upNote = '';
+      if ($('[data-uploads]', form)) {
+        const err = checkFiles(form);
+        if (err) { status.textContent = err; return; }
+        if (await submitListing(form, status)) return;
+        // No sign-up endpoint here: fall back to WhatsApp, with the pictures to follow.
+        if (pickedFiles(form).logo || pickedFiles(form).photos.length) upNote = 'Please send your logo and photos on WhatsApp after your message. ';
+        data.set('Logo and photos', 'I will send them on WhatsApp');
+        data.delete('logo'); data.delete('photos'); data.delete('website_url');
+      }
       // The terms box is required (the browser will not send the form unticked); record when it was accepted.
       if (data.get('Terms accepted') === 'Yes') data.set('Terms accepted', `Yes, ${new Date().toLocaleString('en-ZA', { timeZone: 'Africa/Johannesburg', dateStyle: 'medium', timeStyle: 'short' })} (SA time)`);
       if (SITE.formEndpoint) {
@@ -366,9 +498,9 @@
         }
         return;
       }
-      const lines = [...data].filter(([k, v]) => k !== 'Subject' && v).map(([k, v]) => `${k}: ${v}`);
+      const lines = [...data].filter(([k, v]) => k !== 'Subject' && v && typeof v === 'string').map(([k, v]) => `${k}: ${v}`);
       const url = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent([data.get('Subject'), ...lines].join('\n'))}`;
-      status.innerHTML = `Almost done: <a href="${esc(url)}" target="_blank" rel="noopener">open WhatsApp</a> and press send. Nothing is sent until you do.`;
+      status.innerHTML = `${esc(upNote)}Almost done: <a href="${esc(url)}" target="_blank" rel="noopener">open WhatsApp</a> and press send. Nothing is sent until you do.`;
       window.open(url, '_blank', 'noopener');
     });
   });

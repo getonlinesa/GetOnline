@@ -233,3 +233,18 @@ getonlinesa.co.za/demo/<town>/ (preview) and at the root of its own domain.
   finish the [TO REVIEW] parts of the Terms and Privacy pages, then build.
 - The folder also holds `data/`, `templates/`, `tools/` and this README; Cloudflare serves them as plain files.
   They contain nothing private, but keep it that way: no keys or personal details in these folders.
+
+## Logo and photo uploads (List your business free)
+
+The form posts to `functions/api/listing-submit.js`, a Cloudflare Pages Function. It sends the details and
+picture links to the Get Online SA Google Form "Free listing sign-ups (town sites)", which emails
+getonlinesa@gmail.com. Pictures need the
+Workers KV namespace **listing-uploads** bound as `UPLOADS` on this Pages project, for Production and Preview
+(Settings > Bindings in the Get Online SA Cloudflare account). Files are kept for 120 days; the Google Form
+answer carries a private link to each. A copy of every sign-up is kept in KV for a year.
+
+Each sign-up is also emailed to getonlinesa@gmail.com with the logo and photos attached, from
+listings@visitrobertson.co.za (Cloudflare Email Sending, set up on visitrobertson.co.za). The email goes through
+the **listing-mailer** Worker (`workers/listing-mailer` in this repo), bound to this Pages project as the Service
+binding `MAILER`, for Production and Preview. On the Free plan it can only send to verified addresses, which is
+fine because it only ever sends to getonlinesa@gmail.com.
