@@ -233,3 +233,10 @@ getonlinesa.co.za/demo/<town>/ (preview) and at the root of its own domain.
   finish the [TO REVIEW] parts of the Terms and Privacy pages, then build.
 - The folder also holds `data/`, `templates/`, `tools/` and this README; Cloudflare serves them as plain files.
   They contain nothing private, but keep it that way: no keys or personal details in these folders.
+
+## Logo and photo uploads (List your business free)
+
+The form sends pictures to `functions/api/listing-upload.js`, a Cloudflare Pages Function. It needs the
+Workers KV namespace **listing-uploads** bound as `UPLOADS` on this Pages project, for Production and Preview
+(Settings > Bindings in the Get Online SA Cloudflare account). Files are kept for 120 days; the WhatsApp
+message carries a private link to each. Without the binding the form says the pictures will follow on WhatsApp.
