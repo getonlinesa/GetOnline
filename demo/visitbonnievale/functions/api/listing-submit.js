@@ -3,7 +3,9 @@
 //  1. keeps the logo and photos for 120 days in the Workers KV namespace bound as UPLOADS, with a private link each;
 //  2. sends the details and the picture links to the Get Online SA Google Form "Free listing sign-ups (town sites)",
 //     which emails getonlinesa@gmail.com and keeps every sign-up under Responses;
-//  3. keeps a copy of the sign-up in KV for a year, in case Google is unreachable.
+//  3. keeps a copy of the sign-up in KV for a year, in case Google is unreachable;
+//  4. emails the sign-up to getonlinesa@gmail.com with the logo and photos attached, through the
+//     listing-mailer Worker (workers/listing-mailer), bound to this project as the Service binding MAILER.
 // The visitor only sees a thank-you message.
 //
 // Picture limits: 1 logo and 6 photos, JPEG, PNG or WebP only (checked by the file's own bytes), 5 MB a file,
@@ -28,6 +30,7 @@ const PER_HOUR = 10;
 
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
 const rid = () => [...crypto.getRandomValues(new Uint8Array(16))].map((x) => x.toString(16).padStart(2, '0')).join('');
+const b64 = (bytes) => { let s = ''; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(s); };
 const text = (form, name, max = 600) => String(form.get(name) || '').replace(/\r\n/g, '\n').trim().slice(0, max);
 
 export async function onRequestPost({ request, env }) {
@@ -64,18 +67,22 @@ export async function onRequestPost({ request, env }) {
   // Pictures
   const files = [...form.getAll('logo').slice(0, 1).map((x) => ['logo', x]), ...form.getAll('photos').slice(0, MAX_PHOTOS).map((x) => ['photo', x])].filter(([, x]) => x && typeof x === 'object' && x.size);
   const links = { logo: [], photo: [] };
+  const pics = []; // checked pictures, for the email attachments
+  let total = 0;
+  for (const [role, file] of files) {
+    if (file.size > MAX_FILE) return json({ error: `${file.name || 'A picture'} is larger than 5 MB.` }, 413);
+    total += file.size;
+    if (total > MAX_TOTAL) return json({ error: 'The pictures are too large. Please send at most 25 MB at a time.' }, 413);
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    const kind = TYPES.find((t) => t.test(bytes));
+    if (!kind) return json({ error: `${file.name || 'A picture'} is not a JPEG, PNG or WebP picture.` }, 415);
+    pics.push({ role, bytes, kind });
+  }
   let pictureNote = files.length ? '' : 'None attached. The business may send them on WhatsApp.';
-  if (files.length && !env.UPLOADS) pictureNote = `${files.length} picture(s) chosen, but picture storage is not set up on this site. Ask the business to send them on WhatsApp.`;
+  if (files.length && !env.UPLOADS) pictureNote = `${files.length} picture(s) chosen. They are attached to the sign-up email, if it was sent.`;
   if (files.length && env.UPLOADS) {
-    let total = 0;
     const stamp = new Date().toISOString().slice(0, 10);
-    for (const [role, file] of files) {
-      if (file.size > MAX_FILE) return json({ error: `${file.name || 'A picture'} is larger than 5 MB.` }, 413);
-      total += file.size;
-      if (total > MAX_TOTAL) return json({ error: 'The pictures are too large. Please send at most 25 MB at a time.' }, 413);
-      const bytes = new Uint8Array(await file.arrayBuffer());
-      const kind = TYPES.find((t) => t.test(bytes));
-      if (!kind) return json({ error: `${file.name || 'A picture'} is not a JPEG, PNG or WebP picture.` }, 415);
+    for (const { role, bytes, kind } of pics) {
       const key = `${stamp}-${role}-${rid()}.${kind.ext}`;
       await env.UPLOADS.put(`file/${key}`, bytes, { expirationTtl: KEEP_FILES, metadata: { type: kind.type, role, business: f.business, town: f.town } });
       links[role].push(`${url.origin}/api/listing-file/${key}`);
@@ -119,7 +126,34 @@ export async function onRequestPost({ request, env }) {
     sent = res.status === 200 || (res.status >= 300 && res.status < 400);
   } catch { /* handled below */ }
 
-  if (!sent && !saved) return json({ error: 'Your listing did not send. Please try again in a minute, or contact us on WhatsApp.' }, 502);
+  // Email with the pictures attached.
+  let mailed = false;
+  if (env.MAILER) {
+    try {
+      const slug = f.business.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'listing';
+      let n = 0;
+      const mail = {
+        town: f.town || url.host,
+        business: f.business,
+        replyTo: f.email,
+        lines: [
+          ['Town', answers.town], ['Business', answers.business], ['Category', answers.category], ['Contact person', answers.contact],
+          ['Email', answers.email], ['Numbers', answers.phone], ['Address', answers.address], ['Website and social', answers.links],
+          ['Opening hours', answers.hours], ['Description', answers.description], ['Confirmations', answers.confirmations],
+        ],
+        links: [...links.logo, ...links.photo],
+        files: pics.map(({ role, bytes, kind }) => ({
+          filename: role === 'logo' ? `${slug}-logo.${kind.ext}` : `${slug}-photo-${++n}.${kind.ext}`,
+          type: kind.type,
+          content: b64(bytes),
+        })),
+      };
+      const res = await env.MAILER.fetch('https://listing-mailer/send', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(mail) });
+      mailed = res.ok;
+    } catch { /* the Google Form and the KV copy still have it */ }
+  }
+
+  if (!sent && !saved && !mailed) return json({ error: 'Your listing did not send. Please try again in a minute, or contact us on WhatsApp.' }, 502);
   return json({ ok: true });
 }
 
