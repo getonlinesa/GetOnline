@@ -437,6 +437,35 @@
     }
   }
 
+  // ---------- free listing: page questions that change with the category ----------
+  const OFFER_LABELS = {
+    Eat: ['Signature dishes or menu items. One per line, with a price if you like', 'e.g. Karoo lamb pie - slow-cooked, with salad - R145'],
+    Stay: ['Rooms or units. One per line, with a price if you like', 'e.g. Garden suite - sleeps 2, private stoep - from R950 per night'],
+    Shop: ['Products you sell. One per line, with a price if you like', 'e.g. Local olive oil - 500 ml - R120'],
+    Do: ['Experiences or tours. One per line, with a price if you like', 'e.g. Cellar tour and tasting - 1 hour - R150 per person'],
+    Services: ['Services you offer. One per line, with a price if you like', 'e.g. Geyser repairs - same-day call-outs'],
+    Events: ['Upcoming events. One per line, with the date', 'e.g. 14 Feb - Jazz evening - R250'],
+  };
+  $$('form[data-form="listing"]').forEach((form) => {
+    const extras = $('[data-page-extras]', form);
+    if (!extras) return;
+    const cat = $('select[name="Category"]', form);
+    const booking = $('select[name="Booking"]', form);
+    const linkBox = $('[data-booking-link]', form);
+    const show = (el, on) => { el.hidden = !on; $$('input, select, textarea', el).forEach((f) => { f.disabled = !on; }); };
+    const sync = () => {
+      const c = cat ? cat.value : '';
+      $$('[data-for]', form).forEach((el) => show(el, el.dataset.for === c));
+      const [label, hint] = OFFER_LABELS[c] || ['What do you offer? One per line, with a price if you like', 'e.g. Item name - short note - R120'];
+      $('[data-offer-label]', form).textContent = label;
+      $('[data-offer-text]', form).placeholder = hint;
+      if (linkBox) show(linkBox, Boolean(booking) && booking.value === 'Online booking link');
+    };
+    if (cat) cat.addEventListener('change', sync);
+    if (booking) booking.addEventListener('change', sync);
+    sync();
+  });
+
   // ---------- forms ----------
   // With contact.formEndpoint set, forms are posted there. Without it, the details open in WhatsApp.
   $$('form[data-form]').forEach((form) => {

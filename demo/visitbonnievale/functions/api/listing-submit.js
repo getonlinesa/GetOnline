@@ -50,7 +50,17 @@ export async function onRequestPost({ request, env }) {
     facebook: text(form, 'Facebook', 200), instagram: text(form, 'Instagram', 100), hours: text(form, 'Opening hours', 300),
     description: text(form, 'Description', 300), contact: text(form, 'Contact person', 80),
     confirmed: text(form, 'Business confirms details and photos', 10), terms: text(form, 'Terms accepted', 80),
+    // Optional page questions
+    about: text(form, 'About', 1200), offer: text(form, 'Offer', 1500), highlights: text(form, 'Highlights', 300),
+    booking: text(form, 'Booking', 40), bookingLink: text(form, 'Booking link', 300), price: text(form, 'Price range', 20),
+    checkIn: text(form, 'Check-in', 20), checkOut: text(form, 'Check-out', 20), amenities: text(form, 'Amenities', 400),
+    pets: text(form, 'Pets', 40), petNotes: text(form, 'Pet notes', 150),
   };
+  const stay = f.category === 'Stay'
+    ? [f.checkIn && `Check-in from ${f.checkIn}`, f.checkOut && `Check-out by ${f.checkOut}`, f.amenities && `Amenities: ${f.amenities}`,
+      f.pets && `Pets: ${f.pets}${f.petNotes ? ` (${f.petNotes})` : ''}`].filter(Boolean).join('\n')
+    : '';
+  const bookingLine = [f.booking, f.booking === 'Online booking link' && f.bookingLink].filter(Boolean).join(': ');
   if (!f.business || !f.contact || !f.email || !f.phone || !f.category || !f.description || !f.address) return json({ error: 'Please fill in every required field.' }, 400);
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email)) return json({ error: 'Please check the email address.' }, 400);
   if (f.confirmed !== 'Yes' || !f.terms.startsWith('Yes')) return json({ error: 'Please tick both boxes at the end of the form.' }, 400);
@@ -104,7 +114,14 @@ export async function onRequestPost({ request, env }) {
     address: f.address,
     links: [f.website && `Website: ${f.website}`, f.facebook && `Facebook: ${f.facebook}`, f.instagram && `Instagram: ${f.instagram}`].filter(Boolean).join('\n') || 'None given',
     hours: f.hours || 'Not given',
-    description: [f.description, f.slogan ? `Slogan: ${f.slogan}` : ''].filter(Boolean).join('\n'),
+    description: [
+      f.description, f.slogan ? `Slogan: ${f.slogan}` : '',
+      f.about ? `\nMore about the business:\n${f.about}` : '',
+      f.offer ? `\nWhat they offer:\n${f.offer}` : '',
+      f.highlights ? `\nWhat makes them stand out:\n${f.highlights}` : '',
+      bookingLine ? `\nBooking: ${bookingLine}` : '', f.price ? `Price range: ${f.price}` : '',
+      stay ? `\nStay details:\n${stay}` : '',
+    ].filter(Boolean).join('\n'),
     pictures,
     confirmations: `Owner or manager, details correct, may share the pictures: ${f.confirmed}\nTerms and privacy accepted: ${f.terms}`,
   };
@@ -139,8 +156,11 @@ export async function onRequestPost({ request, env }) {
         lines: [
           ['Town', answers.town], ['Business', answers.business], ['Category', answers.category], ['Contact person', answers.contact],
           ['Email', answers.email], ['Numbers', answers.phone], ['Address', answers.address], ['Website and social', answers.links],
-          ['Opening hours', answers.hours], ['Description', answers.description], ['Confirmations', answers.confirmations],
-        ],
+          ['Opening hours', answers.hours], ['Description', [f.description, f.slogan ? `Slogan: ${f.slogan}` : ''].filter(Boolean).join('\n')],
+          ['More about the business', f.about], ['What they offer', f.offer], ['Stand-out points', f.highlights],
+          ['Booking', bookingLine], ['Price range', f.price], ['Stay details', stay],
+          ['Confirmations', answers.confirmations],
+        ].filter(([, v]) => v),
         links: [...links.logo, ...links.photo],
         files: pics.map(({ role, bytes, kind }) => ({
           filename: role === 'logo' ? `${slug}-logo.${kind.ext}` : `${slug}-photo-${++n}.${kind.ext}`,
