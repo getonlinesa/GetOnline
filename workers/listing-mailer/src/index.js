@@ -39,7 +39,10 @@ export default {
       if (total + bytes > MAX_ATTACH_BYTES) { skipped.push(name); continue; }
       total += bytes;
       // Inline, so the pictures show inside the email under the details; Gmail can still download each one.
-      attachments.push({ content, filename: name, type, disposition: "inline", contentId: `pic${attachments.length}` });
+      // Send the real bytes: a base64 string was being stored as text, so the picture arrived broken.
+      let raw;
+      try { raw = Uint8Array.from(atob(content), (c) => c.charCodeAt(0)); } catch { skipped.push(name); continue; }
+      attachments.push({ content: raw, filename: name, type, disposition: "inline", contentId: `pic${attachments.length}` });
     }
 
     const text = [
