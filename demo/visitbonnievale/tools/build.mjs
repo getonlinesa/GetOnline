@@ -14,7 +14,7 @@ import { stopArtSvg } from './stopart.mjs';
 import { townLook } from './look.mjs';
 import { validateEvents, catalogEntries, renderPages, expandEvents } from './pages.mjs';
 import { eventPage, icsFile } from './eventpages.mjs';
-import { validateRoute, prepareRoute, placeEntries, routesForBrowser, routeCard, routePage, routesIndex } from './routes.mjs';
+import { validateRoute, prepareRoute, placeEntries, routesForBrowser, routeCard, routePage, routesIndex, placeStops, placePage, placePath } from './routes.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const CHECK_ONLY = process.argv.includes('--check');
@@ -22,7 +22,7 @@ const GENERATOR = 'visit-town business build';
 // Hand-made pages that link the shared CSS and JS; the build keeps their ?v= cache-busting numbers current.
 const HAND_MADE = ['index.html', 'directory/index.html', 'events/index.html', 'things-to-do/index.html', 'my-day/index.html', 'advertise/index.html', 'sponsor/index.html'];
 // Site pages that no business slug may use, on top of data/site.json "reservedSlugs".
-const BUILT_IN_SLUGS = ['pet-friendly', 'list-your-business', 'terms', 'privacy', 'contact', 'map', 'manifest.webmanifest', 'sw.js'];
+const BUILT_IN_SLUGS = ['places', 'pet-friendly', 'list-your-business', 'terms', 'privacy', 'contact', 'map', 'manifest.webmanifest', 'sw.js'];
 
 // ---------------------------------------------------------------- helpers
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -818,6 +818,16 @@ async function main() {
   for (const e of await readdir(join(ROOT, 'routes'), { withFileTypes: true })) {
     if (e.isDirectory() && !routes.some((r) => r.slug === e.name)) warn(`routes/${e.name}`, 'this route page was built from a data file that no longer exists. Delete the folder.');
   }
+  // Stop pages for route stops without a business page; stale ones (a stop that left every route) are removed.
+  const stopPages = placeStops(routes);
+  await mkdir(join(ROOT, 'places'), { recursive: true });
+  for (const p of stopPages) {
+    await mkdir(join(ROOT, placePath(p)), { recursive: true });
+    await writeFile(join(ROOT, placePath(p), 'index.html'), placePage(p, { ...rctx, root: '../../' }));
+  }
+  for (const e of await readdir(join(ROOT, 'places'), { withFileTypes: true })) {
+    if (e.isDirectory() && !stopPages.some((p) => placePath(p) === `places/${e.name}/`)) await rm(join(ROOT, 'places', e.name), { recursive: true });
+  }
 
   // --- listing grids in the existing pages (between <!--biz:NAME--> markers)
   const featuredList = sorted.filter((b) => b._featured);
@@ -865,7 +875,7 @@ async function main() {
 
   // --- sitemap
   const pages = ['', 'directory/', 'events/', 'map/', 'things-to-do/', 'routes/', 'my-day/', 'advertise/', 'pet-friendly/', 'list-your-business/', 'sponsor/', 'contact/', 'terms/', 'privacy/'];
-  const urls = [...pages, ...[...seriesMap.keys()].map((id) => `events/${id}/`), ...routes.map((r) => r._url), ...sorted.map((b) => `${b.slug}/`)].map((p) => `<url><loc>${site.domain}/${p}</loc></url>`);
+  const urls = [...pages, ...[...seriesMap.keys()].map((id) => `events/${id}/`), ...routes.map((r) => r._url), ...placeStops(routes).map((p) => placePath(p)), ...sorted.map((b) => `${b.slug}/`)].map((p) => `<url><loc>${site.domain}/${p}</loc></url>`);
   await writeFile(join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
 
   // --- generated pages whose data file has gone
