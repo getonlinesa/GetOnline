@@ -344,6 +344,79 @@
     });
   }
 
+  // ---------- picture uploads (List your business free) ----------
+  // The logo and photos go to /api/listing-upload (functions/api/listing-upload.js), which keeps them for 120 days
+  // and answers with a private link for each. The links are added to the message. If uploads aren't available
+  // (no server here, or it fails), the message says the pictures will follow on WhatsApp.
+  const UP_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+  const UP_MAX_RAW = 15 * 1024 * 1024;
+  const UP_MAX_PHOTOS = 6;
+  function pickedFiles(form) {
+    const logo = $('[data-upload="logo"]', form)?.files?.[0] || null;
+    const photos = [...($('[data-upload="photos"]', form)?.files || [])];
+    return { logo, photos };
+  }
+  function checkFiles(form) {
+    const { logo, photos } = pickedFiles(form);
+    const all = [...(logo ? [logo] : []), ...photos];
+    if (photos.length > UP_MAX_PHOTOS) return `Please choose at most ${UP_MAX_PHOTOS} photos.`;
+    for (const f of all) {
+      if (f.type && !UP_TYPES.includes(f.type)) return `${f.name} is not a JPEG, PNG or WebP picture.`;
+      if (f.size > UP_MAX_RAW) return `${f.name} is larger than 15 MB.`;
+    }
+    return '';
+  }
+  // Shrink a photo to 1600 px on its longest side (logos to 1000 px, PNG kept for see-through backgrounds).
+  async function shrink(file, isLogo) {
+    try {
+      const max = isLogo ? 1000 : 1600;
+      const bmp = await createImageBitmap(file);
+      const k = Math.min(1, max / Math.max(bmp.width, bmp.height));
+      if (k === 1 && file.size < 1.5 * 1024 * 1024) return file;
+      const c = document.createElement('canvas');
+      c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+      c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+      const png = isLogo && file.type === 'image/png';
+      const blob = await new Promise((ok) => c.toBlob(ok, png ? 'image/png' : 'image/jpeg', 0.85));
+      if (!blob) return file;
+      return new File([blob], file.name.replace(/\.[^.]+$/, '') + (png ? '.png' : '.jpg'), { type: blob.type });
+    } catch { return file; }
+  }
+  $$('[data-uploads]').forEach((box) => {
+    const form = box.closest('form');
+    const list = $('[data-upload-list]', box);
+    const show = () => {
+      const { logo, photos } = pickedFiles(form);
+      const items = [...(logo ? [['Logo', logo]] : []), ...photos.map((f, i) => [`Photo ${i + 1}`, f])];
+      list.innerHTML = items.map(([label, f]) => `<li><img alt="" src="${URL.createObjectURL(f)}" width="64" height="48"><span>${esc(label)}: ${esc(f.name)}</span></li>`).join('');
+      $('.form-status', form).textContent = checkFiles(form);
+    };
+    $$('[data-upload]', box).forEach((inp) => inp.addEventListener('change', show));
+  });
+  async function uploadPictures(form, data, status) {
+    const { logo, photos } = pickedFiles(form);
+    if (!logo && !photos.length) return 'none';
+    const body = new FormData();
+    body.set('business', data.get('Business name') || '');
+    body.set('town', SITE.town);
+    body.set('website_url', data.get('website_url') || '');
+    status.textContent = `Preparing ${photos.length + (logo ? 1 : 0)} pictures…`;
+    if (logo) body.append('logo', await shrink(logo, true));
+    for (const f of photos) body.append('photos', await shrink(f, false));
+    status.textContent = 'Uploading your pictures…';
+    try {
+      const res = await fetch(`${ROOT}api/listing-upload`, { method: 'POST', body, headers: { accept: 'application/json' } });
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok) return { error: out.error || 'The pictures did not upload.' };
+      const files = out.files || [];
+      const logoUrl = files.filter((f) => f.role === 'logo').map((f) => f.url);
+      const photoUrls = files.filter((f) => f.role === 'photo').map((f) => f.url);
+      if (logoUrl.length) data.set('Logo', logoUrl[0]);
+      if (photoUrls.length) data.set('Photos', `\n${photoUrls.join('\n')}`);
+      return 'ok';
+    } catch { return { error: 'The pictures did not upload.' }; }
+  }
+
   // ---------- forms ----------
   // With contact.formEndpoint set, forms are posted there. Without it, the details open in WhatsApp.
   $$('form[data-form]').forEach((form) => {
@@ -352,6 +425,18 @@
       const status = $('.form-status', form);
       const data = new FormData(form);
       data.set('Subject', `${form.dataset.subject}: ${SITE.siteName}`);
+      let upNote = '';
+      if ($('[data-uploads]', form)) {
+        const err = checkFiles(form);
+        if (err) { status.textContent = err; return; }
+        const up = await uploadPictures(form, data, status);
+        if (up === 'none') data.set('Logo and photos', 'I will send them on WhatsApp');
+        else if (up !== 'ok') {
+          data.set('Logo and photos', 'Upload failed, I will send them on WhatsApp');
+          upNote = `${up.error} Please send your pictures on WhatsApp after your message. `;
+        }
+        data.delete('logo'); data.delete('photos'); data.delete('website_url');
+      }
       // The terms box is required (the browser will not send the form unticked); record when it was accepted.
       if (data.get('Terms accepted') === 'Yes') data.set('Terms accepted', `Yes, ${new Date().toLocaleString('en-ZA', { timeZone: 'Africa/Johannesburg', dateStyle: 'medium', timeStyle: 'short' })} (SA time)`);
       if (SITE.formEndpoint) {
@@ -366,9 +451,9 @@
         }
         return;
       }
-      const lines = [...data].filter(([k, v]) => k !== 'Subject' && v).map(([k, v]) => `${k}: ${v}`);
+      const lines = [...data].filter(([k, v]) => k !== 'Subject' && v && typeof v === 'string').map(([k, v]) => `${k}: ${v}`);
       const url = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent([data.get('Subject'), ...lines].join('\n'))}`;
-      status.innerHTML = `Almost done: <a href="${esc(url)}" target="_blank" rel="noopener">open WhatsApp</a> and press send. Nothing is sent until you do.`;
+      status.innerHTML = `${esc(upNote)}Almost done: <a href="${esc(url)}" target="_blank" rel="noopener">open WhatsApp</a> and press send. Nothing is sent until you do.`;
       window.open(url, '_blank', 'noopener');
     });
   });

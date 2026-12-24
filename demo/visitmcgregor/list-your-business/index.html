@@ -13,7 +13,7 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../assets/img/icon-180.png">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Visit McGregor">
-<link rel="stylesheet" href="../assets/styles.css?v=33b57073">
+<link rel="stylesheet" href="../assets/styles.css?v=1959b39a">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Visit McGregor"><meta property="og:title" content="List your McGregor business free | Visit McGregor"><meta property="og:description" content="Get your own page on Visit McGregor for free: photos, hours, WhatsApp and directions. About five minutes on your phone, no account needed."><meta property="og:url" content="https://visitmcgregor.co.za/list-your-business/">
 </head>
 <body class="" data-root="../">
@@ -45,8 +45,12 @@
 <div class="two-col"><label>Facebook page (optional)<input type="url" name="Facebook" placeholder="https://facebook.com/..."></label><label>Instagram (optional)<input name="Instagram" maxlength="100" placeholder="@yourbusiness"></label></div>
 <label>Opening hours<textarea name="Opening hours" rows="3" maxlength="300" placeholder="e.g. Mon-Fri 08:00-17:00, Sat 09:00-13:00, Sun closed"></textarea></label>
 <label>Short description<textarea name="Description" rows="4" required maxlength="300" data-count-max="300" placeholder="What you do, what makes you worth a visit."></textarea></label>
-<fieldset class="choice"><legend>Your logo and 3 to 6 photos</legend><p class="fine">Start with your shopfront or entrance, then the inside, your products or food, and people at work. Landscape photos in daylight look best.</p><label class="check"><input type="radio" name="Logo and photos" value="I will send my logo and photos on WhatsApp" checked> I will send my logo and photos on WhatsApp to 072 753 5744</label><label class="check"><input type="radio" name="Logo and photos" value="Use the links below"> I have links to my logo and photos</label></fieldset>
-<label>Logo and photo links (optional, one per line)<textarea name="Photo links" rows="2" maxlength="600" placeholder="https://"></textarea></label>
+<fieldset class="choice uploads" data-uploads><legend>Your logo and 3 to 6 photos</legend><p class="fine">Start with your shopfront or entrance, then the inside, your products or food, and people at work. Landscape photos in daylight look best. JPEG, PNG or WebP, up to 15 MB each. We shrink them before they are sent.</p>
+<label>Logo (optional)<input type="file" name="logo" accept="image/jpeg,image/png,image/webp" data-upload="logo"></label>
+<label>Photos (3 to 6)<input type="file" name="photos" accept="image/jpeg,image/png,image/webp" multiple data-upload="photos"></label>
+<ul class="up-list" data-upload-list aria-live="polite"></ul>
+<p class="fine">Rather send them on WhatsApp? Leave these empty and send them to 072 753 5744 after your message.</p>
+<label class="hp" aria-hidden="true">Leave this empty<input name="website_url" tabindex="-1" autocomplete="off"></label></fieldset>
 <label>Contact person<input name="Contact person" required maxlength="80" autocomplete="name"></label>
 <label class="check"><input type="checkbox" name="Business confirms details and photos" value="Yes" required> <span>I am the owner or manager, the details are correct and I may share this logo and these photos</span></label>
 <label class="check terms"><input type="checkbox" name="Terms accepted" value="Yes" required> <span>I accept the <a href="../terms/" target="_blank">Terms of use</a> and <a href="../privacy/" target="_blank">Privacy policy</a></span></label>
@@ -67,7 +71,7 @@
 
 <a class="myday-float" href="../my-day/">My Day (<span data-count>0</span>)</a>
 <div class="toast" role="status" aria-live="polite"></div>
-<script src="../assets/data.js?v=f76040d1" defer></script>
-<script src="../assets/app.js?v=88210f98" defer></script>
+<script src="../assets/data.js?v=69df1287" defer></script>
+<script src="../assets/app.js?v=782ac2ea" defer></script>
 </body>
 </html>
