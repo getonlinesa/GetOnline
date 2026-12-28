@@ -177,6 +177,8 @@ input,select,textarea{font:inherit;width:100%;padding:.7rem .85rem;border:1px so
 .price{font-size:2rem;font-weight:800;color:var(--accent);margin:0;font-family:Georgia,serif}
 .period{color:var(--muted);font-size:.88rem;min-height:2.8em}
 .plan .btn{margin-top:auto}
+.plan-tag{align-self:flex-start;margin:0 0 .4rem;padding:.15rem .6rem;border-radius:999px;background:var(--highlight);color:var(--ink,#1a1a1a);font-size:.78rem;font-weight:700}
+.standard-rate{margin:-.4rem 0 .6rem;color:var(--muted);font-size:.82rem}
 .patron-logo-panel{display:flex;align-items:center;justify-content:center}
 .patron-big{margin:0;width:min(340px,100%);height:auto;border-radius:6px}
 
