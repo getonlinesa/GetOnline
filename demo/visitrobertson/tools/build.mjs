@@ -6,7 +6,7 @@
 //
 // No dependencies: plain Node 18+. See README-businesses.md.
 import { readFile, writeFile, readdir, mkdir, stat, rm } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -81,7 +81,7 @@ const FALLBACK = { serif: 'Georgia,"Times New Roman",serif', sans: 'system-ui,-a
 const SERIFS = new Set(['Zilla Slab', 'Cormorant Garamond', 'Fraunces']);
 const BOOKING_METHODS = ['whatsapp', 'email', 'external'];
 const BOOKING_TYPES = { table: 'a table', room: 'a room', tickets: 'tickets', appointment: 'an appointment' };
-const KNOWN_KEYS = new Set(['slug', 'name', 'category', 'tagline', 'about', 'services', 'photos', 'hours', 'phone', 'whatsapp', 'email', 'address', 'geo', 'website', 'booking', 'featured', 'theme', 'highlights', 'social', 'quote', 'menu', 'rooms', 'amenities', 'checkIn', 'checkOut', 'products', 'experiences', 'steps', 'lineup', 'gallery', 'schemaType', 'priceRange', 'pets', '$comment']);
+const KNOWN_KEYS = new Set(['slug', 'name', 'category', 'tagline', 'about', 'services', 'photos', 'hours', 'phone', 'whatsapp', 'email', 'address', 'geo', 'website', 'booking', 'featured', 'theme', 'highlights', 'social', 'quote', 'menu', 'rooms', 'amenities', 'checkIn', 'checkOut', 'products', 'experiences', 'steps', 'lineup', 'gallery', 'schemaType', 'priceRange', 'pets', 'contactName', 'extra', '$comment']);
 const SCHEMA = { Eat: 'FoodEstablishment', Stay: 'LodgingBusiness', Shop: 'Store', Do: 'LocalBusiness', Services: 'LocalBusiness', Events: 'LocalBusiness' };
 // Category sections: which list to show and how to head it.
 const OFFER = {
@@ -209,6 +209,7 @@ function validate(b, file, site, existingDirs) {
       if (b.category !== 'Stay') warn(where, '"pets" is only shown for Stay listings.');
     }
   }
+  if (b.extra && !existsSync(join(ROOT, b.extra))) fail(where, `extra not found: ${b.extra}`);
   if (b.website && !/^https?:\/\//.test(b.website)) fail(where, '"website" must start with https://');
   if (b.geo && (typeof b.geo.lat !== 'number' || typeof b.geo.lng !== 'number')) fail(where, '"geo" needs numeric lat and lng.');
   if (b.hours) {
@@ -272,6 +273,7 @@ const ICON = {
   add: '<path d="M12 5v14M5 12h14"/>',
   share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>',
   pin: '<path d="M12 22s7-7.4 7-12a7 7 0 0 0-14 0c0 4.6 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>',
+  person: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
   mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   star: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
@@ -505,6 +507,7 @@ ${b.pets.allowed ? `<p><a href="${root}pet-friendly/">More pet-friendly stays in
 ${parseable ? `<p class="bz-open" data-open='${JSON.stringify(week)}' hidden></p>` : ''}
 <table>${hoursRows}</table><p class="fine">Times are South African time.</p></section>`);
   const contactRows = [
+    b.contactName && `<li><span class="bz-contact-person">${icon('person')}<span>${esc(b.contactName)}</span></span></li>`,
     tel && `<li><a href="tel:${tel}" data-track="call_click">${icon('call')}<span>${esc(prettyPhone(b.phone))}</span></a></li>`,
     wa && `<li><a href="https://wa.me/${wa}" target="_blank" rel="noopener" data-track="whatsapp_click">${icon('whatsapp')}<span>WhatsApp ${esc(prettyPhone(b.whatsapp))}</span></a></li>`,
     b.email && `<li><a href="mailto:${esc(b.email)}">${icon('mail')}<span>${esc(b.email)}</span></a></li>`,
@@ -610,7 +613,7 @@ ${highlights.length ? `<ul class="bz-highlights">${highlights.map((h) => `<li>${
 </div>
 ${gallery}
 </header>
-<nav class="bz-actions" aria-label="Quick actions"><div class="bz-actions-in">${actions.join('')}</div></nav>
+${b.extra ? readFileSync(join(ROOT, b.extra), 'utf8') : ''}<nav class="bz-actions" aria-label="Quick actions"><div class="bz-actions-in">${actions.join('')}</div></nav>
 <div class="bz-body">
 ${sections.join('\n')}
 </div>

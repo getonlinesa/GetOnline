@@ -11,10 +11,22 @@
     "Toys, jumping castle and décor on request"
   ],
   "steps": [
-    { "name": "You tell us", "note": "The theme, your child's name and age, and the date." },
-    { "name": "We design", "note": "You get a design for the invitation and the box." },
-    { "name": "You say yes", "note": "Have a look and tell us what to tweak." },
-    { "name": "Party!", "note": "Invitations are out and boxes are ready." }
+    {
+      "name": "You tell us",
+      "note": "The theme, your child's name and age, and the date."
+    },
+    {
+      "name": "We design",
+      "note": "You get a design for the invitation and the box."
+    },
+    {
+      "name": "You say yes",
+      "note": "Have a look and tell us what to tweak."
+    },
+    {
+      "name": "Party!",
+      "note": "Invitations are out and boxes are ready."
+    }
   ],
   "photos": [
     "/assets/businesses/tiny-tots-parties/table.webp",
@@ -26,7 +38,10 @@
     "/assets/businesses/tiny-tots-parties/box-kitchen.webp",
     "/assets/businesses/tiny-tots-parties/deer-bag.webp"
   ],
-  "website": "https://getonlinesa.co.za/demo/tiny-tots-parties/",
+  "extra": "data/extras/tiny-tots-parties.html",
+  "contactName": "Simone",
+  "phone": "+27837920831",
+  "whatsapp": "+27837920831",
   "featured": {
     "active": false,
     "until": null

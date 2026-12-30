@@ -42,6 +42,8 @@ Town settings (name, domain, logo letter and colours, sponsor, menu, tracking an
 
 Each item is `{ "name": "...", "note": "...", "price": "..." }`. Also optional on every page: `highlights` (3 short
 selling points), `quote` (pull quote; the tagline is used if missing), `social.facebook`, `social.instagram`, `priceRange`.
+`contactName` (a person to ask for, shown first in the Contact box) and `extra` (path to an HTML snippet, e.g.
+`data/extras/<slug>.html`, placed under the top photos; keep its CSS scoped to its own class).
 
 ### Pet-friendly stays
 Stay listings can say whether pets are welcome with `pets`:
