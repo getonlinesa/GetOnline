@@ -449,3 +449,8 @@ body{background:#fff;color:#000;font-size:11pt}
 .form-done:focus{outline:none}
 .page-extras{gap:.85rem;margin-top:.4rem}
 .page-extras label{display:grid;gap:.3rem}
+/* Sample Business cards: an open spot for a real listing */
+.card-vacant{position:relative}
+.card-vacant .vacant-tag{position:absolute;left:50%;bottom:14%;transform:translateX(-50%);white-space:nowrap;background:#fffffff2;color:var(--accent);border:2px dashed var(--accent);font-weight:800;font-size:.95rem;padding:.45rem 1rem;border-radius:99px;box-shadow:0 6px 18px #0000002e;transition:transform .25s,background-color .25s,color .25s}
+.card-vacant .vacant-tag::before{content:"+";font-size:1.15em;margin-right:.4rem}
+.card-vacant:hover .vacant-tag,.card-vacant:focus-visible .vacant-tag{background:var(--accent);color:#fff;border-style:solid;transform:translateX(-50%) scale(1.05)}
