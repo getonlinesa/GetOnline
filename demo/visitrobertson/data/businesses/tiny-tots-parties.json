@@ -1,8 +1,8 @@
 {
-  "$comment": "Details from Simoné's sign-up on 30 Dec 2026 (terms accepted 10:43). Her description and stand-out points were in Afrikaans; shown here in English because the site is English.",
+  "$comment": "Details from Simoné's sign-up on 30 Dec 2026 (terms accepted 10:43). Her description and stand-out points were in Afrikaans; shown here in English because the site is English. Featured free until 30 Jan 2027 as a showcase sample (Francois, 30 Dec); it drops off by itself after that date. Category Services, not Events (she is a business).",
   "slug": "tiny-tots-parties",
   "name": "Tiny Tots Parties",
-  "category": "Events",
+  "category": "Services",
   "schemaType": "LocalBusiness",
   "tagline": "Parties for Kids",
   "quote": "Make your child's life more imaginative and give them the most beautiful party.",
@@ -151,8 +151,8 @@
     ]
   },
   "featured": {
-    "active": false,
-    "until": null
+    "active": true,
+    "until": "2027-01-30"
   },
   "theme": {
     "style": "playful",
