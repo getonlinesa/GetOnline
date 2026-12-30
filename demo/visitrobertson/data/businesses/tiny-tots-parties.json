@@ -1,0 +1,177 @@
+{
+  "$comment": "Details from Simoné's sign-up on 30 Dec 2026 (terms accepted 10:43). Her description and stand-out points were in Afrikaans; shown here in English because the site is English.",
+  "slug": "tiny-tots-parties",
+  "name": "Tiny Tots Parties",
+  "category": "Events",
+  "schemaType": "LocalBusiness",
+  "tagline": "Parties for Kids",
+  "quote": "Make your child's life more imaginative and give them the most beautiful party.",
+  "intro": {
+    "eyebrow": "Party invitations & party boxes",
+    "headline": "Invitations everyone",
+    "accent": "wants to say yes to.",
+    "text": "Plus party boxes the kids will squeal over. All designed around your child's theme, right down to the drink label.",
+    "quoteButton": "Get a quote",
+    "workButton": "See our work",
+    "points": [
+      "Any theme",
+      "Invitation + box = a set",
+      "Budget-friendly"
+    ]
+  },
+  "about": "I offer party boxes for parties, and we make the invitations and other decorations that go with a party. Every set is designed around your child's theme, from Minecraft and Gone Hunting to dinosaurs, football, unicorns or princesses, right down to the drink label. Send your theme and date on WhatsApp for a quote.",
+  "services": [
+    "Party invitations with your child's theme, name and age",
+    "Party boxes or bags, one per guest",
+    "Matching drink labels",
+    "Toys, jumping castle and décor on request"
+  ],
+  "steps": [
+    {
+      "name": "You tell us",
+      "note": "The theme, your child's name and age, and the date."
+    },
+    {
+      "name": "We design",
+      "note": "You get a design for the invitation and the box."
+    },
+    {
+      "name": "You say yes",
+      "note": "Have a look and tell us what to tweak."
+    },
+    {
+      "name": "Party!",
+      "note": "Invitations are out and boxes are ready."
+    }
+  ],
+  "photos": [
+    "/assets/businesses/tiny-tots-parties/cookies.webp",
+    "/assets/businesses/tiny-tots-parties/hunt-bag.webp",
+    "/assets/businesses/tiny-tots-parties/deer-bag.webp",
+    "/assets/businesses/tiny-tots-parties/table.webp",
+    "/assets/businesses/tiny-tots-parties/box-bottle.webp",
+    "/assets/businesses/tiny-tots-parties/closeup.webp",
+    "/assets/businesses/tiny-tots-parties/box-kitchen.webp",
+    "/assets/businesses/tiny-tots-parties/bottles.webp"
+  ],
+  "extra": "data/extras/tiny-tots-parties.html",
+  "contactName": "Simoné",
+  "phone": "+27837920831",
+  "whatsapp": "+27837920831",
+  "address": "R317, Robertson",
+  "hours": {
+    "Daily": "Anytime, just WhatsApp"
+  },
+  "priceRange": "Budget",
+  "booking": {
+    "methods": [
+      "whatsapp"
+    ],
+    "type": "appointment",
+    "externalUrl": null,
+    "title": "Plan your party",
+    "ask": "I'd like a quote for a party.",
+    "fields": [
+      {
+        "name": "need",
+        "label": "What do you need?",
+        "type": "checkboxes",
+        "options": [
+          "Invitations",
+          "Party boxes",
+          "Not sure yet"
+        ],
+        "msg": "Need"
+      },
+      {
+        "name": "theme",
+        "label": "Theme",
+        "type": "select",
+        "placeholder": "Choose or type below",
+        "options": [
+          "Minecraft",
+          "Gone Hunting",
+          "Dinosaurs",
+          "Unicorns",
+          "Football",
+          "Princesses",
+          "Another theme"
+        ],
+        "other": "Another theme"
+      },
+      {
+        "name": "themeIdeas",
+        "label": "Other theme / ideas",
+        "placeholder": "e.g. Space or mermaids",
+        "addsTo": "theme"
+      },
+      {
+        "name": "child",
+        "label": "Child's name",
+        "msg": "Child"
+      },
+      {
+        "name": "age",
+        "label": "Turning",
+        "type": "number",
+        "min": 1,
+        "max": 18,
+        "placeholder": "8"
+      },
+      {
+        "name": "date",
+        "label": "Party date",
+        "type": "date"
+      },
+      {
+        "name": "guests",
+        "label": "How many guests / boxes?",
+        "type": "number",
+        "min": 1,
+        "placeholder": "12",
+        "msg": "Guests / boxes"
+      },
+      {
+        "name": "name",
+        "label": "Your name"
+      },
+      {
+        "name": "phone",
+        "label": "Your number",
+        "type": "tel",
+        "placeholder": "082 000 0000",
+        "msg": "Number"
+      },
+      {
+        "name": "notes",
+        "label": "Anything else?",
+        "type": "textarea",
+        "msg": "Note"
+      }
+    ]
+  },
+  "featured": {
+    "active": false,
+    "until": null
+  },
+  "theme": {
+    "style": "playful",
+    "palette": {
+      "primary": "#855340",
+      "accent": "#D4553A",
+      "background": "#FBF3EA",
+      "text": "#3E2A22"
+    },
+    "logo": "/assets/businesses/tiny-tots-parties/logo-simone.webp",
+    "logoPlacement": "side",
+    "fonts": {
+      "heading": "Cormorant Garamond",
+      "body": "Nunito"
+    }
+  },
+  "highlights": [
+    "Neatness",
+    "Originality",
+    "Budget-friendly"
+  ]
+}

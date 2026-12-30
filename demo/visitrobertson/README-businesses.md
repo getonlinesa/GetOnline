@@ -42,6 +42,10 @@ Town settings (name, domain, logo letter and colours, sponsor, menu, tracking an
 
 Each item is `{ "name": "...", "note": "...", "price": "..." }`. Also optional on every page: `highlights` (3 short
 selling points), `quote` (pull quote; the tagline is used if missing), `social.facebook`, `social.instagram`, `priceRange`.
+`contactName` (a person to ask for, shown first in the Contact box) and `extra` (path to an HTML snippet, e.g.
+`data/extras/<slug>.html`, placed under the top photos; keep its CSS scoped to its own class).
+`theme.logoPlacement: "side"` shows the logo large on the right of the page heading instead of small above it.
+`steps` ("How it works") also shows for categories other than Services.
 
 ### Pet-friendly stays
 Stay listings can say whether pets are welcome with `pets`:
@@ -55,6 +59,20 @@ a place on `/pet-friendly/` and in the directory's "Pet-friendly stays" filter (
 `email` (same form, sent by email: needs the booking endpoint below) and `external` (a "Book online" button to
 `booking.externalUrl`, e.g. Dineplan, NightsBridge or Quicket; `referralParam` + `referralCode` are added to that link).
 `booking.type`: `table`, `room`, `tickets` or `appointment`.
+`intro` (optional) gives the top of the page a fuller welcome, written in the page's language: `eyebrow` (small
+line over the heading), `headline` and `accent` (the end of the headline, in italics), `text`, `quoteButton`
+(opens the booking popup, or WhatsApp), `workButton` (scrolls to the photos) and `points` (short phrases with
+hearts; they replace `highlights` at the top). The business name stays in the heading, in small italics. With
+`theme.logoPlacement` `"side"` the logo then shows large in a card on the right. See `tiny-tots-parties.json`.
+
+`booking.fields` (optional) swaps the date, time and people questions for the listing's own, in the page's language.
+Each entry has `name` (letters and digits), `label`, and `type`: `text` (default), `number`, `date`, `time`, `tel`,
+`email`, `textarea`, `select` or `checkboxes` (both need `options`). Optional: `placeholder`, `min`, `max`,
+`required`, `wide` (full row), `msg` (shorter label in the WhatsApp message), `other` on a select (the "another one"
+option, left out of the message when the visitor types their own), and `addsTo` on a text field (its answer joins
+that select's line, e.g. "Theme: Minecraft / blue and green"). An entry named `name` places the required "Your name"
+field; without one it goes last. `booking.title` sets the popup heading and `booking.ask` the message's first
+sentence after "Hi, I found you on {town}.". The terms box always shows. See `tiny-tots-parties.json`.
 
 ### Featured
 `"featured": { "active": true, "until": "2027-03-31" }` gives the gold/wine badge and puts the business first in the

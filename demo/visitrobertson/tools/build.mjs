@@ -6,7 +6,7 @@
 //
 // No dependencies: plain Node 18+. See README-businesses.md.
 import { readFile, writeFile, readdir, mkdir, stat, rm } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -80,8 +80,9 @@ export const FONTS = {
 const FALLBACK = { serif: 'Georgia,"Times New Roman",serif', sans: 'system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif' };
 const SERIFS = new Set(['Zilla Slab', 'Cormorant Garamond', 'Fraunces']);
 const BOOKING_METHODS = ['whatsapp', 'email', 'external'];
+const FIELD_TYPES = ['text', 'number', 'date', 'time', 'tel', 'email', 'textarea', 'select', 'checkboxes'];
 const BOOKING_TYPES = { table: 'a table', room: 'a room', tickets: 'tickets', appointment: 'an appointment' };
-const KNOWN_KEYS = new Set(['slug', 'name', 'category', 'tagline', 'about', 'services', 'photos', 'hours', 'phone', 'whatsapp', 'email', 'address', 'geo', 'website', 'booking', 'featured', 'theme', 'highlights', 'social', 'quote', 'menu', 'rooms', 'amenities', 'checkIn', 'checkOut', 'products', 'experiences', 'steps', 'lineup', 'gallery', 'schemaType', 'priceRange', 'pets', '$comment']);
+const KNOWN_KEYS = new Set(['slug', 'name', 'category', 'tagline', 'about', 'services', 'photos', 'hours', 'phone', 'whatsapp', 'email', 'address', 'geo', 'website', 'booking', 'featured', 'theme', 'highlights', 'social', 'quote', 'menu', 'rooms', 'amenities', 'checkIn', 'checkOut', 'products', 'experiences', 'steps', 'lineup', 'gallery', 'schemaType', 'priceRange', 'pets', 'contactName', 'extra', 'intro', '$comment']);
 const SCHEMA = { Eat: 'FoodEstablishment', Stay: 'LodgingBusiness', Shop: 'Store', Do: 'LocalBusiness', Services: 'LocalBusiness', Events: 'LocalBusiness' };
 // Category sections: which list to show and how to head it.
 const OFFER = {
@@ -209,6 +210,7 @@ function validate(b, file, site, existingDirs) {
       if (b.category !== 'Stay') warn(where, '"pets" is only shown for Stay listings.');
     }
   }
+  if (b.extra && !existsSync(join(ROOT, b.extra))) fail(where, `extra not found: ${b.extra}`);
   if (b.website && !/^https?:\/\//.test(b.website)) fail(where, '"website" must start with https://');
   if (b.geo && (typeof b.geo.lat !== 'number' || typeof b.geo.lng !== 'number')) fail(where, '"geo" needs numeric lat and lng.');
   if (b.hours) {
@@ -224,6 +226,26 @@ function validate(b, file, site, existingDirs) {
     if (m.includes('external') && !/^https?:\/\//.test(b.booking.externalUrl || '')) fail(where, 'booking method "external" needs booking.externalUrl (https://...).');
     if (m.includes('whatsapp') && !b.whatsapp) warn(where, 'booking via WhatsApp needs a "whatsapp" number; the button is hidden.');
     if (m.includes('email') && !b.email) warn(where, 'booking by email needs an "email"; the option is hidden.');
+    if (b.booking.fields !== undefined) {
+      if (!Array.isArray(b.booking.fields) || !b.booking.fields.length) fail(where, 'booking.fields must be a list of fields (or leave it out for date, time and people).');
+      const seen = new Set();
+      for (const fl of b.booking.fields) {
+        if (!fl || !/^[a-zA-Z][a-zA-Z0-9]*$/.test(fl.name || '')) fail(where, 'every booking.fields entry needs a "name" made of letters and digits, e.g. "childName".');
+        if (seen.has(fl.name)) fail(where, `booking.fields: "${fl.name}" is used twice.`);
+        seen.add(fl.name);
+        if (['method', 'company', 'email'].includes(fl.name)) fail(where, `booking.fields: "${fl.name}" is kept for the form itself; pick another name.`);
+        if (fl.name === 'name') continue;
+        if (!FIELD_TYPES.includes(fl.type || 'text')) fail(where, `booking.fields "${fl.name}": unknown type "${fl.type}". Use: ${FIELD_TYPES.join(', ')}.`);
+        if (!fl.label) fail(where, `booking.fields "${fl.name}" needs a "label".`);
+        if (['select', 'checkboxes'].includes(fl.type) && !(Array.isArray(fl.options) && fl.options.length)) fail(where, `booking.fields "${fl.name}" needs "options".`);
+      }
+      for (const fl of b.booking.fields) if (fl.addsTo && !b.booking.fields.some((x) => x.name === fl.addsTo && x.type === 'select')) fail(where, `booking.fields "${fl.name}": addsTo must name a select field.`);
+    }
+  }
+  if (b.intro !== undefined) {
+    const it = b.intro;
+    if (!it || typeof it !== 'object' || !it.headline) fail(where, 'intro needs at least a "headline" (see README).');
+    if (it.points !== undefined && !Array.isArray(it.points)) fail(where, 'intro.points must be a list of short phrases.');
   }
   if (b.featured?.until && !/^\d{4}-\d{2}-\d{2}$/.test(b.featured.until)) fail(where, 'featured.until must be a date like 2027-03-31.');
   const t = b.theme || {};
@@ -244,7 +266,7 @@ function resolveTheme(b) {
   const palette = { ...(t.style ? base.palette : cat.palette), ...(t.palette || {}) };
   const fonts = { ...base.fonts, ...(t.fonts || {}) };
   const hero = t.hero || base.hero;
-  return { style, palette, fonts, hero, logo: t.logo || null, defaulted: !b.theme };
+  return { style, palette, fonts, hero, logo: t.logo || null, logoSide: t.logoPlacement === 'side' && !!t.logo, defaulted: !b.theme };
 }
 function checkContrast(b, theme) {
   const where = `data/businesses/${b.slug}.json`;
@@ -272,6 +294,7 @@ const ICON = {
   add: '<path d="M12 5v14M5 12h14"/>',
   share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>',
   pin: '<path d="M12 22s7-7.4 7-12a7 7 0 0 0-14 0c0 4.6 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>',
+  person: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
   mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   star: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
@@ -457,7 +480,7 @@ function businessPage(b, ctx) {
 
   // --- hero gallery (swipeable scroll-snap track; first image eager, rest lazy)
   const slides = photos.map((p, i) => `<figure class="bz-slide"><img src="${root}${p.src}"${p.srcset ? ` srcset="${p.srcset.split(', ').map((s) => root + s).join(', ')}" sizes="(min-width: 900px) 60vw, 100vw"` : ''} alt="${esc(`${b.name}, photo ${i + 1}`)}" width="${p.w}" height="${p.h}"${i ? ' loading="lazy" decoding="async"' : ' fetchpriority="high"'}></figure>`).join('');
-  const gallery = photos.length ? `<div class="bz-gallery" data-gallery>
+  const gallery = photos.length ? `<div class="bz-gallery" id="photos" data-gallery>
 <div class="bz-track" tabindex="0" role="region" aria-label="Photos of ${esc(b.name)}. Swipe or use the arrow keys.">${slides}</div>
 ${photos.length > 1 ? `<button type="button" class="bz-nav prev" data-go="-1" aria-label="Previous photo">‹</button><button type="button" class="bz-nav next" data-go="1" aria-label="Next photo">›</button>
 <div class="bz-dots">${photos.map((_, i) => `<button type="button" data-dot="${i}" aria-label="Photo ${i + 1}"${i ? '' : ' aria-current="true"'}></button>`).join('')}</div>` : ''}
@@ -491,6 +514,9 @@ ${website ? `<p><a class="bz-btn bz-btn-primary" href="${esc(website)}" target="
 ${b.category === 'Stay' && (b.checkIn || b.checkOut) ? `<p class="bz-times">${b.checkIn ? `Check-in from <strong>${esc(b.checkIn)}</strong>` : ''}${b.checkIn && b.checkOut ? ' · ' : ''}${b.checkOut ? `Check-out by <strong>${esc(b.checkOut)}</strong>` : ''}</p>` : ''}
 ${b.amenities?.length ? `<ul class="bz-chips" aria-label="Amenities">${b.amenities.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>` : ''}
 </div></section>`);
+  if (offerKey !== 'steps' && b.steps?.length) sections.push(`<section class="bz-sec bz-offer bz-offer-steps reveal" aria-labelledby="h-steps"><div class="bz-sec-in">
+<h2 id="h-steps">How it works</h2><ul class="bz-list">${listItems(b.steps, 'steps')}</ul>
+</div></section>`);
   if (b.category === 'Stay' && b.pets) sections.push(`<section class="bz-sec bz-pets reveal" id="pets" aria-labelledby="h-pets"><div class="bz-sec-in">
 <h2 id="h-pets">${b.pets.allowed ? 'Pet-friendly stay' : 'Pets'}</h2>
 ${b.pets.allowed ? `<ul class="bz-ticks">${petFacts(b.pets).map((f) => `<li>${icon('check')}<span>${esc(f)}</span></li>`).join('')}</ul>` : '<p>Sorry, no pets at this stay.</p>'}
@@ -505,6 +531,7 @@ ${b.pets.allowed ? `<p><a href="${root}pet-friendly/">More pet-friendly stays in
 ${parseable ? `<p class="bz-open" data-open='${JSON.stringify(week)}' hidden></p>` : ''}
 <table>${hoursRows}</table><p class="fine">Times are South African time.</p></section>`);
   const contactRows = [
+    b.contactName && `<li><span class="bz-contact-person">${icon('person')}<span>${esc(b.contactName)}</span></span></li>`,
     tel && `<li><a href="tel:${tel}" data-track="call_click">${icon('call')}<span>${esc(prettyPhone(b.phone))}</span></a></li>`,
     wa && `<li><a href="https://wa.me/${wa}" target="_blank" rel="noopener" data-track="whatsapp_click">${icon('whatsapp')}<span>WhatsApp ${esc(prettyPhone(b.whatsapp))}</span></a></li>`,
     b.email && `<li><a href="mailto:${esc(b.email)}">${icon('mail')}<span>${esc(b.email)}</span></a></li>`,
@@ -525,17 +552,41 @@ ${b.address ? `<p class="bz-address">${esc(b.address)}</p>` : ''}
   }
 
   // --- booking dialog
+  // booking.fields: the listing's own questions in place of date, time and people (see README).
+  function bookingFields(fields) {
+    const a = (fl, k, attr = k) => (fl[k] !== undefined && fl[k] !== '' ? ` ${attr}="${esc(fl[k])}"` : '');
+    const msg = (fl) => ` data-msg="${esc(fl.msg || String(fl.label).replace(/[?*:\s]+$/, ''))}"`;
+    const one = (fl) => {
+      if (fl.name === 'name') return `<label>${esc(fl.label || 'Your name')} *<input type="text" name="name" autocomplete="name" required maxlength="80"></label>`;
+      const type = fl.type || 'text';
+      const req = fl.required ? ' required' : '';
+      const star = fl.required ? ' *' : '';
+      if (type === 'checkboxes') return `<fieldset class="bz-checks bz-wide" data-field="${esc(fl.name)}"${msg(fl)}><legend>${esc(fl.label)}${star}</legend>${fl.options.map((o) => `<label><input type="checkbox" name="${esc(fl.name)}" value="${esc(o)}"> ${esc(o)}</label>`).join('')}</fieldset>`;
+      const wide = fl.wide || type === 'textarea' ? ' class="bz-wide"' : '';
+      const data = ` data-field="${esc(fl.name)}"${msg(fl)}${fl.addsTo ? ` data-adds-to="${esc(fl.addsTo)}"` : ''}${fl.other ? ` data-other="${esc(fl.other)}"` : ''}`;
+      let input;
+      if (type === 'select') input = `<select name="${esc(fl.name)}"${req}${data}><option value="">${esc(fl.placeholder || 'Choose one')}</option>${fl.options.map((o) => `<option>${esc(o)}</option>`).join('')}</select>`;
+      else if (type === 'textarea') input = `<textarea name="${esc(fl.name)}" rows="3" maxlength="600"${a(fl, 'placeholder')}${req}${data}></textarea>`;
+      else {
+        const extra = type === 'number' ? ' inputmode="numeric"' : type === 'tel' ? ' inputmode="tel" autocomplete="tel"' : type === 'email' ? ' autocomplete="email"' : '';
+        input = `<input type="${type}" name="${esc(fl.name)}"${type === 'text' || type === 'tel' || type === 'email' ? ' maxlength="120"' : ''}${a(fl, 'placeholder')}${a(fl, 'min')}${a(fl, 'max')}${extra}${req}${data}>`;
+      }
+      return `<label${wide}>${esc(fl.label)}${star}${input}</label>`;
+    };
+    const list = fields.some((fl) => fl.name === 'name') ? fields : [...fields, { name: 'name' }];
+    return `<div class="bz-fields">\n${list.map(one).join('\n')}\n</div>`;
+  }
   const what = BOOKING_TYPES[booking?.type] || 'an appointment';
   const bookDialog = canWA || canEmail ? `<dialog class="bz-dialog" id="book-dialog" aria-labelledby="book-title">
-<form class="bz-book" data-book data-type="${esc(booking.type)}" data-what="${esc(what)}" data-site="${esc(site.siteName)}"${canWA ? ` data-wa="${wa}"` : ''}${canEmail ? ' data-email="1"' : ''}>
-<h2 id="book-title">Book ${esc(what)}</h2>
+<form class="bz-book" data-book data-type="${esc(booking.type)}" data-what="${esc(what)}" data-site="${esc(site.siteName)}"${booking.fields ? ` data-custom data-ask="${esc(booking.ask || `I'd like to ask about ${what}.`)}"` : ''}${canWA ? ` data-wa="${wa}"` : ''}${canEmail ? ' data-email="1"' : ''}>
+<h2 id="book-title">${esc(booking.title || `Book ${what}`)}</h2>
 <p class="fine">${canWA ? `Fill this in and we'll open WhatsApp with your message ready. Press send and ${esc(plainName(b.name))} confirms with you directly.` : `${esc(plainName(b.name))} confirms with you directly.`}</p>
-<div class="bz-fields">
+${booking.fields ? bookingFields(booking.fields) : `<div class="bz-fields">
 <label>Date<input type="date" name="date" required></label>
 <label>${booking.type === 'room' ? 'Arrival time' : 'Time'}<input type="time" name="time" required></label>
 <label>Number of people<input type="number" name="people" min="1" max="99" value="2" required inputmode="numeric"></label>
 <label>Your name<input type="text" name="name" autocomplete="name" required maxlength="80"></label>
-</div>
+</div>`}
 ${canWA && canEmail ? `<fieldset class="bz-method"><legend>Send my request by</legend><label><input type="radio" name="method" value="whatsapp" checked> WhatsApp</label><label><input type="radio" name="method" value="email"> Email</label></fieldset>` : `<input type="hidden" name="method" value="${canWA ? 'whatsapp' : 'email'}">`}
 ${canEmail ? `<div class="bz-email-only"${canWA ? ' hidden' : ''}>
 <label>Your email<input type="email" name="email" autocomplete="email" maxlength="120"></label>
@@ -582,7 +633,7 @@ ${external ? `<p class="fine">Prefer to book online? <a href="${esc(external)}" 
 <link rel="stylesheet" href="${root}assets/biz/style-${th.style}.css?v=${versions[th.style]}">
 <style>
 ${fontFaces(th.fonts, root)}
-.bz{--p:${pal.primary};--a:${pal.accent};--bg:${pal.background};--tx:${pal.text};--on-p:${bestOn(pal.primary, pal.text)};--on-a:${bestOn(pal.accent, pal.text)};--fh:${fontStack(th.fonts.heading)};--fb:${fontStack(th.fonts.body)}}
+.bz,.bz-dialog{--p:${pal.primary};--a:${pal.accent};--bg:${pal.background};--tx:${pal.text};--on-p:${bestOn(pal.primary, pal.text)};--on-a:${bestOn(pal.accent, pal.text)};--fh:${fontStack(th.fonts.heading)};--fb:${fontStack(th.fonts.body)}}
 </style>
 <meta property="og:type" content="business.business">
 <meta property="og:site_name" content="${esc(site.siteName)}">
@@ -594,23 +645,29 @@ ${ogImage ? `<meta property="og:image" content="${esc(ogImage)}">\n<meta propert
 <meta name="twitter:description" content="${esc(description)}">
 ${ogImage ? `<meta name="twitter:image" content="${esc(ogImage)}">\n` : ''}<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`;
 
+  const intro = b.intro || null;
   const body = `<main id="main">
 <div class="bz bz--${th.style} hero--${th.hero}${featured ? ' is-featured' : ''}" data-slug="${b.slug}" data-canonical="${esc(canonical)}" data-name="${esc(b.name)}">
 <p class="crumbs bz-crumbs"><a href="${root}directory/">Directory</a> › <a href="${root}directory/?cat=${encodeURIComponent(b.category)}">${esc(b.category)}</a></p>
-<header class="bz-hero">
+<header class="bz-hero${th.logoSide ? ' has-side-logo' : ''}${intro ? ' has-intro' : ''}">
 <div class="bz-hero-text">
-${logo}
+${th.logoSide ? '' : logo}
 <p class="bz-cat">${icon(b.category)}<span>${esc(b.category)} · ${esc(town)}</span></p>
 ${site.sampleMode && /^Sample Business/i.test(b.name) ? '<p class="bz-sample">Sample Business</p>' : ''}
-<h1>${esc(plainName(b.name))}${/^Sample Business/i.test(b.name) ? '<span class="sr"> (Sample Business)</span>' : ''}</h1>
-${b.tagline ? `<p class="bz-tagline">${esc(b.tagline)}</p>` : ''}
+${intro ? `${intro.eyebrow ? `<p class="bz-eyebrow">${esc(intro.eyebrow)}</p>` : ''}
+<h1><span class="bz-h1-name">${esc(plainName(b.name))}</span> <span class="bz-headline">${esc(intro.headline)}${intro.accent ? ` <em>${esc(intro.accent)}</em>` : ''}</span></h1>
+${intro.text ? `<p class="bz-lead">${esc(intro.text)}</p>` : ''}
+<div class="bz-intro-cta">${canWA || canEmail ? `<button type="button" class="bz-btn bz-btn-primary" data-open-book>${esc(intro.quoteButton || 'Get a quote')}</button>` : wa ? `<a class="bz-btn bz-btn-primary" href="https://wa.me/${wa}" target="_blank" rel="noopener" data-track="whatsapp_click">${esc(intro.quoteButton || 'Get a quote')}</a>` : ''}${photos.length ? `<a class="bz-btn bz-btn-line" href="#photos">${esc(intro.workButton || 'See our work')}</a>` : ''}</div>
+${intro.points?.length ? `<ul class="bz-points">${intro.points.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}` : `<h1>${esc(plainName(b.name))}${/^Sample Business/i.test(b.name) ? '<span class="sr"> (Sample Business)</span>' : ''}</h1>
+${b.tagline ? `<p class="bz-tagline">${esc(b.tagline)}</p>` : ''}`}
 ${featured ? `<p class="bz-badge"${b.featured.until ? ` data-featured-until="${b.featured.until}"` : ''}>${icon('star')}<span>Featured in ${esc(town)}</span></p>` : ''}
 ${(ctx.routesOf.get(b.slug) || []).map((r) => `<p class="bz-route">${icon('pin')}<span>Part of the <a href="${root}${r._url}">${esc(r.title)}</a></span></p>`).join('')}
-${highlights.length ? `<ul class="bz-highlights">${highlights.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>` : ''}
+${highlights.length && !intro?.points?.length ? `<ul class="bz-highlights">${highlights.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>` : ''}
 </div>
+${th.logoSide ? `<figure class="bz-hero-logo${intro ? ' is-card' : ''}"><img src="${root}${th.logo.replace(/^\//, '')}" alt="${esc(plainName(b.name))} logo" width="${intro ? 600 : 260}" height="${intro ? 600 : 260}"${intro ? ' fetchpriority="high"' : ''}></figure>` : ''}
 ${gallery}
 </header>
-<nav class="bz-actions" aria-label="Quick actions"><div class="bz-actions-in">${actions.join('')}</div></nav>
+${b.extra ? readFileSync(join(ROOT, b.extra), 'utf8') : ''}<nav class="bz-actions" aria-label="Quick actions"><div class="bz-actions-in">${actions.join('')}</div></nav>
 <div class="bz-body">
 ${sections.join('\n')}
 </div>

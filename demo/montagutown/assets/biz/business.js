@@ -103,9 +103,10 @@
   const bookDialog = $('#book-dialog');
   const form = $('[data-book]');
   if (form) {
-    const date = form.elements.date;
-    date.min = today;
-    $$('[data-open-book]').forEach((b) => b.addEventListener('click', () => { dialogOpen(bookDialog); setTimeout(() => date.focus()); }));
+    const custom = 'custom' in form.dataset;
+    $$('input[type=date]', form).forEach((d) => { d.min = today; });
+    const first = $('input:not([type=hidden]),select,textarea', form);
+    $$('[data-open-book]').forEach((b) => b.addEventListener('click', () => { dialogOpen(bookDialog); setTimeout(() => first && first.focus()); }));
     const method = () => form.elements.method.value;
     const emailBox = $('.bz-email-only', form);
     const submit = $('[data-submit]', form);
@@ -120,7 +121,31 @@
 
     const longDate = (v) => new Date(`${v}T00:00:00Z`).toLocaleDateString('en-ZA', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
     // The message format is fixed by the brief; only the bracketed parts change.
+    // booking.fields: one "Label: answer" line per filled-in question, then the visitor's name.
+    const customMessage = (f) => {
+      const lines = [];
+      $$('[data-field]', form).forEach((el) => {
+        if (el.dataset.addsTo) return;
+        const key = el.dataset.field;
+        let v;
+        if (el.tagName === 'FIELDSET') v = f.getAll(key).join(', ');
+        else {
+          v = String(f.get(key) || '').trim();
+          if (v && el.type === 'date') v = longDate(v);
+          if (el.tagName === 'SELECT') {
+            if (v && v === el.dataset.other) v = '';
+            const extra = $(`[data-adds-to="${key}"]`, form);
+            const more = extra ? String(f.get(extra.dataset.field) || '').trim() : '';
+            if (more) v = v ? `${v} / ${more}` : more;
+          }
+          if (!v && el.tagName === 'SELECT' && f.get(key)) v = f.get(key);
+        }
+        if (v) lines.push(`${el.dataset.msg}: ${v}`);
+      });
+      return `Hi, I found you on ${form.dataset.site}. ${form.dataset.ask}\n\n${lines.join('\n')}${lines.length ? '\n\n' : ''}From: ${String(f.get('name')).trim()}`;
+    };
     const message = (f) => {
+      if (custom) return customMessage(f);
       const n = Number(f.get('people'));
       return `Hi, I found you on ${form.dataset.site}. I'd like to book ${form.dataset.what} for ${n} ${n === 1 ? 'person' : 'people'} on ${longDate(f.get('date'))} at ${f.get('time')}. Name: ${String(f.get('name')).trim()}.`;
     };
@@ -146,7 +171,7 @@
       }
       status.textContent = 'Sending…';
       try {
-        const res = await fetch(endpoint, { method: 'POST', body: JSON.stringify({ slug, date: f.get('date'), time: f.get('time'), people: f.get('people'), name: f.get('name'), email: f.get('email'), message: message(f), turnstile: f.get('cf-turnstile-response') || '' }), headers: { 'content-type': 'application/json' } });
+        const res = await fetch(endpoint, { method: 'POST', body: JSON.stringify({ slug, date: f.get('date'), time: f.get('time'), people: f.get('people'), answers: custom ? Object.fromEntries([...new Set([...f.keys()])].filter((k) => !['method', 'company', 'cf-turnstile-response'].includes(k)).map((k) => [k, f.getAll(k).join(', ')])) : undefined, name: f.get('name'), email: f.get('email'), message: message(f), turnstile: f.get('cf-turnstile-response') || '' }), headers: { 'content-type': 'application/json' } });
         if (!res.ok) throw new Error(res.status);
         form.reset();
         status.textContent = 'Request sent; the venue will confirm with you.';
