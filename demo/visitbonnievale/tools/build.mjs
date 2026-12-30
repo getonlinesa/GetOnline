@@ -82,7 +82,7 @@ const SERIFS = new Set(['Zilla Slab', 'Cormorant Garamond', 'Fraunces']);
 const BOOKING_METHODS = ['whatsapp', 'email', 'external'];
 const FIELD_TYPES = ['text', 'number', 'date', 'time', 'tel', 'email', 'textarea', 'select', 'checkboxes'];
 const BOOKING_TYPES = { table: 'a table', room: 'a room', tickets: 'tickets', appointment: 'an appointment' };
-const KNOWN_KEYS = new Set(['slug', 'name', 'category', 'tagline', 'about', 'services', 'photos', 'hours', 'phone', 'whatsapp', 'email', 'address', 'geo', 'website', 'booking', 'featured', 'theme', 'highlights', 'social', 'quote', 'menu', 'rooms', 'amenities', 'checkIn', 'checkOut', 'products', 'experiences', 'steps', 'lineup', 'gallery', 'schemaType', 'priceRange', 'pets', 'contactName', 'extra', '$comment']);
+const KNOWN_KEYS = new Set(['slug', 'name', 'category', 'tagline', 'about', 'services', 'photos', 'hours', 'phone', 'whatsapp', 'email', 'address', 'geo', 'website', 'booking', 'featured', 'theme', 'highlights', 'social', 'quote', 'menu', 'rooms', 'amenities', 'checkIn', 'checkOut', 'products', 'experiences', 'steps', 'lineup', 'gallery', 'schemaType', 'priceRange', 'pets', 'contactName', 'extra', 'intro', '$comment']);
 const SCHEMA = { Eat: 'FoodEstablishment', Stay: 'LodgingBusiness', Shop: 'Store', Do: 'LocalBusiness', Services: 'LocalBusiness', Events: 'LocalBusiness' };
 // Category sections: which list to show and how to head it.
 const OFFER = {
@@ -241,6 +241,11 @@ function validate(b, file, site, existingDirs) {
       }
       for (const fl of b.booking.fields) if (fl.addsTo && !b.booking.fields.some((x) => x.name === fl.addsTo && x.type === 'select')) fail(where, `booking.fields "${fl.name}": addsTo must name a select field.`);
     }
+  }
+  if (b.intro !== undefined) {
+    const it = b.intro;
+    if (!it || typeof it !== 'object' || !it.headline) fail(where, 'intro needs at least a "headline" (see README).');
+    if (it.points !== undefined && !Array.isArray(it.points)) fail(where, 'intro.points must be a list of short phrases.');
   }
   if (b.featured?.until && !/^\d{4}-\d{2}-\d{2}$/.test(b.featured.until)) fail(where, 'featured.until must be a date like 2027-03-31.');
   const t = b.theme || {};
@@ -475,7 +480,7 @@ function businessPage(b, ctx) {
 
   // --- hero gallery (swipeable scroll-snap track; first image eager, rest lazy)
   const slides = photos.map((p, i) => `<figure class="bz-slide"><img src="${root}${p.src}"${p.srcset ? ` srcset="${p.srcset.split(', ').map((s) => root + s).join(', ')}" sizes="(min-width: 900px) 60vw, 100vw"` : ''} alt="${esc(`${b.name}, photo ${i + 1}`)}" width="${p.w}" height="${p.h}"${i ? ' loading="lazy" decoding="async"' : ' fetchpriority="high"'}></figure>`).join('');
-  const gallery = photos.length ? `<div class="bz-gallery" data-gallery>
+  const gallery = photos.length ? `<div class="bz-gallery" id="photos" data-gallery>
 <div class="bz-track" tabindex="0" role="region" aria-label="Photos of ${esc(b.name)}. Swipe or use the arrow keys.">${slides}</div>
 ${photos.length > 1 ? `<button type="button" class="bz-nav prev" data-go="-1" aria-label="Previous photo">‹</button><button type="button" class="bz-nav next" data-go="1" aria-label="Next photo">›</button>
 <div class="bz-dots">${photos.map((_, i) => `<button type="button" data-dot="${i}" aria-label="Photo ${i + 1}"${i ? '' : ' aria-current="true"'}></button>`).join('')}</div>` : ''}
@@ -640,21 +645,26 @@ ${ogImage ? `<meta property="og:image" content="${esc(ogImage)}">\n<meta propert
 <meta name="twitter:description" content="${esc(description)}">
 ${ogImage ? `<meta name="twitter:image" content="${esc(ogImage)}">\n` : ''}<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`;
 
+  const intro = b.intro || null;
   const body = `<main id="main">
 <div class="bz bz--${th.style} hero--${th.hero}${featured ? ' is-featured' : ''}" data-slug="${b.slug}" data-canonical="${esc(canonical)}" data-name="${esc(b.name)}">
 <p class="crumbs bz-crumbs"><a href="${root}directory/">Directory</a> › <a href="${root}directory/?cat=${encodeURIComponent(b.category)}">${esc(b.category)}</a></p>
-<header class="bz-hero${th.logoSide ? ' has-side-logo' : ''}">
+<header class="bz-hero${th.logoSide ? ' has-side-logo' : ''}${intro ? ' has-intro' : ''}">
 <div class="bz-hero-text">
 ${th.logoSide ? '' : logo}
 <p class="bz-cat">${icon(b.category)}<span>${esc(b.category)} · ${esc(town)}</span></p>
 ${site.sampleMode && /^Sample Business/i.test(b.name) ? '<p class="bz-sample">Sample Business</p>' : ''}
-<h1>${esc(plainName(b.name))}${/^Sample Business/i.test(b.name) ? '<span class="sr"> (Sample Business)</span>' : ''}</h1>
-${b.tagline ? `<p class="bz-tagline">${esc(b.tagline)}</p>` : ''}
+${intro ? `${intro.eyebrow ? `<p class="bz-eyebrow">${esc(intro.eyebrow)}</p>` : ''}
+<h1><span class="bz-h1-name">${esc(plainName(b.name))}</span> <span class="bz-headline">${esc(intro.headline)}${intro.accent ? ` <em>${esc(intro.accent)}</em>` : ''}</span></h1>
+${intro.text ? `<p class="bz-lead">${esc(intro.text)}</p>` : ''}
+<div class="bz-intro-cta">${canWA || canEmail ? `<button type="button" class="bz-btn bz-btn-primary" data-open-book>${esc(intro.quoteButton || 'Get a quote')}</button>` : wa ? `<a class="bz-btn bz-btn-primary" href="https://wa.me/${wa}" target="_blank" rel="noopener" data-track="whatsapp_click">${esc(intro.quoteButton || 'Get a quote')}</a>` : ''}${photos.length ? `<a class="bz-btn bz-btn-line" href="#photos">${esc(intro.workButton || 'See our work')}</a>` : ''}</div>
+${intro.points?.length ? `<ul class="bz-points">${intro.points.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}` : `<h1>${esc(plainName(b.name))}${/^Sample Business/i.test(b.name) ? '<span class="sr"> (Sample Business)</span>' : ''}</h1>
+${b.tagline ? `<p class="bz-tagline">${esc(b.tagline)}</p>` : ''}`}
 ${featured ? `<p class="bz-badge"${b.featured.until ? ` data-featured-until="${b.featured.until}"` : ''}>${icon('star')}<span>Featured in ${esc(town)}</span></p>` : ''}
 ${(ctx.routesOf.get(b.slug) || []).map((r) => `<p class="bz-route">${icon('pin')}<span>Part of the <a href="${root}${r._url}">${esc(r.title)}</a></span></p>`).join('')}
-${highlights.length ? `<ul class="bz-highlights">${highlights.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>` : ''}
+${highlights.length && !intro?.points?.length ? `<ul class="bz-highlights">${highlights.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>` : ''}
 </div>
-${th.logoSide ? `<figure class="bz-hero-logo"><img src="${root}${th.logo.replace(/^\//, '')}" alt="${esc(plainName(b.name))} logo" width="260" height="260"></figure>` : ''}
+${th.logoSide ? `<figure class="bz-hero-logo${intro ? ' is-card' : ''}"><img src="${root}${th.logo.replace(/^\//, '')}" alt="${esc(plainName(b.name))} logo" width="${intro ? 600 : 260}" height="${intro ? 600 : 260}"${intro ? ' fetchpriority="high"' : ''}></figure>` : ''}
 ${gallery}
 </header>
 ${b.extra ? readFileSync(join(ROOT, b.extra), 'utf8') : ''}<nav class="bz-actions" aria-label="Quick actions"><div class="bz-actions-in">${actions.join('')}</div></nav>

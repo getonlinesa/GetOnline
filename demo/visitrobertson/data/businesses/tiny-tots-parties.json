@@ -6,6 +6,19 @@
   "schemaType": "LocalBusiness",
   "tagline": "Parties for Kids",
   "quote": "Make your child's life more imaginative and give them the most beautiful party.",
+  "intro": {
+    "eyebrow": "Party invitations & party boxes",
+    "headline": "Invitations everyone",
+    "accent": "wants to say yes to.",
+    "text": "Plus party boxes the kids will squeal over. All designed around your child's theme, right down to the drink label.",
+    "quoteButton": "Get a quote",
+    "workButton": "See our work",
+    "points": [
+      "Any theme",
+      "Invitation + box = a set",
+      "Budget-friendly"
+    ]
+  },
   "about": "I offer party boxes for parties, and we make the invitations and other decorations that go with a party. Every set is designed around your child's theme, from Minecraft and Gone Hunting to dinosaurs, football, unicorns or princesses, right down to the drink label. Send your theme and date on WhatsApp for a quote.",
   "services": [
     "Party invitations with your child's theme, name and age",
@@ -150,7 +163,11 @@
       "text": "#3E2A22"
     },
     "logo": "/assets/businesses/tiny-tots-parties/logo-simone.webp",
-    "logoPlacement": "side"
+    "logoPlacement": "side",
+    "fonts": {
+      "heading": "Cormorant Garamond",
+      "body": "Nunito"
+    }
   },
   "highlights": [
     "Neatness",

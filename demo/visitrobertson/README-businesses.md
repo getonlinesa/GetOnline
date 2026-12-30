@@ -59,6 +59,12 @@ a place on `/pet-friendly/` and in the directory's "Pet-friendly stays" filter (
 `email` (same form, sent by email: needs the booking endpoint below) and `external` (a "Book online" button to
 `booking.externalUrl`, e.g. Dineplan, NightsBridge or Quicket; `referralParam` + `referralCode` are added to that link).
 `booking.type`: `table`, `room`, `tickets` or `appointment`.
+`intro` (optional) gives the top of the page a fuller welcome, written in the page's language: `eyebrow` (small
+line over the heading), `headline` and `accent` (the end of the headline, in italics), `text`, `quoteButton`
+(opens the booking popup, or WhatsApp), `workButton` (scrolls to the photos) and `points` (short phrases with
+hearts; they replace `highlights` at the top). The business name stays in the heading, in small italics. With
+`theme.logoPlacement` `"side"` the logo then shows large in a card on the right. See `tiny-tots-parties.json`.
+
 `booking.fields` (optional) swaps the date, time and people questions for the listing's own, in the page's language.
 Each entry has `name` (letters and digits), `label`, and `type`: `text` (default), `number`, `date`, `time`, `tel`,
 `email`, `textarea`, `select` or `checkboxes` (both need `options`). Optional: `placeholder`, `min`, `max`,
