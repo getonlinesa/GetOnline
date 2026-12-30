@@ -55,7 +55,87 @@
       "whatsapp"
     ],
     "type": "appointment",
-    "externalUrl": null
+    "externalUrl": null,
+    "title": "Plan your party",
+    "ask": "I'd like a quote for a party.",
+    "fields": [
+      {
+        "name": "need",
+        "label": "What do you need?",
+        "type": "checkboxes",
+        "options": [
+          "Invitations",
+          "Party boxes",
+          "Not sure yet"
+        ],
+        "msg": "Need"
+      },
+      {
+        "name": "theme",
+        "label": "Theme",
+        "type": "select",
+        "placeholder": "Choose or type below",
+        "options": [
+          "Minecraft",
+          "Gone Hunting",
+          "Dinosaurs",
+          "Unicorns",
+          "Football",
+          "Princesses",
+          "Another theme"
+        ],
+        "other": "Another theme"
+      },
+      {
+        "name": "themeIdeas",
+        "label": "Other theme / ideas",
+        "placeholder": "e.g. Space or mermaids",
+        "addsTo": "theme"
+      },
+      {
+        "name": "child",
+        "label": "Child's name",
+        "msg": "Child"
+      },
+      {
+        "name": "age",
+        "label": "Turning",
+        "type": "number",
+        "min": 1,
+        "max": 18,
+        "placeholder": "8"
+      },
+      {
+        "name": "date",
+        "label": "Party date",
+        "type": "date"
+      },
+      {
+        "name": "guests",
+        "label": "How many guests / boxes?",
+        "type": "number",
+        "min": 1,
+        "placeholder": "12",
+        "msg": "Guests / boxes"
+      },
+      {
+        "name": "name",
+        "label": "Your name"
+      },
+      {
+        "name": "phone",
+        "label": "Your number",
+        "type": "tel",
+        "placeholder": "082 000 0000",
+        "msg": "Number"
+      },
+      {
+        "name": "notes",
+        "label": "Anything else?",
+        "type": "textarea",
+        "msg": "Note"
+      }
+    ]
   },
   "featured": {
     "active": false,

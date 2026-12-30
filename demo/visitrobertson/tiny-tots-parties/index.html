@@ -15,7 +15,7 @@
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Visit Robertson">
 <link rel="preload" href="../assets/fonts/baloo-2-600-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/styles.css?v=48f67306">
-<link rel="stylesheet" href="../assets/biz/base.css?v=53ec3499">
+<link rel="stylesheet" href="../assets/biz/base.css?v=d0f21567">
 <link rel="stylesheet" href="../assets/biz/style-playful.css?v=59dc7cfc">
 <style>
 @font-face{font-family:"Baloo 2";font-style:normal;font-weight:600 800;font-display:swap;src:url(../assets/fonts/baloo-2-600-800.woff2) format("woff2")}
@@ -226,14 +226,20 @@
 <p class="wrap fine report">Something wrong on this page? <a href="https://wa.me/27727535744?text=Hello%20Visit%20Robertson%2C%20something%20is%20wrong%20on%20the%20page%20for%20Tiny%20Tots%20Parties%20(https%3A%2F%2Fvisitrobertson.co.za%2Ftiny-tots-parties%2F)%3A%20" target="_blank" rel="noopener">Tell us on WhatsApp</a></p>
 <aside class="upsell wrap" aria-label="Get Online SA"><p><strong>Want a website and domain of your own?</strong> Get Online SA builds them in about 48 hours.</p><a class="btn btn-gold" href="https://getonlinesa.co.za" target="_blank" rel="noopener">Talk to Get Online SA</a></aside>
 <dialog class="bz-dialog" id="book-dialog" aria-labelledby="book-title">
-<form class="bz-book" data-book data-type="appointment" data-what="an appointment" data-site="Visit Robertson" data-wa="27837920831">
-<h2 id="book-title">Book an appointment</h2>
+<form class="bz-book" data-book data-type="appointment" data-what="an appointment" data-site="Visit Robertson" data-custom data-ask="I&#39;d like a quote for a party." data-wa="27837920831">
+<h2 id="book-title">Plan your party</h2>
 <p class="fine">Fill this in and we'll open WhatsApp with your message ready. Press send and Tiny Tots Parties confirms with you directly.</p>
 <div class="bz-fields">
-<label>Date<input type="date" name="date" required></label>
-<label>Time<input type="time" name="time" required></label>
-<label>Number of people<input type="number" name="people" min="1" max="99" value="2" required inputmode="numeric"></label>
-<label>Your name<input type="text" name="name" autocomplete="name" required maxlength="80"></label>
+<fieldset class="bz-checks bz-wide" data-field="need" data-msg="Need"><legend>What do you need?</legend><label><input type="checkbox" name="need" value="Invitations"> Invitations</label><label><input type="checkbox" name="need" value="Party boxes"> Party boxes</label><label><input type="checkbox" name="need" value="Not sure yet"> Not sure yet</label></fieldset>
+<label>Theme<select name="theme" data-field="theme" data-msg="Theme" data-other="Another theme"><option value="">Choose or type below</option><option>Minecraft</option><option>Gone Hunting</option><option>Dinosaurs</option><option>Unicorns</option><option>Football</option><option>Princesses</option><option>Another theme</option></select></label>
+<label>Other theme / ideas<input type="text" name="themeIdeas" maxlength="120" placeholder="e.g. Space or mermaids" data-field="themeIdeas" data-msg="Other theme / ideas" data-adds-to="theme"></label>
+<label>Child&#39;s name<input type="text" name="child" maxlength="120" data-field="child" data-msg="Child"></label>
+<label>Turning<input type="number" name="age" placeholder="8" min="1" max="18" inputmode="numeric" data-field="age" data-msg="Turning"></label>
+<label>Party date<input type="date" name="date" data-field="date" data-msg="Party date"></label>
+<label>How many guests / boxes?<input type="number" name="guests" placeholder="12" min="1" inputmode="numeric" data-field="guests" data-msg="Guests / boxes"></label>
+<label>Your name *<input type="text" name="name" autocomplete="name" required maxlength="80"></label>
+<label>Your number<input type="tel" name="phone" maxlength="120" placeholder="082 000 0000" inputmode="tel" autocomplete="tel" data-field="phone" data-msg="Number"></label>
+<label class="bz-wide">Anything else?<textarea name="notes" rows="3" maxlength="600" data-field="notes" data-msg="Note"></textarea></label>
 </div>
 <input type="hidden" name="method" value="whatsapp">
 
@@ -271,6 +277,6 @@
 <script src="../assets/data.js?v=08bc3aee" defer></script>
 <script src="../assets/track.js?v=48f88bcd" defer></script>
 <script src="../assets/app.js?v=8332b1d6" defer></script>
-<script src="../assets/biz/business.js?v=5ca037f1" defer></script>
+<script src="../assets/biz/business.js?v=f5664f37" defer></script>
 </body>
 </html>

@@ -80,6 +80,7 @@ export const FONTS = {
 const FALLBACK = { serif: 'Georgia,"Times New Roman",serif', sans: 'system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif' };
 const SERIFS = new Set(['Zilla Slab', 'Cormorant Garamond', 'Fraunces']);
 const BOOKING_METHODS = ['whatsapp', 'email', 'external'];
+const FIELD_TYPES = ['text', 'number', 'date', 'time', 'tel', 'email', 'textarea', 'select', 'checkboxes'];
 const BOOKING_TYPES = { table: 'a table', room: 'a room', tickets: 'tickets', appointment: 'an appointment' };
 const KNOWN_KEYS = new Set(['slug', 'name', 'category', 'tagline', 'about', 'services', 'photos', 'hours', 'phone', 'whatsapp', 'email', 'address', 'geo', 'website', 'booking', 'featured', 'theme', 'highlights', 'social', 'quote', 'menu', 'rooms', 'amenities', 'checkIn', 'checkOut', 'products', 'experiences', 'steps', 'lineup', 'gallery', 'schemaType', 'priceRange', 'pets', 'contactName', 'extra', '$comment']);
 const SCHEMA = { Eat: 'FoodEstablishment', Stay: 'LodgingBusiness', Shop: 'Store', Do: 'LocalBusiness', Services: 'LocalBusiness', Events: 'LocalBusiness' };
@@ -225,6 +226,21 @@ function validate(b, file, site, existingDirs) {
     if (m.includes('external') && !/^https?:\/\//.test(b.booking.externalUrl || '')) fail(where, 'booking method "external" needs booking.externalUrl (https://...).');
     if (m.includes('whatsapp') && !b.whatsapp) warn(where, 'booking via WhatsApp needs a "whatsapp" number; the button is hidden.');
     if (m.includes('email') && !b.email) warn(where, 'booking by email needs an "email"; the option is hidden.');
+    if (b.booking.fields !== undefined) {
+      if (!Array.isArray(b.booking.fields) || !b.booking.fields.length) fail(where, 'booking.fields must be a list of fields (or leave it out for date, time and people).');
+      const seen = new Set();
+      for (const fl of b.booking.fields) {
+        if (!fl || !/^[a-zA-Z][a-zA-Z0-9]*$/.test(fl.name || '')) fail(where, 'every booking.fields entry needs a "name" made of letters and digits, e.g. "childName".');
+        if (seen.has(fl.name)) fail(where, `booking.fields: "${fl.name}" is used twice.`);
+        seen.add(fl.name);
+        if (['method', 'company', 'email'].includes(fl.name)) fail(where, `booking.fields: "${fl.name}" is kept for the form itself; pick another name.`);
+        if (fl.name === 'name') continue;
+        if (!FIELD_TYPES.includes(fl.type || 'text')) fail(where, `booking.fields "${fl.name}": unknown type "${fl.type}". Use: ${FIELD_TYPES.join(', ')}.`);
+        if (!fl.label) fail(where, `booking.fields "${fl.name}" needs a "label".`);
+        if (['select', 'checkboxes'].includes(fl.type) && !(Array.isArray(fl.options) && fl.options.length)) fail(where, `booking.fields "${fl.name}" needs "options".`);
+      }
+      for (const fl of b.booking.fields) if (fl.addsTo && !b.booking.fields.some((x) => x.name === fl.addsTo && x.type === 'select')) fail(where, `booking.fields "${fl.name}": addsTo must name a select field.`);
+    }
   }
   if (b.featured?.until && !/^\d{4}-\d{2}-\d{2}$/.test(b.featured.until)) fail(where, 'featured.until must be a date like 2027-03-31.');
   const t = b.theme || {};
@@ -531,17 +547,41 @@ ${b.address ? `<p class="bz-address">${esc(b.address)}</p>` : ''}
   }
 
   // --- booking dialog
+  // booking.fields: the listing's own questions in place of date, time and people (see README).
+  function bookingFields(fields) {
+    const a = (fl, k, attr = k) => (fl[k] !== undefined && fl[k] !== '' ? ` ${attr}="${esc(fl[k])}"` : '');
+    const msg = (fl) => ` data-msg="${esc(fl.msg || String(fl.label).replace(/[?*:\s]+$/, ''))}"`;
+    const one = (fl) => {
+      if (fl.name === 'name') return `<label>${esc(fl.label || 'Your name')} *<input type="text" name="name" autocomplete="name" required maxlength="80"></label>`;
+      const type = fl.type || 'text';
+      const req = fl.required ? ' required' : '';
+      const star = fl.required ? ' *' : '';
+      if (type === 'checkboxes') return `<fieldset class="bz-checks bz-wide" data-field="${esc(fl.name)}"${msg(fl)}><legend>${esc(fl.label)}${star}</legend>${fl.options.map((o) => `<label><input type="checkbox" name="${esc(fl.name)}" value="${esc(o)}"> ${esc(o)}</label>`).join('')}</fieldset>`;
+      const wide = fl.wide || type === 'textarea' ? ' class="bz-wide"' : '';
+      const data = ` data-field="${esc(fl.name)}"${msg(fl)}${fl.addsTo ? ` data-adds-to="${esc(fl.addsTo)}"` : ''}${fl.other ? ` data-other="${esc(fl.other)}"` : ''}`;
+      let input;
+      if (type === 'select') input = `<select name="${esc(fl.name)}"${req}${data}><option value="">${esc(fl.placeholder || 'Choose one')}</option>${fl.options.map((o) => `<option>${esc(o)}</option>`).join('')}</select>`;
+      else if (type === 'textarea') input = `<textarea name="${esc(fl.name)}" rows="3" maxlength="600"${a(fl, 'placeholder')}${req}${data}></textarea>`;
+      else {
+        const extra = type === 'number' ? ' inputmode="numeric"' : type === 'tel' ? ' inputmode="tel" autocomplete="tel"' : type === 'email' ? ' autocomplete="email"' : '';
+        input = `<input type="${type}" name="${esc(fl.name)}"${type === 'text' || type === 'tel' || type === 'email' ? ' maxlength="120"' : ''}${a(fl, 'placeholder')}${a(fl, 'min')}${a(fl, 'max')}${extra}${req}${data}>`;
+      }
+      return `<label${wide}>${esc(fl.label)}${star}${input}</label>`;
+    };
+    const list = fields.some((fl) => fl.name === 'name') ? fields : [...fields, { name: 'name' }];
+    return `<div class="bz-fields">\n${list.map(one).join('\n')}\n</div>`;
+  }
   const what = BOOKING_TYPES[booking?.type] || 'an appointment';
   const bookDialog = canWA || canEmail ? `<dialog class="bz-dialog" id="book-dialog" aria-labelledby="book-title">
-<form class="bz-book" data-book data-type="${esc(booking.type)}" data-what="${esc(what)}" data-site="${esc(site.siteName)}"${canWA ? ` data-wa="${wa}"` : ''}${canEmail ? ' data-email="1"' : ''}>
-<h2 id="book-title">Book ${esc(what)}</h2>
+<form class="bz-book" data-book data-type="${esc(booking.type)}" data-what="${esc(what)}" data-site="${esc(site.siteName)}"${booking.fields ? ` data-custom data-ask="${esc(booking.ask || `I'd like to ask about ${what}.`)}"` : ''}${canWA ? ` data-wa="${wa}"` : ''}${canEmail ? ' data-email="1"' : ''}>
+<h2 id="book-title">${esc(booking.title || `Book ${what}`)}</h2>
 <p class="fine">${canWA ? `Fill this in and we'll open WhatsApp with your message ready. Press send and ${esc(plainName(b.name))} confirms with you directly.` : `${esc(plainName(b.name))} confirms with you directly.`}</p>
-<div class="bz-fields">
+${booking.fields ? bookingFields(booking.fields) : `<div class="bz-fields">
 <label>Date<input type="date" name="date" required></label>
 <label>${booking.type === 'room' ? 'Arrival time' : 'Time'}<input type="time" name="time" required></label>
 <label>Number of people<input type="number" name="people" min="1" max="99" value="2" required inputmode="numeric"></label>
 <label>Your name<input type="text" name="name" autocomplete="name" required maxlength="80"></label>
-</div>
+</div>`}
 ${canWA && canEmail ? `<fieldset class="bz-method"><legend>Send my request by</legend><label><input type="radio" name="method" value="whatsapp" checked> WhatsApp</label><label><input type="radio" name="method" value="email"> Email</label></fieldset>` : `<input type="hidden" name="method" value="${canWA ? 'whatsapp' : 'email'}">`}
 ${canEmail ? `<div class="bz-email-only"${canWA ? ' hidden' : ''}>
 <label>Your email<input type="email" name="email" autocomplete="email" maxlength="120"></label>
