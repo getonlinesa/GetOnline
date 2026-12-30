@@ -42,6 +42,7 @@
     "/assets/businesses/wildman-hunting-outdoor/camping.webp",
     "/assets/businesses/wildman-hunting-outdoor/roadside-sign.webp"
   ],
+  "illustration": "/assets/businesses/wildman-hunting-outdoor/illustration.svg",
   "hours": {
     "Mon-Fri": "09:00-17:00",
     "Sat": "09:00-14:00",

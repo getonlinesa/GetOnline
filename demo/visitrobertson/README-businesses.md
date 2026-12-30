@@ -25,6 +25,10 @@ Town settings (name, domain, logo letter and colours, sponsor, menu, tracking an
    then run `npm install` once and `npm run images` in `tools/`. That makes compressed WebP files (1600 px and 800 px)
    in `assets/businesses/<slug>/`. List them in `photos`, best photo first (it is also the WhatsApp/Facebook preview).
    A logo goes in `assets/businesses/<slug>/logo.svg` (or .png) and `theme.logo`.
+   Optional `illustration`: a drawing of the business in the site's flat art style (800 x 600, e.g.
+   `assets/businesses/<slug>/illustration.svg`). Its directory card then shows the drawing first and swaps to the first
+   photo on mouse hover, or by itself a second after the card scrolls into view on phones. With reduced motion turned
+   on, the card shows the photo only. The business's own page always leads with the real photos.
 5. **Build:** `node tools/build.mjs` (from `demo/visitrobertson/`). Errors (unknown category, bad slug, missing name,
    missing photo, slug that clashes with an existing page) stop the build and say what to fix. Warnings (low colour
    contrast, typos in field names) are worth fixing. `node tools/build.mjs --check` only validates.
