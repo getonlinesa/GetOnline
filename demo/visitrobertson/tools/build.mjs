@@ -633,7 +633,7 @@ ${external ? `<p class="fine">Prefer to book online? <a href="${esc(external)}" 
 <link rel="stylesheet" href="${root}assets/biz/style-${th.style}.css?v=${versions[th.style]}">
 <style>
 ${fontFaces(th.fonts, root)}
-.bz{--p:${pal.primary};--a:${pal.accent};--bg:${pal.background};--tx:${pal.text};--on-p:${bestOn(pal.primary, pal.text)};--on-a:${bestOn(pal.accent, pal.text)};--fh:${fontStack(th.fonts.heading)};--fb:${fontStack(th.fonts.body)}}
+.bz,.bz-dialog{--p:${pal.primary};--a:${pal.accent};--bg:${pal.background};--tx:${pal.text};--on-p:${bestOn(pal.primary, pal.text)};--on-a:${bestOn(pal.accent, pal.text)};--fh:${fontStack(th.fonts.heading)};--fb:${fontStack(th.fonts.body)}}
 </style>
 <meta property="og:type" content="business.business">
 <meta property="og:site_name" content="${esc(site.siteName)}">

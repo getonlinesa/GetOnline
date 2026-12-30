@@ -57,7 +57,7 @@
 .hero--full .bz-dots{bottom:auto;top:.8rem;justify-content:flex-end;padding-right:.8rem}
 .hero--collage .bz-hero{padding-top:1.25rem}
 /* intro hero (b.intro): eyebrow, big headline, lead, two buttons, heart points, logo in a card */
-.bz-hero.has-intro{padding:clamp(1.5rem,4vw,3rem) clamp(1rem,4vw,3rem);border-radius:28px;background:radial-gradient(700px 420px at 85% 10%,color-mix(in srgb,var(--a) 16%,var(--bg)),transparent 70%),radial-gradient(circle at 10% 14%,color-mix(in srgb,var(--a) 45%,#f7d98b) 0 5px,transparent 6px),radial-gradient(circle at 48% 6%,var(--a) 0 4px,transparent 5px),radial-gradient(circle at 94% 88%,color-mix(in srgb,var(--p) 40%,#c89f68) 0 6px,transparent 7px),var(--bg);column-gap:clamp(1.5rem,4vw,3.5rem)}
+.bz-hero.has-intro{padding:clamp(1.5rem,4vw,3rem) clamp(1rem,4vw,3rem);border-radius:28px;background:radial-gradient(700px 420px at 85% 10%,color-mix(in srgb,var(--a) 16%,var(--bg)),transparent 70%),radial-gradient(circle at 1.8% 2.5%,color-mix(in srgb,var(--a) 45%,#f7d98b) 0 5px,transparent 6px),radial-gradient(circle at 52% 3%,var(--a) 0 4px,transparent 5px),radial-gradient(circle at 97% 2%,color-mix(in srgb,var(--p) 40%,#c89f68) 0 6px,transparent 7px),var(--bg);column-gap:clamp(1.5rem,4vw,3.5rem)}
 .has-intro .bz-cat{margin-bottom:.9rem}
 .bz-eyebrow{display:flex;align-items:center;gap:.8rem;margin:0 0 1rem;font-size:.78rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--p)}
 .bz-eyebrow::before{content:"";width:34px;height:1px;background:var(--a);flex:none}
