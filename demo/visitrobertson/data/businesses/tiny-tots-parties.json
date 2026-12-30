@@ -1,0 +1,50 @@
+{
+  "slug": "tiny-tots-parties",
+  "name": "Tiny Tots Parties",
+  "category": "Services",
+  "tagline": "Party invitations and party boxes, designed around your child's theme.",
+  "about": "Tiny Tots Parties makes custom party invitations and party boxes for children's birthdays, all designed around your child's theme, right down to the drink label. Minecraft and Gone Hunting are two favourites, but dinosaurs, football, unicorns or anything your child loves works too. Each guest gets a box or bag packed with characters, snacks and a drink with its own label. Toys, a jumping castle or matching décor can be arranged on request. There is no price list, because every set is different: send your theme and date for a quote.",
+  "services": [
+    "Party invitations with your child's theme, name and age",
+    "Party boxes or bags, one per guest",
+    "Matching drink labels",
+    "Toys, jumping castle and décor on request"
+  ],
+  "steps": [
+    { "name": "You tell us", "note": "The theme, your child's name and age, and the date." },
+    { "name": "We design", "note": "You get a design for the invitation and the box." },
+    { "name": "You say yes", "note": "Have a look and tell us what to tweak." },
+    { "name": "Party!", "note": "Invitations are out and boxes are ready." }
+  ],
+  "photos": [
+    "/assets/businesses/tiny-tots-parties/table.webp",
+    "/assets/businesses/tiny-tots-parties/box-bottle.webp",
+    "/assets/businesses/tiny-tots-parties/closeup.webp",
+    "/assets/businesses/tiny-tots-parties/hunt-bag.webp",
+    "/assets/businesses/tiny-tots-parties/bottles.webp",
+    "/assets/businesses/tiny-tots-parties/cookies.webp",
+    "/assets/businesses/tiny-tots-parties/box-kitchen.webp",
+    "/assets/businesses/tiny-tots-parties/deer-bag.webp"
+  ],
+  "website": "https://getonlinesa.co.za/demo/tiny-tots-parties/",
+  "featured": {
+    "active": false,
+    "until": null
+  },
+  "theme": {
+    "style": "playful",
+    "palette": {
+      "primary": "#855340",
+      "accent": "#D4553A",
+      "background": "#FBF3EA",
+      "text": "#3E2A22"
+    },
+    "logo": "/assets/businesses/tiny-tots-parties/logo.webp"
+  },
+  "highlights": [
+    "Any theme your child loves",
+    "Invitations and boxes that match",
+    "Quote first, no price list"
+  ],
+  "quote": "Even the drink gets a theme."
+}
