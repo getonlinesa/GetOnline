@@ -29,14 +29,14 @@
     }
   ],
   "photos": [
+    "/assets/businesses/tiny-tots-parties/cookies.webp",
+    "/assets/businesses/tiny-tots-parties/hunt-bag.webp",
+    "/assets/businesses/tiny-tots-parties/deer-bag.webp",
     "/assets/businesses/tiny-tots-parties/table.webp",
     "/assets/businesses/tiny-tots-parties/box-bottle.webp",
     "/assets/businesses/tiny-tots-parties/closeup.webp",
-    "/assets/businesses/tiny-tots-parties/hunt-bag.webp",
-    "/assets/businesses/tiny-tots-parties/bottles.webp",
-    "/assets/businesses/tiny-tots-parties/cookies.webp",
     "/assets/businesses/tiny-tots-parties/box-kitchen.webp",
-    "/assets/businesses/tiny-tots-parties/deer-bag.webp"
+    "/assets/businesses/tiny-tots-parties/bottles.webp"
   ],
   "extra": "data/extras/tiny-tots-parties.html",
   "contactName": "Simone",
