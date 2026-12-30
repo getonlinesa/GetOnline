@@ -82,7 +82,7 @@ const SERIFS = new Set(['Zilla Slab', 'Cormorant Garamond', 'Fraunces']);
 const BOOKING_METHODS = ['whatsapp', 'email', 'external'];
 const FIELD_TYPES = ['text', 'number', 'date', 'time', 'tel', 'email', 'textarea', 'select', 'checkboxes'];
 const BOOKING_TYPES = { table: 'a table', room: 'a room', tickets: 'tickets', appointment: 'an appointment' };
-const KNOWN_KEYS = new Set(['slug', 'name', 'category', 'tagline', 'about', 'services', 'photos', 'hours', 'phone', 'whatsapp', 'email', 'address', 'geo', 'website', 'booking', 'featured', 'theme', 'highlights', 'social', 'quote', 'menu', 'rooms', 'amenities', 'checkIn', 'checkOut', 'products', 'experiences', 'steps', 'lineup', 'gallery', 'schemaType', 'priceRange', 'pets', 'contactName', 'extra', 'intro', '$comment']);
+const KNOWN_KEYS = new Set(['slug', 'name', 'category', 'tagline', 'about', 'services', 'photos', 'hours', 'phone', 'whatsapp', 'email', 'address', 'geo', 'website', 'booking', 'featured', 'theme', 'highlights', 'social', 'quote', 'menu', 'rooms', 'amenities', 'checkIn', 'checkOut', 'products', 'experiences', 'steps', 'lineup', 'gallery', 'schemaType', 'priceRange', 'pets', 'contactName', 'extra', 'intro', 'illustration', '$comment']);
 const SCHEMA = { Eat: 'FoodEstablishment', Stay: 'LodgingBusiness', Shop: 'Store', Do: 'LocalBusiness', Services: 'LocalBusiness', Events: 'LocalBusiness' };
 // Category sections: which list to show and how to head it.
 const OFFER = {
@@ -199,6 +199,9 @@ function validate(b, file, site, existingDirs) {
   for (const p of b.photos || []) if (!existsSync(join(ROOT, p))) fail(where, `photo not found: ${p}`);
   if (b.photos?.[0] && !/\.(jpe?g|png|webp)$/i.test(b.photos[0])) warn(where, 'the first photo is the WhatsApp and Facebook preview image; use a .webp, .jpg or .png for it.');
   if (!b.photos?.length) warn(where, 'no photos: the page uses a category placeholder.');
+  if (b.illustration != null && (typeof b.illustration !== 'string' || !/\.(svg|webp|png|jpe?g)$/i.test(b.illustration))) fail(where, '"illustration" must be the path of an .svg, .webp, .png or .jpg file.');
+  else if (b.illustration && !existsSync(join(ROOT, b.illustration))) fail(where, `illustration not found: ${b.illustration}`);
+  if (b.illustration && !b.photos?.length) warn(where, '"illustration" has no real photo to swap to; add photos.');
   for (const k of ['phone', 'whatsapp']) if (b[k] && !/^\+?[\d\s()-]{9,}$/.test(b[k])) fail(where, `"${k}" does not look like a phone number: ${b[k]}`);
   if (b.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(b.email)) fail(where, `bad email: ${b.email}`);
   if (b.pets != null) {
@@ -399,7 +402,7 @@ function petCard(b, root) {
 }
 
 // ---------------------------------------------------------------- listing cards (directory, home, planner, More in ...)
-function card(b, root, { eager = false } = {}) {
+function cardBase(b, root, { eager = false } = {}) {
   const img = b._cardImg;
   const search = [b.name, b.category, b.tagline, ...(b.services || []), petFriendly(b) ? 'pet-friendly pets dogs welcome' : ''].join(' ').toLowerCase();
   return `<article class="card${b._featured ? ' is-featured' : ''}" data-cat="${esc(b.category)}"${petFriendly(b) ? ' data-pets="1"' : ''} data-search="${esc(search)}"${b._featured && b.featured.until ? ` data-featured-until="${b.featured.until}"` : ''} data-name="${esc(plainName(b.name).toLowerCase())}"${/^Sample Business/i.test(b.name) ? ' data-sample="1"' : ''}>
@@ -407,6 +410,15 @@ function card(b, root, { eager = false } = {}) {
 ${b._featured ? '<span class="badge">Featured</span>' : ''}
 <div class="card-body"><p class="cat">${esc(b.category)}${petFriendly(b) ? ' <span class="pet-tag">Pet-friendly</span>' : ''}</p><h3><a href="${root}${b.slug}/">${esc(b.name)}</a></h3><p>${esc(b.tagline || '')}</p>
 <div class="actions"><a class="btn btn-line" href="${root}${b.slug}/">View page</a><button type="button" class="btn btn-add " data-add="${b.slug}" aria-pressed="false">Add to my day</button></div></div></article>`;
+}
+
+// A listing with "illustration" shows that drawing on its card first, then its real photo:
+// on hover with a mouse, and by itself a moment after the card scrolls into view on phones (assets/app.js).
+function card(b, root, opts) {
+  const html = cardBase(b, root, opts);
+  if (!b.illustration || !b.photos?.length) return html;
+  const lazy = opts?.eager ? '' : ' loading="lazy"';
+  return html.replace(/<a class="card-img([^"]*)"([^>]*)>(<img [^>]*>)/, (m, cls, attrs, photo) => `<a class="card-img card-swap${cls}"${attrs}>${photo.replace('<img ', '<img class="swap-photo" ')}<img class="swap-art" src="${root}${b.illustration.replace(/^\//, '')}" alt="" width="800" height="600"${lazy} decoding="async">`);
 }
 
 // ---------------------------------------------------------------- the business page

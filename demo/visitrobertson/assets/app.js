@@ -16,6 +16,19 @@
     new IntersectionObserver(([en]) => eventFloat.classList.toggle('away', en.isIntersecting), { rootMargin: '0px 0px -30% 0px' }).observe(eventForm);
   }
 
+  // ---------- cards with an illustration: on phones (no hover) the real photo fades in a second after the card is on screen ----------
+  const swaps = $$('.card-swap');
+  if (swaps.length && !matchMedia('(hover: hover) and (pointer: fine)').matches && 'IntersectionObserver' in window) {
+    const timers = new WeakMap();
+    const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+      const el = en.target;
+      if (en.isIntersecting) {
+        timers.set(el, setTimeout(() => { el.classList.add('is-revealed'); io.unobserve(el); }, 1000));
+      } else clearTimeout(timers.get(el));
+    }), { threshold: 0.6 });
+    swaps.forEach((el) => io.observe(el));
+  }
+
   // ---------- storage (works without localStorage too, for this page view) ----------
   let memory = { date: '', stops: [] };
   function load() {
