@@ -44,6 +44,8 @@ Each item is `{ "name": "...", "note": "...", "price": "..." }`. Also optional o
 selling points), `quote` (pull quote; the tagline is used if missing), `social.facebook`, `social.instagram`, `priceRange`.
 `contactName` (a person to ask for, shown first in the Contact box) and `extra` (path to an HTML snippet, e.g.
 `data/extras/<slug>.html`, placed under the top photos; keep its CSS scoped to its own class).
+`theme.logoPlacement: "side"` shows the logo large on the right of the page heading instead of small above it.
+`steps` ("How it works") also shows for categories other than Services.
 
 ### Pet-friendly stays
 Stay listings can say whether pets are welcome with `pets`:

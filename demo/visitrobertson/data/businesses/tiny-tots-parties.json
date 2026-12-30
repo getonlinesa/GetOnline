@@ -1,9 +1,12 @@
 {
+  "$comment": "Details from Simoné's sign-up on 30 Dec 2026 (terms accepted 10:43). Her description and stand-out points were in Afrikaans; shown here in English because the site is English.",
   "slug": "tiny-tots-parties",
   "name": "Tiny Tots Parties",
-  "category": "Services",
-  "tagline": "Party invitations and party boxes, designed around your child's theme.",
-  "about": "Tiny Tots Parties makes custom party invitations and party boxes for children's birthdays, all designed around your child's theme, right down to the drink label. Minecraft and Gone Hunting are two favourites, but dinosaurs, football, unicorns or anything your child loves works too. Each guest gets a box or bag packed with characters, snacks and a drink with its own label. Toys, a jumping castle or matching décor can be arranged on request. There is no price list, because every set is different: send your theme and date for a quote.",
+  "category": "Events",
+  "schemaType": "LocalBusiness",
+  "tagline": "Parties for Kids",
+  "quote": "Make your child's life more imaginative and give them the most beautiful party.",
+  "about": "I offer party boxes for parties, and we make the invitations and other decorations that go with a party. Every set is designed around your child's theme, from Minecraft and Gone Hunting to dinosaurs, football, unicorns or princesses, right down to the drink label. Send your theme and date on WhatsApp for a quote.",
   "services": [
     "Party invitations with your child's theme, name and age",
     "Party boxes or bags, one per guest",
@@ -39,9 +42,21 @@
     "/assets/businesses/tiny-tots-parties/bottles.webp"
   ],
   "extra": "data/extras/tiny-tots-parties.html",
-  "contactName": "Simone",
+  "contactName": "Simoné",
   "phone": "+27837920831",
   "whatsapp": "+27837920831",
+  "address": "R317, Robertson",
+  "hours": {
+    "Daily": "Anytime, just WhatsApp"
+  },
+  "priceRange": "Budget",
+  "booking": {
+    "methods": [
+      "whatsapp"
+    ],
+    "type": "appointment",
+    "externalUrl": null
+  },
   "featured": {
     "active": false,
     "until": null
@@ -54,12 +69,12 @@
       "background": "#FBF3EA",
       "text": "#3E2A22"
     },
-    "logo": "/assets/businesses/tiny-tots-parties/logo.webp"
+    "logo": "/assets/businesses/tiny-tots-parties/logo-simone.webp",
+    "logoPlacement": "side"
   },
   "highlights": [
-    "Any theme your child loves",
-    "Invitations and boxes that match",
-    "Quote first, no price list"
-  ],
-  "quote": "Even the drink gets a theme."
+    "Neatness",
+    "Originality",
+    "Budget-friendly"
+  ]
 }

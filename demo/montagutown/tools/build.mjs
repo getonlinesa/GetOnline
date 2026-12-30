@@ -245,7 +245,7 @@ function resolveTheme(b) {
   const palette = { ...(t.style ? base.palette : cat.palette), ...(t.palette || {}) };
   const fonts = { ...base.fonts, ...(t.fonts || {}) };
   const hero = t.hero || base.hero;
-  return { style, palette, fonts, hero, logo: t.logo || null, defaulted: !b.theme };
+  return { style, palette, fonts, hero, logo: t.logo || null, logoSide: t.logoPlacement === 'side' && !!t.logo, defaulted: !b.theme };
 }
 function checkContrast(b, theme) {
   const where = `data/businesses/${b.slug}.json`;
@@ -493,6 +493,9 @@ ${website ? `<p><a class="bz-btn bz-btn-primary" href="${esc(website)}" target="
 ${b.category === 'Stay' && (b.checkIn || b.checkOut) ? `<p class="bz-times">${b.checkIn ? `Check-in from <strong>${esc(b.checkIn)}</strong>` : ''}${b.checkIn && b.checkOut ? ' · ' : ''}${b.checkOut ? `Check-out by <strong>${esc(b.checkOut)}</strong>` : ''}</p>` : ''}
 ${b.amenities?.length ? `<ul class="bz-chips" aria-label="Amenities">${b.amenities.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>` : ''}
 </div></section>`);
+  if (offerKey !== 'steps' && b.steps?.length) sections.push(`<section class="bz-sec bz-offer bz-offer-steps reveal" aria-labelledby="h-steps"><div class="bz-sec-in">
+<h2 id="h-steps">How it works</h2><ul class="bz-list">${listItems(b.steps, 'steps')}</ul>
+</div></section>`);
   if (b.category === 'Stay' && b.pets) sections.push(`<section class="bz-sec bz-pets reveal" id="pets" aria-labelledby="h-pets"><div class="bz-sec-in">
 <h2 id="h-pets">${b.pets.allowed ? 'Pet-friendly stay' : 'Pets'}</h2>
 ${b.pets.allowed ? `<ul class="bz-ticks">${petFacts(b.pets).map((f) => `<li>${icon('check')}<span>${esc(f)}</span></li>`).join('')}</ul>` : '<p>Sorry, no pets at this stay.</p>'}
@@ -600,9 +603,9 @@ ${ogImage ? `<meta name="twitter:image" content="${esc(ogImage)}">\n` : ''}<scri
   const body = `<main id="main">
 <div class="bz bz--${th.style} hero--${th.hero}${featured ? ' is-featured' : ''}" data-slug="${b.slug}" data-canonical="${esc(canonical)}" data-name="${esc(b.name)}">
 <p class="crumbs bz-crumbs"><a href="${root}directory/">Directory</a> › <a href="${root}directory/?cat=${encodeURIComponent(b.category)}">${esc(b.category)}</a></p>
-<header class="bz-hero">
+<header class="bz-hero${th.logoSide ? ' has-side-logo' : ''}">
 <div class="bz-hero-text">
-${logo}
+${th.logoSide ? '' : logo}
 <p class="bz-cat">${icon(b.category)}<span>${esc(b.category)} · ${esc(town)}</span></p>
 ${site.sampleMode && /^Sample Business/i.test(b.name) ? '<p class="bz-sample">Sample Business</p>' : ''}
 <h1>${esc(plainName(b.name))}${/^Sample Business/i.test(b.name) ? '<span class="sr"> (Sample Business)</span>' : ''}</h1>
@@ -611,6 +614,7 @@ ${featured ? `<p class="bz-badge"${b.featured.until ? ` data-featured-until="${b
 ${(ctx.routesOf.get(b.slug) || []).map((r) => `<p class="bz-route">${icon('pin')}<span>Part of the <a href="${root}${r._url}">${esc(r.title)}</a></span></p>`).join('')}
 ${highlights.length ? `<ul class="bz-highlights">${highlights.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>` : ''}
 </div>
+${th.logoSide ? `<figure class="bz-hero-logo"><img src="${root}${th.logo.replace(/^\//, '')}" alt="${esc(plainName(b.name))} logo" width="260" height="260"></figure>` : ''}
 ${gallery}
 </header>
 ${b.extra ? readFileSync(join(ROOT, b.extra), 'utf8') : ''}<nav class="bz-actions" aria-label="Quick actions"><div class="bz-actions-in">${actions.join('')}</div></nav>

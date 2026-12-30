@@ -56,6 +56,10 @@
 .hero--full .bz-highlights li{border-color:#fff8;background:#0007}
 .hero--full .bz-dots{bottom:auto;top:.8rem;justify-content:flex-end;padding-right:.8rem}
 .hero--collage .bz-hero{padding-top:1.25rem}
+.bz-hero.has-side-logo{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.bz-hero.has-side-logo>.bz-gallery{grid-column:1/-1}
+.bz-hero-logo{margin:0;justify-self:end}
+.bz-hero-logo img{display:block;width:clamp(110px,22vw,260px);height:auto;aspect-ratio:1;object-fit:contain;border-radius:50%;background:#fff;box-shadow:0 6px 24px #0002}
 @media(min-width:900px){
 .hero--collage .bz-track{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:.6rem;overflow:visible;background:none;height:min(64vh,560px)}
 .hero--collage .bz-slide{aspect-ratio:auto;border-radius:var(--r);overflow:hidden}
