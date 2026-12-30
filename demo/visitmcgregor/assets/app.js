@@ -139,7 +139,7 @@
     card.classList.remove('is-featured');
     $('.badge', card)?.remove();
     const cards = $$(':scope > .card', grid);
-    cards.sort((a, b) => (b.classList.contains('is-featured') - a.classList.contains('is-featured')) || (a.dataset.name || '').localeCompare(b.dataset.name || ''));
+    cards.sort((a, b) => (b.classList.contains('is-featured') - a.classList.contains('is-featured')) || (('sample' in a.dataset) - ('sample' in b.dataset)) || (a.dataset.name || '').localeCompare(b.dataset.name || ''));
     cards.forEach((c) => grid.appendChild(c));
   });
 

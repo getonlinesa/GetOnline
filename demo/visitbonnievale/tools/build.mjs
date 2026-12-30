@@ -402,7 +402,7 @@ function petCard(b, root) {
 function card(b, root, { eager = false } = {}) {
   const img = b._cardImg;
   const search = [b.name, b.category, b.tagline, ...(b.services || []), petFriendly(b) ? 'pet-friendly pets dogs welcome' : ''].join(' ').toLowerCase();
-  return `<article class="card${b._featured ? ' is-featured' : ''}" data-cat="${esc(b.category)}"${petFriendly(b) ? ' data-pets="1"' : ''} data-search="${esc(search)}"${b._featured && b.featured.until ? ` data-featured-until="${b.featured.until}"` : ''} data-name="${esc(plainName(b.name).toLowerCase())}">
+  return `<article class="card${b._featured ? ' is-featured' : ''}" data-cat="${esc(b.category)}"${petFriendly(b) ? ' data-pets="1"' : ''} data-search="${esc(search)}"${b._featured && b.featured.until ? ` data-featured-until="${b.featured.until}"` : ''} data-name="${esc(plainName(b.name).toLowerCase())}"${/^Sample Business/i.test(b.name) ? ' data-sample="1"' : ''}>
 <a class="card-img" href="${root}${b.slug}/" tabindex="-1" aria-hidden="true"><img src="${root}${img.src}" alt="" width="${img.w}" height="${img.h}" ${eager ? '' : 'loading="lazy"'}></a>
 ${b._featured ? '<span class="badge">Featured</span>' : ''}
 <div class="card-body"><p class="cat">${esc(b.category)}${petFriendly(b) ? ' <span class="pet-tag">Pet-friendly</span>' : ''}</p><h3><a href="${root}${b.slug}/">${esc(b.name)}</a></h3><p>${esc(b.tagline || '')}</p>
@@ -755,7 +755,9 @@ async function main() {
     b._cardImg = first.srcset ? { src: first.src.replace(/\.webp$/, '-800.webp'), w: 800, h: Math.round(800 * first.h / first.w) } : { src: first.src, w: first.w, h: first.h };
   }
   const byName = (a, b) => plainName(a.name).localeCompare(plainName(b.name));
-  const sorted = [...businesses.filter((b) => b._featured).sort(byName), ...businesses.filter((b) => !b._featured).sort(byName)];
+  // Featured first, then real listings ahead of "Sample Business" placeholders, each by name.
+  const isSample = (b) => /^Sample Business/i.test(b.name);
+  const sorted = [...businesses.filter((b) => b._featured).sort(byName), ...businesses.filter((b) => !b._featured && !isSample(b)).sort(byName), ...businesses.filter((b) => !b._featured && isSample(b)).sort(byName)];
   const eventCatalog = catalogEntries(expandedEvents, placeData, site);
   const events = Object.entries(eventCatalog).filter(([, c]) => c.type === 'Event' && (c.endDate || c.date) >= today).map(([id, c]) => ({ id, ...c })).sort((a, b) => a.date.localeCompare(b.date));
 
