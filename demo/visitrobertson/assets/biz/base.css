@@ -71,14 +71,15 @@
 .has-intro .bz-intro-cta .bz-btn-line{color:var(--tx)}
 .bz-points{list-style:none;padding:0;margin:1.75rem 0 0;display:flex;flex-wrap:wrap;gap:.5rem 1.6rem;font-size:.92rem;font-weight:600;color:var(--p)}
 .bz-points li::before{content:"\2665";color:color-mix(in srgb,var(--p) 45%,#c89f68);margin-right:.5rem}
-.bz-hero-logo.is-card{background:#fffcf8;border:1px solid color-mix(in srgb,var(--p) 22%,transparent);border-radius:28px;padding:clamp(12px,2.2vw,26px);box-shadow:0 18px 40px -22px color-mix(in srgb,var(--tx) 60%,transparent);width:min(420px,100%)}
+.bz-hero.has-intro.has-side-logo{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+.bz-hero-logo.is-card{background:#fffcf8;border:1px solid color-mix(in srgb,var(--p) 22%,transparent);border-radius:28px;padding:clamp(12px,2.2vw,26px);box-shadow:0 18px 40px -22px color-mix(in srgb,var(--tx) 60%,transparent);width:100%;max-width:440px;justify-self:center}
 .bz-hero-logo.is-card img{width:100%;height:auto;border-radius:16px;box-shadow:none;background:none;mix-blend-mode:multiply}
 .bz-hero.has-intro>.bz-gallery{margin-top:.75rem}
-@media(max-width:760px){.bz-hero.has-intro.has-side-logo{grid-template-columns:1fr}.bz-hero.has-intro .bz-hero-logo.is-card{order:-1;justify-self:center;width:min(240px,70%)}}
 .bz-hero.has-side-logo{grid-template-columns:minmax(0,1fr) auto;align-items:center}
 .bz-hero.has-side-logo>.bz-gallery{grid-column:1/-1}
 .bz-hero-logo{margin:0;justify-self:end}
 .bz-hero-logo img{display:block;width:clamp(110px,22vw,260px);height:auto;aspect-ratio:1;object-fit:contain;border-radius:50%;background:#fff;box-shadow:0 6px 24px #0002}
+@media(max-width:760px){.bz-hero.has-intro.has-side-logo{grid-template-columns:1fr}.bz-hero.has-intro .bz-hero-logo.is-card{order:-1;justify-self:center;max-width:240px}}
 @media(min-width:900px){
 .hero--collage .bz-track{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:.6rem;overflow:visible;background:none;height:min(64vh,560px)}
 .hero--collage .bz-slide{aspect-ratio:auto;border-radius:var(--r);overflow:hidden}
