@@ -312,11 +312,21 @@ export const USE_LINE = 'We use these details only for this request and to show 
 // ---------------------------------------------------------------- Google Analytics (GA4)
 // Set site.json "analytics": { "ga4": "G-XXXXXXXXXX" } to load Google's tag on every page built through frameHead.
 // Leave it out (or empty) and no Google script is added. The privacy page tells visitors about it.
+// The tag is added from a small inline script so a device can opt out (see ?count=off below).
 const gaHead = (site) => {
   const id = site.analytics && site.analytics.ga4;
   if (!id || !/^G-[A-Z0-9]{4,20}$/.test(id)) return '';
-  return `<script async src="https://www.googletagmanager.com/gtag/js?id=${id}"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${id}');</script>
+  // "Don't count this device": open any page with ?count=off once per device and town, and that browser is left
+  // out of Google Analytics from then on (?count=on undoes it). Add &all=1 to step through all four town sites in one go.
+  // For the owner and our own test visits.
+  return `<script>(function(){var k='noCount',m='';try{var u=new URL(location.href),c=u.searchParams.get('count');
+if(c==='off'){localStorage.setItem(k,'1');m='This device is no longer counted in the visitor stats.';}
+if(c==='on'){localStorage.removeItem(k);m='This device is counted in the visitor stats again.';}
+var T=['visitrobertson.co.za','montagutown.co.za','visitmcgregor.co.za','visitbonnievale.co.za'],i=T.indexOf(location.hostname.replace(/^www\./,''));if(c&&u.searchParams.get('all')==='1'&&i>-1&&i<T.length-1){location.replace('https://'+T[i+1]+'/?count='+c+'&all=1');return;}if(c&&u.searchParams.get('all')==='1')m=m.replace('This device','This device').replace('stats','stats of all four town sites');if(c){u.searchParams.delete('count');u.searchParams.delete('all');history.replaceState(null,'',u.pathname+u.search+u.hash);}
+if(m)document.addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.setAttribute('role','status');d.textContent=m;d.style.cssText='position:fixed;left:50%;top:1rem;transform:translateX(-50%);z-index:9999;background:#10243a;color:#fff;padding:.7rem 1rem;border-radius:.6rem;font:600 15px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:90vw;text-align:center';document.body.appendChild(d);setTimeout(function(){d.remove();},6000);});
+if(localStorage.getItem(k))return;}catch(e){}
+var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${id}';document.head.appendChild(s);
+window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config','${id}');})();</script>
 `;
 };
 
