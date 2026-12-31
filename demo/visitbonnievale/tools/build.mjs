@@ -309,6 +309,17 @@ const icon = (name, cls = 'ic') => `<svg class="${cls}" viewBox="0 0 24 24" aria
 export const termsBox = (root) => `<label class="check terms"><input type="checkbox" name="Terms accepted" value="Yes" required> <span>I accept the <a href="${root}terms/" target="_blank">Terms of use</a> and <a href="${root}privacy/" target="_blank">Privacy policy</a></span></label>`;
 export const USE_LINE = 'We use these details only for this request and to show your listing or event. We do not sell your details.';
 
+// ---------------------------------------------------------------- Google Analytics (GA4)
+// Set site.json "analytics": { "ga4": "G-XXXXXXXXXX" } to load Google's tag on every page built through frameHead.
+// Leave it out (or empty) and no Google script is added. The privacy page tells visitors about it.
+const gaHead = (site) => {
+  const id = site.analytics && site.analytics.ga4;
+  if (!id || !/^G-[A-Z0-9]{4,20}$/.test(id)) return '';
+  return `<script async src="https://www.googletagmanager.com/gtag/js?id=${id}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${id}');</script>
+`;
+};
+
 // ---------------------------------------------------------------- site frame (shared header and footer)
 let footCurrent = '';
 function frameHead(site, { title, description, canonical, root, extraHead = '', bodyClass = '', current = '/directory/', bodyAttrs = '' }) {
@@ -327,7 +338,7 @@ ${site.previewNoindex ? '<meta name="robots" content="noindex,nofollow">\n' : ''
 <link rel="manifest" href="${root}manifest.webmanifest">
 <link rel="apple-touch-icon" href="${root}assets/img/icon-180.png">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="${esc(site.siteName)}">
-${extraHead}
+${gaHead(site)}${extraHead}
 </head>
 <body class="${bodyClass}" data-root="${root}"${bodyAttrs}>
 <a class="skip" href="#main">Skip to content</a>
