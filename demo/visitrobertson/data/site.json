@@ -187,5 +187,6 @@
       "domain": "https://visitbonnievale.co.za",
       "folder": "../visitbonnievale"
     }
-  ]
+  ],
+  "analytics": { "ga4": "G-284PFFH1VZ" }
 }
