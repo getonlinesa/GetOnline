@@ -237,5 +237,8 @@
       }
     ]
   },
-  "analytics": { "ga4": "G-705MG86PJB" }
+  "analytics": {
+    "ga4": "G-705MG86PJB"
+  },
+  "previewBar": false
 }

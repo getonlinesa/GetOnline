@@ -6,7 +6,7 @@
   "previewNoindex": true,
   "sampleMode": true,
   "sampleEvents": false,
-  "previewBar": "Preview: business listings and photos are SAMPLES. Events are real, from Robertson Tourism.",
+  "previewBar": false,
   "logo": {
     "letter": "R",
     "background": "#6B1D36",
@@ -188,5 +188,7 @@
       "folder": "../visitbonnievale"
     }
   ],
-  "analytics": { "ga4": "G-284PFFH1VZ" }
+  "analytics": {
+    "ga4": "G-284PFFH1VZ"
+  }
 }

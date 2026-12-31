@@ -252,5 +252,8 @@
    }
   ]
  },
-  "analytics": { "ga4": "G-H5VN1STPYC" }
+ "analytics": {
+  "ga4": "G-H5VN1STPYC"
+ },
+ "previewBar": false
 }

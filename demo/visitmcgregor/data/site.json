@@ -250,5 +250,8 @@
    }
   ]
  },
-  "analytics": { "ga4": "G-BZJ158YEFP" }
+ "analytics": {
+  "ga4": "G-BZJ158YEFP"
+ },
+ "previewBar": false
 }
